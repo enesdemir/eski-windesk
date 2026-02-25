@@ -1,0 +1,1677 @@
+type Component {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  count: Float!
+  createdAt: DateTime
+  description: String
+  externalNode: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  tagNumber: String
+  entegrasyonID: String
+  serialNumber: String
+  barCode: String
+  ComponentType: [Type!]!
+  LocatedInFacilityStructures: [AssetFacilityStructure!]!
+  assetIdentifier: String
+  installationDate: String
+  warrantyDurationLabor: Float
+  warrantyDurationParts: Float
+  warrantyStartDate: String
+  serialNo: String
+  tag: [String!]
+  isDesigoComponent: Boolean
+  warrantyDurationUnitByDurationUnits: [DurationUnit!]!
+  createdByContacts: [ContactVirtual!]!
+}
+
+type StickerTemplate {
+  uid: ID
+  name: String
+  templateSchema: String
+  BackgroundImage: Image
+  isDeleted: Boolean
+  Images: [Image!]!
+}
+
+type Image {
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  url: String
+}
+
+type WareHouseVirtual {
+  id: Int
+  canDelete: Boolean
+  createdAt: DateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  trId: String
+  updatedAt: DateTime
+  url: String
+  urlType: String
+  virtualPropertyFieldForTargetDatabase: String
+  storedInResourceHasVirtual: [Resource!]!
+}
+
+type Resource {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  count: Float!
+  createdAt: DateTime
+  description: String
+  externalNode: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  partNumber: String
+  setNumber: String
+  tag: [String]
+  tagNumber: String
+  updatedAt: DateTime
+  resourceClassification: [ResourceType!]!
+  resourceHasVirtual: [WareHouseVirtual!]!
+  storedInResourceHasVirtual: [WareHouseVirtual!]!
+}
+
+type ResourceType {
+  id: Int
+  labels: [String!]!
+  code: String
+  canDisplay: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  language: String
+  name: String
+}
+
+type SpareTypeTr {
+  id: Int
+  labels: [String!]!
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  childs: [SpareType!]!
+}
+
+type SpareTypeEn {
+  id: Int
+  labels: [String!]!
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  childs: [SpareType!]!
+}
+
+type WareHouseVirtual {
+  id: Int
+  canDelete: Boolean
+  createdAt: DateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  trId: String
+  updatedAt: DateTime
+  url: String
+  urlType: String
+  virtualPropertyFieldForTargetDatabase: String
+  storedInSpareHasVirtual: [Spare!]!
+}
+
+type Spare {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  count: Float!
+  createdAt: DateTime
+  description: String
+  externalNode: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  partNumber: String
+  setNumber: String
+  tag: [String]
+  tagNumber: String
+  updatedAt: DateTime
+  spareTypeMain: [Type!]!
+  spareClassification: [SpareType!]!
+  spareHasVirtual: [WareHouseVirtual!]!
+  storedInSpareHasVirtual: [WareHouseVirtual!]!
+}
+
+type SpareType {
+  id: Int
+  labels: [String!]!
+  code: String
+  canDisplay: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  language: String
+  name: String
+  parentOfEn: [SpareTypeEn!]!
+  parentOfTr: [SpareTypeTr!]!
+}
+
+type Asset {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type AssetType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  typesAssetTypeBy: [Type!]!
+}
+
+type AssetType_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type AssetType_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type BlockHeader {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  description: String!
+  documentNo: String!
+  etNumber: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  orderDate: String!
+  orderType: String!
+  requesterName: String!
+  requesting: String!
+  status: String!
+  tag: [String]!
+  trId: String!
+  updatedAt: DateTime
+}
+
+type BlockHeaderMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  name: String!
+  realm: String!
+}
+
+type BlockMaterial {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  description: String!
+  headerText: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  materialId: String!
+  name: String!
+  quantity: Float!
+  return: String
+  status: String!
+  stock: Float!
+  storage: String!
+  tag: [String]!
+  trId: String!
+  type: String!
+  type_code: String!
+  updatedAt: DateTime
+}
+
+type BrandModel {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String
+  code: String!
+  createdAt: DateTime
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String
+  realm: String
+  tag: [String]
+  typesBrandBy: [Type!]!
+  typesTypeClassifiedBy: [Type!]!
+  updatedAt: DateTime
+}
+
+type BrandModel_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type BrandModel_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type Classification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type AssetServerImage {
+  canDisplay: Boolean
+  description: String
+  main: Boolean
+  className: String
+  isActive: Boolean
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  name: String
+  canDelete: Boolean
+  tag: [String]
+  componentKey: String
+  key: String
+  updatedAt: DateTime
+}
+
+type AssetServerDocument {
+  canDisplay: Boolean
+  isDeleted: Boolean
+  name: String
+  className: String
+  canDelete: Boolean
+  type: String
+  isActive: Boolean
+  componentKey: String
+  url: String
+  key: String
+  updatedAt: DateTime
+}
+
+type ConsumptionHeader {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  consumptionReason: String!
+  createdAt: DateTime!
+  description: String!
+  documentNo: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  orderDate: String!
+  status: String!
+  tag: [String]!
+  trId: String!
+  updatedAt: DateTime
+  workOrderNo: String!
+}
+
+type ConsumptionHeaderMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  name: String!
+  realm: String!
+}
+
+type Contact {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  componentsCreatedBy: [AssetServerComponent!]!
+  componentsHasVirtualRelation: [AssetServerComponent!]!
+  componentsWarrantyGuarantorLaborBy: [AssetServerComponent!]!
+  componentsWarrantyGuarantorPartsBy: [AssetServerComponent!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  sparesHasVirtualRelation: [AssetSpare!]!
+  sparesSupplierOf: [AssetSpare!]!
+  systemsCreatedBy: [AssetSystem!]!
+  trId: String!
+  type: String!
+  typesCreatedBy: [Type!]!
+  typesHasVirtualRelation: [Type!]!
+  typesManufacturedBy: [Type!]!
+  typesWarrantyGuarantorLaborBy: [Type!]!
+  typesWarrantyGuarantorPartsBy: [Type!]!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyField: String!
+}
+
+type CostCenter {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type CostCenter_en {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type CostCenter_tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Domest_c {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Domest_c_en {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type DurationUnit {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  componentsClassifiedBy: [AssetServerComponent!]!
+  componentsWarrantyDurationUnitBy: [AssetServerComponent!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  typesDurationUnitBy: [Type!]!
+  typesWarrantyDurationUnitBy: [Type!]!
+}
+
+type DurationUnit_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type DurationUnit_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type AssetFacilityStructure {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  class: String
+  componentsHasVirtualRelation: [AssetServerComponent!]!
+  componentsLocatedIn: [AssetServerComponent!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String
+  referenceLabel: [String]!
+  sparesHasVirtualRelation: [AssetSpare!]!
+  sparesStoredIn: [AssetSpare!]!
+  trId: String!
+  type: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyField: String!
+}
+
+type Fault {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  componentsHasVirtualRelation: [AssetServerComponent!]!
+  componentsProcessedBy: [AssetServerComponent!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  trId: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+type HeadersNode {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  name: String!
+  realm: String!
+}
+
+type Infra {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isDeleted: Boolean!
+  name: String!
+  nodeType: String!
+  realm: String!
+}
+
+type Language_Config {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  realm: String!
+}
+
+type MaterialGroup {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+}
+
+type MaterialGroup_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type MaterialGroup_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type MeasurementUnit {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  measurementUnitTrsParentOf: [MeasurementUnit_tr!]!
+  name: String!
+  tag: [String]
+  typesMeasurementUnitBy: [Type!]!
+  updatedAt: DateTime
+}
+
+type MeasurementUnit_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type MeasurementUnit_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  parentOfMeasurementUnits: [MeasurementUnit!]!
+  realm: String!
+}
+
+type OmniClass21 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+  systemsClassifiedBy: [AssetSystem!]!
+}
+
+type OmniClass21_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass21_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass23 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String
+  code: String!
+  createdAt: DateTime
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String
+  realm: String
+  tag: [String]
+  typesClassifiedBy: [Type!]!
+  updatedAt: DateTime
+}
+
+type OmniClass23_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass23_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OrderId {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type OrderId_en {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type PaymentRequestsNode {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type PurchasingGroup {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+}
+
+type PurchasingGroup_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ResourceType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+}
+
+type ResourceType_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ResourceType_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ResourcesMain {
+  id: Int
+  labels: [String]
+  isActive: Boolean!
+  isDeleted: Boolean!
+  name: String!
+  realm: String!
+}
+
+type Root {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Sat {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type SatHeader {
+  id: Int
+  labels: [String]
+  approving: String!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  description: String!
+  documentNo: String!
+  etNumber: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  orderDate: String!
+  orderTime: String!
+  orderType: String!
+  requesterName: String!
+  requesting: String!
+  status: String!
+  tag: [String]!
+  topic: String!
+  trId: String!
+  updatedAt: DateTime
+}
+
+type SatHeaderMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  name: String!
+  realm: String!
+}
+
+type SatMaterial {
+  id: Int
+  labels: [String]
+  accountAssignment: String!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  materialId: String!
+  name: String!
+  preqItem: String!
+  preqPrice: Float!
+  quantity: Float!
+  shortText: String!
+  status: String!
+  tag: [String]!
+  trId: String!
+  type: String!
+  type_code: String!
+  updatedAt: DateTime
+}
+
+type Service {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  classifiedByServiceCategories: [ServiceCategoriesNode!]!
+  createdAt: DateTime!
+  currency: String!
+  description: String!
+  externalNode: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  materialGroupCode: String!
+  name: String!
+  plant: String!
+  purchaseGroupCode: String!
+  serviceType: String!
+  tag: String!
+  trId: String!
+  unit: String!
+  updatedAt: DateTime
+}
+
+type ServiceCategoriesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  parentCode: String!
+  servicesClassifiedBy: [Service!]!
+}
+
+type ServiceCategories_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ServiceCategories_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ServiceTypesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+}
+
+type ServiceTypes_en {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ServiceTypes_tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type ServiceMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  name: String!
+  realm: String!
+}
+
+type AssetWarehouse {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  class: String
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  sparesHasVirtualRelation: [AssetSpare!]!
+  resourcesHasVirtualRelation: [Resource!]!
+  sparesStoredIn: [AssetSpare!]!
+  resourcesStoredIn: [Resource!]!
+  trId: String!
+  type: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyField: String!
+}
+
+type Resource {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  classifiedBySpareTypes: [SpareType!]!
+  count: Float!
+  createdAt: DateTime!
+  creatorId: String!
+  deletorId: String!
+  description: String!
+  externalNode: Boolean!
+  hasVirtualRelationContacts: [ContactVirtual!]!
+  hasVirtualRelationFacilityStructures: [AssetFacilityStructure!]!
+  hasVirtualRelationWareHouses: [AssetWarehouse!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  partNumber: String
+  setNumber: String
+  storedInFacilityStructures: [AssetWarehouse!]!
+  supplier: String!
+  supplierOfContacts: [ContactVirtual!]!
+  tag: [String]
+  tagNumber: String
+  trId: String!
+  updatedAt: DateTime
+  assetType: [Type!]!
+  measurementUnitByMeasurementUnits: [MeasurementUnit!]!
+}
+
+type AssetSpare {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  classifiedBySpareTypes: [SpareType!]!
+  count: Float!
+  createdAt: DateTime!
+  creatorId: String!
+  deletorId: String!
+  description: String!
+  externalNode: Boolean!
+  hasVirtualRelationContacts: [Contact!]!
+  hasVirtualRelationFacilityStructures: [AssetFacilityStructure!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  partNumber: String!
+  setNumber: String!
+  storedInFacilityStructures: [AssetWarehouse!]!
+  supplier: String!
+  supplierOfContacts: [Contact!]!
+  tag: [String]
+  tagNumber: String!
+  trId: String!
+  updatedAt: DateTime
+}
+
+type SpareType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String
+  code: String!
+  createdAt: DateTime
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  sparesClassifiedBy: [AssetSpare!]!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type SpareTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type SpareTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type AssetSystem {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  className: String!
+  classifiedByOmniClass21S: [OmniClass21!]!
+  createdAt: DateTime!
+  createdByContacts: [Contact!]!
+  description: String!
+  documents: String
+  externalIdentifier: String!
+  externalObject: String!
+  externalSystem: String!
+  images: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  systemOfComponents: [AssetServerComponent!]!
+  tag: [String]!
+  trId: String
+  typeOfSystemTypes: [Type!]!
+  updatedOn: String!
+}
+
+type System_Config {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type AssetSystemMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Type {
+  id: Int
+  labels: [String]
+  assetTypeByAssetTypes: [AssetType!]!
+  brandByBrandModels: [BrandModel!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  classifiedByOmniClass23S: [OmniClass23!]!
+  createdAt: DateTime!
+  createdByContacts: [Contact!]!
+  description: String!
+  durationUnitByDurationUnits: [DurationUnit!]!
+  expectedLife: Float!
+  externalNode: Boolean!
+  hasVirtualRelationContacts: [Contact!]!
+  hasVirtualRelationType2S: [Type2!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  manufacturedByContacts: [Contact!]!
+  measurementUnitByMeasurementUnits: [MeasurementUnit!]!
+  modelNo: String!
+  modelReference: String!
+  name: String!
+  nominalHeight: Float!
+  nominalLength: Float!
+  nominalWidth: Float!
+  replacementCost: Float!
+  superSet: String!
+  systemsTypeOfSystem: [AssetSystem!]!
+  components: [AssetServerComponent!]!
+  tag: [String]!
+  trId: String!
+  typeClassifiedByBrandModels: [BrandModel!]!
+  typeClassifiedByTypeClassifications: [TypeClassification!]!
+  updatedAt: DateTime
+  warrantyDurationLabor: Float!
+  warrantyDurationParts: Float!
+  warrantyDurationUnitByDurationUnits: [DurationUnit!]!
+  warrantyGuarantorLaborByContacts: [Contact!]!
+  warrantyGuarantorPartsByContacts: [Contact!]!
+  wdRelationType2S: [Type2!]!
+}
+
+type Type2 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: Float!
+  referenceLabel: [String]!
+  typesHasVirtualRelation: [Type!]!
+  typesWdRelation: [Type!]!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualNodeLabels: [String]!
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+type TypeClassification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String
+  code: String!
+  createdAt: DateTime
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  parentCode: String
+  tag: [String]
+  typesTypeClassifiedBy: [Type!]!
+  updatedAt: DateTime
+}
+
+type TypeClassification_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type TypeClassification_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type TypesParent {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type _Sipari_ {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type _Sipari__tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type AssetServerComponent {
+  id: Int
+  labels: [String]
+  assetIdentifier: String!
+  barCode: String!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  classifiedByDurationUnits: [DurationUnit!]!
+  createdAt: DateTime!
+  createdByContacts: [ContactVirtual!]!
+  description: String!
+  documents: [AssetServerDocument!]!
+  externalNode: Boolean!
+  hasVirtualRelationContacts: [ContactVirtual!]!
+  hasVirtualRelationFacilityStructures: [AssetFacilityStructure!]!
+  hasVirtualRelationFaults: [Fault!]!
+  images: [AssetServerImage!]!
+  installationDate: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  locatedInFacilityStructures: [AssetFacilityStructure!]!
+  name: String!
+  parentId: String
+  processedByFaults: [Fault!]!
+  serialNo: String
+  systemsSystemOf: [AssetSystem!]!
+  tag: [String]!
+  tagNumber: String!
+  trId: String!
+  type: String
+  updatedAt: DateTime
+  warrantyDurationLabor: Float!
+  warrantyDurationParts: Float!
+  warrantyDurationUnitByDurationUnits: [DurationUnit!]!
+  warrantyGuarantorLaborByContacts: [ContactVirtual!]!
+  warrantyGuarantorPartsByContacts: [ContactVirtual!]!
+  warrantyStartDate: String!
+}
+
+type ContactVirtual {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  componentsCreatedBy: [AssetServerComponent!]!
+  componentsHasVirtualRelation: [AssetServerComponent!]!
+  componentsWarrantyGuarantorLaborBy: [AssetServerComponent!]!
+  componentsWarrantyGuarantorPartsBy: [AssetServerComponent!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  sparesHasVirtualRelation: [AssetSpare!]!
+  sparesSupplierOf: [AssetSpare!]!
+  systemsCreatedBy: [AssetSystem!]!
+  trId: String!
+  type: String!
+  typesCreatedBy: [Type!]!
+  typesHasVirtualRelation: [Type!]!
+  typesManufacturedBy: [Type!]!
+  typesWarrantyGuarantorLaborBy: [Type!]!
+  typesWarrantyGuarantorPartsBy: [Type!]!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyField: String!
+}

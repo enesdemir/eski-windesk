@@ -1,0 +1,150 @@
+"""
+FE KULLANMADAN SDL'LERİ GÜNCELLE
+"""
+type User {
+  
+ uid: ID
+  labels: [String]
+  properties: UserProperties
+}
+
+type UserProperties {
+  """
+  User Data
+  """
+  username: String
+  firstName: String
+  lastName: String
+  email: String
+  timeZone: String
+  language: String
+  dateFormat: String
+
+  """
+  User Form Details
+  """
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  description: String
+  emailVerified: Boolean
+  isActive: Boolean
+  isExternal: Boolean
+  accessType: AccessType
+  gender: String
+  createdAt: Date
+  landingPage: LandingPage
+  isUpdPasswordEnabled: Boolean
+  isUpdUserLocaleEnabled: Boolean
+  isUpdProfileEnabled: Boolean
+  isVerifyEmailEnabled: Boolean
+  isConfigureOTPEnabled: Boolean
+  isDeleted: Boolean
+
+  """
+  Notification variables. Needs to be connected to the notification service.
+  """
+  notifyUserConnection: Boolean
+  notifyTimelineVisibility: Boolean
+  notifyMessagePrivacy: Boolean
+
+  firebaseToken: String
+
+  imageUrl: String
+  referenceId: String
+}
+
+
+type Image {
+	
+   uid: ID
+	labels: [String!]
+	name: String
+	url: String
+	createdAt: DateTime
+	isDeleted: Boolean
+
+}
+
+type UserSessions {
+  id: ID
+  uid: ID
+  username: String
+  userId: ID
+  ipAddress: String
+  start: TimeStampToDate
+  lastAccess: TimeStampToDate
+  rememberMe: Boolean
+  clients: JSON
+}
+
+type UserSessionClient {
+  id: ID
+  label: String
+}
+
+type Groups {
+  id:String
+   uid: ID
+  name:String
+  path:String
+}
+
+type UserGroups {
+  groups:[Groups]
+}
+
+"""
+For Keycloak custom attribute operations - Currently not used.
+"""
+type UserAttributes {
+  attributes: [UserAttribute]
+}
+type UserAttribute {
+  key: String
+  value: String
+}
+
+type LoginCredentials {
+  access_token: String
+  expires_in: Int
+  refresh_expires_in: Int
+  refresh_token: String
+  token_type: String
+  session_state: String
+  scope: String
+  """
+  BUG: Keycloak expects this field to be in the format: not-before-policy , However due to the limitations of gql this field returns null
+  """
+  not_before_policy: String
+}
+
+type MutationResponse {
+  code: String!
+
+  success: Boolean!
+
+  message: String!
+}
+type SupersetLoginResponse {
+  token: String
+}
+
+scalar Date
+scalar TimeStampToDate
+scalar JSON
+
+enum AccessType {
+  MOBILE
+  WEB
+  BOTH
+}
+
+enum LandingPage {
+  DASHBOARD
+  TASKLIST
+  TIMELINE
+  CALENDAR
+}

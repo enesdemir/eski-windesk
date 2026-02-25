@@ -1,0 +1,130 @@
+"""
+FE KULLANMADAN SDL'LERİ GÜNCELLE
+"""
+input UserInput {
+  loginAt: Date
+  logoutAt: Date
+  landingPage: LandingPage = DASHBOARD
+
+  """
+  User Data
+  """
+  username: String
+
+  firstName: String
+  lastName: String
+  email: String
+  timeZone: String
+  language: String
+  dateFormat: String
+
+  """
+  User Form Details
+  """
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  description: String
+  emailVerified: Boolean
+  isActive: Boolean
+  isExternal: Boolean
+  accessType: AccessType
+  gender: String
+  isUpdPasswordEnabled: Boolean
+  isUpdUserLocaleEnabled: Boolean
+  isUpdProfileEnabled: Boolean
+  isVerifyEmailEnabled: Boolean
+  isConfigureOTPEnabled: Boolean
+  isLogoutEnabled: Boolean
+  newAttributes: [Attribute]
+
+  newPassword: String
+  isTemporary: Boolean
+
+  pid: String
+
+  #createdAt: Date
+  #enabled: Boolean
+  #canDisplay: Boolean
+  isDeleted: Boolean = false
+  #canDelete: Boolean
+  #key: String
+  
+  #pidOrder: Float
+  employeeCategoryStr: String
+  imageUrl: String
+  isSystemUser: Boolean 
+
+   workSpaces: [WorkSpace]
+   employeeType: String
+   
+}
+
+input LoginInput {
+  username: String
+  password: String
+  firebaseToken: String
+}
+
+enum AccessType {
+  MOBILE
+  WEB
+  BOTH
+}
+
+enum LandingPage {
+  DASHBOARD
+  TASKLIST
+  TIMELINE
+  CALENDAR
+}
+
+enum ContainerType {
+  WorkSpace
+  Folder
+  Project
+}
+scalar Date
+
+input Attribute {
+  key: String
+  value: String
+}
+
+input SupersetResourceInput {
+  id: String
+  type: String
+   uid: String
+}
+
+input UserContainerGroupsInput {
+  containerId: String
+  containerType: ContainerType
+  userId: String
+}
+
+input GetSupersetTokenInput {
+  resources: [SupersetResourceInput]
+}
+
+input EmployeeInput {
+  referenceId: String
+  referenceLabel: [String!]
+  url: String
+  urlType: String
+  pid: String!
+  pidOrder: Float
+}
+
+input WorkSpace {
+  workSpaceId: String
+  requestTypes: [RequestType]
+} 
+
+input RequestType {
+  id: [String]
+  code: String
+  language: String
+}

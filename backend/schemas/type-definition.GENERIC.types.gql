@@ -1,0 +1,114 @@
+type FormMain {
+  canDelete: Boolean!
+  id: Int
+  isActive: Boolean!
+  isCanceled: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  labels: [String!]
+  name: String!
+  realm: String!
+  formTypeMain: [FormTypeMain!]!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type FormTypeMain {
+  canDelete: Boolean!
+  id: Int
+  isActive: Boolean!
+  isCanceled: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  labels: [String!]
+  name: String!
+  realm: String!
+  formTypes: [FormType!]!
+  formMain: FormMain
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type FormType {
+  canDelete: Boolean!
+  id: Int
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  labels: [String!]
+  name: String!
+  elements: String
+  formTypeMain: FormTypeMain
+  forms: [Form!]!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type Form {
+  id: Int
+  labels: [String!]
+  name: String!
+  description: String
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isDeleted: Boolean!
+  isCanceled: Boolean!
+  isActive: Boolean!
+  key: String!
+  formType: FormType
+  formRevisions: [FormRevision!]!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type FormRevision {
+  id: Int
+  labels: [String!]
+  name: String!
+  description: String
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isDeleted: Boolean!
+  isCanceled: Boolean!
+  isActive: Boolean!
+  key: String!
+  form: Form
+  formJson: String!
+  revisionNumber: Int!
+  formResponses: [FormResponse!]!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type FormResponseMain {
+  canDelete: Boolean!
+  id: Int
+  isActive: Boolean!
+  isCanceled: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  labels: [String!]
+  name: String!
+  realm: String!
+  formMain: FormMain
+  formResponses: [FormResponse!]!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}
+
+type FormResponse {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isDeleted: Boolean!
+  isCanceled: Boolean!
+  isActive: Boolean!
+  key: String!
+  formResponseMain: FormResponseMain!
+  formRevision: FormRevision!
+  responseJson: String!
+  isDraft: Boolean!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+}

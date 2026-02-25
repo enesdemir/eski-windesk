@@ -1,0 +1,4 @@
+type Mutation {
+  createBudgetTreeForM2(input: CreateBudgetTreeInput): CreateBudgetTreeResponse
+  createBudgetTreeForEqual(input: CreateBudgetTreeInput): CreateBudgetTreeResponse
+}

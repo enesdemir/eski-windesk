@@ -1,0 +1,3610 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+type Announcement {
+  id: Int
+  labels: [String!]
+  title: String
+  description: String
+  startDate: DateTime
+  endDate: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  updatedAt: DateTime
+  canDisplay: Boolean
+  announcementStatus: String
+  transactionId: String
+  announcementMainAggregate(where: AnnouncementMainWhere, directed: Boolean = true): AnnouncementAnnouncementMainAnnouncementMainAggregationSelection
+  announcementMain(where: AnnouncementMainWhere, options: AnnouncementMainOptions, directed: Boolean = true): [AnnouncementMain!]!
+  announcementIntegrationAggregate(where: AnnouncementIntegrationWhere, directed: Boolean = true): AnnouncementAnnouncementIntegrationAnnouncementIntegrationAggregationSelection
+  announcementIntegration(where: AnnouncementIntegrationWhere, options: AnnouncementIntegrationOptions, directed: Boolean = true): [AnnouncementIntegration!]!
+  documentsAggregate(where: DocumentWhere, directed: Boolean = true): AnnouncementDocumentDocumentsAggregationSelection
+  documents(where: DocumentWhere, options: DocumentOptions, directed: Boolean = true): [Document!]!
+  imagesAggregate(where: ImageWhere, directed: Boolean = true): AnnouncementImageImagesAggregationSelection
+  images(where: ImageWhere, options: ImageOptions, directed: Boolean = true): [Image!]!
+  announcementMainConnection(where: AnnouncementAnnouncementMainConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementAnnouncementMainConnectionSort!]): AnnouncementAnnouncementMainConnection!
+  announcementIntegrationConnection(where: AnnouncementAnnouncementIntegrationConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementAnnouncementIntegrationConnectionSort!]): AnnouncementAnnouncementIntegrationConnection!
+  documentsConnection(where: AnnouncementDocumentsConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementDocumentsConnectionSort!]): AnnouncementDocumentsConnection!
+  imagesConnection(where: AnnouncementImagesConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementImagesConnectionSort!]): AnnouncementImagesConnection!
+}
+
+type AnnouncementAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  title: StringAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  startDate: DateTimeAggregateSelectionNullable!
+  endDate: DateTimeAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  updatedAt: DateTimeAggregateSelectionNullable!
+  announcementStatus: StringAggregateSelectionNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementAnnouncementIntegrationAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementAnnouncementIntegrationAggregateInput!]
+  OR: [AnnouncementAnnouncementIntegrationAggregateInput!]
+  NOT: AnnouncementAnnouncementIntegrationAggregateInput
+  node: AnnouncementAnnouncementIntegrationNodeAggregationWhereInput
+  edge: AnnouncementAnnouncementIntegrationEdgeAggregationWhereInput
+}
+
+type AnnouncementAnnouncementIntegrationAnnouncementIntegrationAggregationSelection {
+  count: Int!
+  node: AnnouncementAnnouncementIntegrationAnnouncementIntegrationNodeAggregateSelection
+  edge: AnnouncementAnnouncementIntegrationAnnouncementIntegrationEdgeAggregateSelection
+}
+
+type AnnouncementAnnouncementIntegrationAnnouncementIntegrationEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementAnnouncementIntegrationAnnouncementIntegrationNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  type: StringAggregateSelectionNullable!
+  updatedAt: StringAggregateSelectionNullable!
+  createAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  updateAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementAnnouncementIntegrationConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementIntegrationConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementIntegrationConnectInput!]
+}
+
+type AnnouncementAnnouncementIntegrationConnection {
+  edges: [AnnouncementAnnouncementIntegrationRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementAnnouncementIntegrationConnectionSort {
+  node: AnnouncementIntegrationSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementAnnouncementIntegrationConnectionWhere {
+  OR: [AnnouncementAnnouncementIntegrationConnectionWhere!]
+  AND: [AnnouncementAnnouncementIntegrationConnectionWhere!]
+  NOT: AnnouncementAnnouncementIntegrationConnectionWhere
+  node: AnnouncementIntegrationWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementAnnouncementIntegrationConnectOrCreateFieldInput {
+  where: AnnouncementIntegrationConnectOrCreateWhere!
+  onCreate: AnnouncementAnnouncementIntegrationConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementAnnouncementIntegrationConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementIntegrationOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementAnnouncementIntegrationCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementIntegrationCreateInput!
+}
+
+input AnnouncementAnnouncementIntegrationDeleteFieldInput {
+  where: AnnouncementAnnouncementIntegrationConnectionWhere
+  delete: AnnouncementIntegrationDeleteInput
+}
+
+input AnnouncementAnnouncementIntegrationDisconnectFieldInput {
+  where: AnnouncementAnnouncementIntegrationConnectionWhere
+  disconnect: AnnouncementIntegrationDisconnectInput
+}
+
+input AnnouncementAnnouncementIntegrationEdgeAggregationWhereInput {
+  AND: [AnnouncementAnnouncementIntegrationEdgeAggregationWhereInput!]
+  OR: [AnnouncementAnnouncementIntegrationEdgeAggregationWhereInput!]
+  NOT: AnnouncementAnnouncementIntegrationEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementAnnouncementIntegrationFieldInput {
+  connectOrCreate: [AnnouncementAnnouncementIntegrationConnectOrCreateFieldInput!]
+  connect: [AnnouncementAnnouncementIntegrationConnectFieldInput!]
+  create: [AnnouncementAnnouncementIntegrationCreateFieldInput!]
+}
+
+input AnnouncementAnnouncementIntegrationNodeAggregationWhereInput {
+  AND: [AnnouncementAnnouncementIntegrationNodeAggregationWhereInput!]
+  OR: [AnnouncementAnnouncementIntegrationNodeAggregationWhereInput!]
+  NOT: AnnouncementAnnouncementIntegrationNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  description_AVERAGE_LENGTH_EQUAL: Float
+  description_LONGEST_LENGTH_EQUAL: Int
+  description_SHORTEST_LENGTH_EQUAL: Int
+  description_AVERAGE_LENGTH_GT: Float
+  description_LONGEST_LENGTH_GT: Int
+  description_SHORTEST_LENGTH_GT: Int
+  description_AVERAGE_LENGTH_GTE: Float
+  description_LONGEST_LENGTH_GTE: Int
+  description_SHORTEST_LENGTH_GTE: Int
+  description_AVERAGE_LENGTH_LT: Float
+  description_LONGEST_LENGTH_LT: Int
+  description_SHORTEST_LENGTH_LT: Int
+  description_AVERAGE_LENGTH_LTE: Float
+  description_LONGEST_LENGTH_LTE: Int
+  description_SHORTEST_LENGTH_LTE: Int
+  trId_AVERAGE_LENGTH_EQUAL: Float
+  trId_LONGEST_LENGTH_EQUAL: Int
+  trId_SHORTEST_LENGTH_EQUAL: Int
+  trId_AVERAGE_LENGTH_GT: Float
+  trId_LONGEST_LENGTH_GT: Int
+  trId_SHORTEST_LENGTH_GT: Int
+  trId_AVERAGE_LENGTH_GTE: Float
+  trId_LONGEST_LENGTH_GTE: Int
+  trId_SHORTEST_LENGTH_GTE: Int
+  trId_AVERAGE_LENGTH_LT: Float
+  trId_LONGEST_LENGTH_LT: Int
+  trId_SHORTEST_LENGTH_LT: Int
+  trId_AVERAGE_LENGTH_LTE: Float
+  trId_LONGEST_LENGTH_LTE: Int
+  trId_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+  key_AVERAGE_LENGTH_EQUAL: Float
+  key_LONGEST_LENGTH_EQUAL: Int
+  key_SHORTEST_LENGTH_EQUAL: Int
+  key_AVERAGE_LENGTH_GT: Float
+  key_LONGEST_LENGTH_GT: Int
+  key_SHORTEST_LENGTH_GT: Int
+  key_AVERAGE_LENGTH_GTE: Float
+  key_LONGEST_LENGTH_GTE: Int
+  key_SHORTEST_LENGTH_GTE: Int
+  key_AVERAGE_LENGTH_LT: Float
+  key_LONGEST_LENGTH_LT: Int
+  key_SHORTEST_LENGTH_LT: Int
+  key_AVERAGE_LENGTH_LTE: Float
+  key_LONGEST_LENGTH_LTE: Int
+  key_SHORTEST_LENGTH_LTE: Int
+  type_AVERAGE_LENGTH_EQUAL: Float
+  type_LONGEST_LENGTH_EQUAL: Int
+  type_SHORTEST_LENGTH_EQUAL: Int
+  type_AVERAGE_LENGTH_GT: Float
+  type_LONGEST_LENGTH_GT: Int
+  type_SHORTEST_LENGTH_GT: Int
+  type_AVERAGE_LENGTH_GTE: Float
+  type_LONGEST_LENGTH_GTE: Int
+  type_SHORTEST_LENGTH_GTE: Int
+  type_AVERAGE_LENGTH_LT: Float
+  type_LONGEST_LENGTH_LT: Int
+  type_SHORTEST_LENGTH_LT: Int
+  type_AVERAGE_LENGTH_LTE: Float
+  type_LONGEST_LENGTH_LTE: Int
+  type_SHORTEST_LENGTH_LTE: Int
+  updatedAt_AVERAGE_LENGTH_EQUAL: Float
+  updatedAt_LONGEST_LENGTH_EQUAL: Int
+  updatedAt_SHORTEST_LENGTH_EQUAL: Int
+  updatedAt_AVERAGE_LENGTH_GT: Float
+  updatedAt_LONGEST_LENGTH_GT: Int
+  updatedAt_SHORTEST_LENGTH_GT: Int
+  updatedAt_AVERAGE_LENGTH_GTE: Float
+  updatedAt_LONGEST_LENGTH_GTE: Int
+  updatedAt_SHORTEST_LENGTH_GTE: Int
+  updatedAt_AVERAGE_LENGTH_LT: Float
+  updatedAt_LONGEST_LENGTH_LT: Int
+  updatedAt_SHORTEST_LENGTH_LT: Int
+  updatedAt_AVERAGE_LENGTH_LTE: Float
+  updatedAt_LONGEST_LENGTH_LTE: Int
+  updatedAt_SHORTEST_LENGTH_LTE: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_EQUAL: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_EQUAL: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_EQUAL: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_GT: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_GT: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_GT: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_GTE: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_GTE: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_GTE: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_LT: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_LT: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_LT: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_LTE: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_LTE: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_LTE: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_EQUAL: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_EQUAL: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_EQUAL: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_GT: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_GT: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_GT: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_GTE: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_GTE: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_GTE: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_LT: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_LT: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_LT: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_LTE: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_LTE: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_LTE: Int
+  transactionId_AVERAGE_LENGTH_EQUAL: Float
+  transactionId_LONGEST_LENGTH_EQUAL: Int
+  transactionId_SHORTEST_LENGTH_EQUAL: Int
+  transactionId_AVERAGE_LENGTH_GT: Float
+  transactionId_LONGEST_LENGTH_GT: Int
+  transactionId_SHORTEST_LENGTH_GT: Int
+  transactionId_AVERAGE_LENGTH_GTE: Float
+  transactionId_LONGEST_LENGTH_GTE: Int
+  transactionId_SHORTEST_LENGTH_GTE: Int
+  transactionId_AVERAGE_LENGTH_LT: Float
+  transactionId_LONGEST_LENGTH_LT: Int
+  transactionId_SHORTEST_LENGTH_LT: Int
+  transactionId_AVERAGE_LENGTH_LTE: Float
+  transactionId_LONGEST_LENGTH_LTE: Int
+  transactionId_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementAnnouncementIntegrationRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: AnnouncementIntegration!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementAnnouncementIntegrationUpdateConnectionInput {
+  node: AnnouncementIntegrationUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementAnnouncementIntegrationUpdateFieldInput {
+  where: AnnouncementAnnouncementIntegrationConnectionWhere
+  connectOrCreate: [AnnouncementAnnouncementIntegrationConnectOrCreateFieldInput!]
+  connect: [AnnouncementAnnouncementIntegrationConnectFieldInput!]
+  disconnect: [AnnouncementAnnouncementIntegrationDisconnectFieldInput!]
+  create: [AnnouncementAnnouncementIntegrationCreateFieldInput!]
+  update: AnnouncementAnnouncementIntegrationUpdateConnectionInput
+  delete: [AnnouncementAnnouncementIntegrationDeleteFieldInput!]
+}
+
+input AnnouncementAnnouncementMainAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementAnnouncementMainAggregateInput!]
+  OR: [AnnouncementAnnouncementMainAggregateInput!]
+  NOT: AnnouncementAnnouncementMainAggregateInput
+  node: AnnouncementAnnouncementMainNodeAggregationWhereInput
+  edge: AnnouncementAnnouncementMainEdgeAggregationWhereInput
+}
+
+type AnnouncementAnnouncementMainAnnouncementMainAggregationSelection {
+  count: Int!
+  node: AnnouncementAnnouncementMainAnnouncementMainNodeAggregateSelection
+  edge: AnnouncementAnnouncementMainAnnouncementMainEdgeAggregateSelection
+}
+
+type AnnouncementAnnouncementMainAnnouncementMainEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementAnnouncementMainAnnouncementMainNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  realm: StringAggregateSelectionNonNullable!
+}
+
+input AnnouncementAnnouncementMainConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementMainConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementMainConnectInput!]
+}
+
+type AnnouncementAnnouncementMainConnection {
+  edges: [AnnouncementAnnouncementMainRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementAnnouncementMainConnectionSort {
+  node: AnnouncementMainSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementAnnouncementMainConnectionWhere {
+  OR: [AnnouncementAnnouncementMainConnectionWhere!]
+  AND: [AnnouncementAnnouncementMainConnectionWhere!]
+  NOT: AnnouncementAnnouncementMainConnectionWhere
+  node: AnnouncementMainWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementAnnouncementMainConnectOrCreateFieldInput {
+  where: AnnouncementMainConnectOrCreateWhere!
+  onCreate: AnnouncementAnnouncementMainConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementAnnouncementMainConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementMainOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementAnnouncementMainCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementMainCreateInput!
+}
+
+input AnnouncementAnnouncementMainDeleteFieldInput {
+  where: AnnouncementAnnouncementMainConnectionWhere
+  delete: AnnouncementMainDeleteInput
+}
+
+input AnnouncementAnnouncementMainDisconnectFieldInput {
+  where: AnnouncementAnnouncementMainConnectionWhere
+  disconnect: AnnouncementMainDisconnectInput
+}
+
+input AnnouncementAnnouncementMainEdgeAggregationWhereInput {
+  AND: [AnnouncementAnnouncementMainEdgeAggregationWhereInput!]
+  OR: [AnnouncementAnnouncementMainEdgeAggregationWhereInput!]
+  NOT: AnnouncementAnnouncementMainEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementAnnouncementMainFieldInput {
+  connectOrCreate: [AnnouncementAnnouncementMainConnectOrCreateFieldInput!]
+  connect: [AnnouncementAnnouncementMainConnectFieldInput!]
+  create: [AnnouncementAnnouncementMainCreateFieldInput!]
+}
+
+input AnnouncementAnnouncementMainNodeAggregationWhereInput {
+  AND: [AnnouncementAnnouncementMainNodeAggregationWhereInput!]
+  OR: [AnnouncementAnnouncementMainNodeAggregationWhereInput!]
+  NOT: AnnouncementAnnouncementMainNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  realm_AVERAGE_LENGTH_EQUAL: Float
+  realm_LONGEST_LENGTH_EQUAL: Int
+  realm_SHORTEST_LENGTH_EQUAL: Int
+  realm_AVERAGE_LENGTH_GT: Float
+  realm_LONGEST_LENGTH_GT: Int
+  realm_SHORTEST_LENGTH_GT: Int
+  realm_AVERAGE_LENGTH_GTE: Float
+  realm_LONGEST_LENGTH_GTE: Int
+  realm_SHORTEST_LENGTH_GTE: Int
+  realm_AVERAGE_LENGTH_LT: Float
+  realm_LONGEST_LENGTH_LT: Int
+  realm_SHORTEST_LENGTH_LT: Int
+  realm_AVERAGE_LENGTH_LTE: Float
+  realm_LONGEST_LENGTH_LTE: Int
+  realm_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementAnnouncementMainRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: AnnouncementMain!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementAnnouncementMainUpdateConnectionInput {
+  node: AnnouncementMainUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementAnnouncementMainUpdateFieldInput {
+  where: AnnouncementAnnouncementMainConnectionWhere
+  connectOrCreate: [AnnouncementAnnouncementMainConnectOrCreateFieldInput!]
+  connect: [AnnouncementAnnouncementMainConnectFieldInput!]
+  disconnect: [AnnouncementAnnouncementMainDisconnectFieldInput!]
+  create: [AnnouncementAnnouncementMainCreateFieldInput!]
+  update: AnnouncementAnnouncementMainUpdateConnectionInput
+  delete: [AnnouncementAnnouncementMainDeleteFieldInput!]
+}
+
+input AnnouncementConnectInput {
+  announcementMain: [AnnouncementAnnouncementMainConnectFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationConnectFieldInput!]
+  documents: [AnnouncementDocumentsConnectFieldInput!]
+  images: [AnnouncementImagesConnectFieldInput!]
+}
+
+input AnnouncementConnectOrCreateInput {
+  announcementMain: [AnnouncementAnnouncementMainConnectOrCreateFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationConnectOrCreateFieldInput!]
+  documents: [AnnouncementDocumentsConnectOrCreateFieldInput!]
+  images: [AnnouncementImagesConnectOrCreateFieldInput!]
+}
+
+input AnnouncementConnectOrCreateWhere {
+  node: AnnouncementUniqueWhere!
+}
+
+input AnnouncementConnectWhere {
+  node: AnnouncementWhere!
+}
+
+input AnnouncementCreateInput {
+  id: Int
+  labels: [String!]
+  title: String
+  description: String
+  startDate: DateTime
+  endDate: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  updatedAt: DateTime
+  canDisplay: Boolean
+  announcementStatus: String
+  transactionId: String
+  announcementMain: AnnouncementAnnouncementMainFieldInput
+  announcementIntegration: AnnouncementAnnouncementIntegrationFieldInput
+  documents: AnnouncementDocumentsFieldInput
+  images: AnnouncementImagesFieldInput
+}
+
+input AnnouncementDeleteInput {
+  announcementMain: [AnnouncementAnnouncementMainDeleteFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationDeleteFieldInput!]
+  documents: [AnnouncementDocumentsDeleteFieldInput!]
+  images: [AnnouncementImagesDeleteFieldInput!]
+}
+
+input AnnouncementDisconnectInput {
+  announcementMain: [AnnouncementAnnouncementMainDisconnectFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationDisconnectFieldInput!]
+  documents: [AnnouncementDocumentsDisconnectFieldInput!]
+  images: [AnnouncementImagesDisconnectFieldInput!]
+}
+
+type AnnouncementDocumentDocumentsAggregationSelection {
+  count: Int!
+  node: AnnouncementDocumentDocumentsNodeAggregateSelection
+}
+
+type AnnouncementDocumentDocumentsNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  name: StringAggregateSelectionNullable!
+  url: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+}
+
+input AnnouncementDocumentsAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementDocumentsAggregateInput!]
+  OR: [AnnouncementDocumentsAggregateInput!]
+  NOT: AnnouncementDocumentsAggregateInput
+  node: AnnouncementDocumentsNodeAggregationWhereInput
+}
+
+input AnnouncementDocumentsConnectFieldInput {
+  edge: DocumentPropertiesCreateInput
+  where: DocumentConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+}
+
+type AnnouncementDocumentsConnection {
+  edges: [AnnouncementDocumentsRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementDocumentsConnectionSort {
+  node: DocumentSort
+  edge: DocumentPropertiesSort
+}
+
+input AnnouncementDocumentsConnectionWhere {
+  OR: [AnnouncementDocumentsConnectionWhere!]
+  AND: [AnnouncementDocumentsConnectionWhere!]
+  NOT: AnnouncementDocumentsConnectionWhere
+  node: DocumentWhere
+  edge: DocumentPropertiesWhere
+}
+
+input AnnouncementDocumentsConnectOrCreateFieldInput {
+  where: DocumentConnectOrCreateWhere!
+  onCreate: AnnouncementDocumentsConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementDocumentsConnectOrCreateFieldInputOnCreate {
+  node: DocumentOnCreateInput!
+  edge: DocumentPropertiesCreateInput
+}
+
+input AnnouncementDocumentsCreateFieldInput {
+  edge: DocumentPropertiesCreateInput
+  node: DocumentCreateInput!
+}
+
+input AnnouncementDocumentsDeleteFieldInput {
+  where: AnnouncementDocumentsConnectionWhere
+}
+
+input AnnouncementDocumentsDisconnectFieldInput {
+  where: AnnouncementDocumentsConnectionWhere
+}
+
+input AnnouncementDocumentsFieldInput {
+  connectOrCreate: [AnnouncementDocumentsConnectOrCreateFieldInput!]
+  connect: [AnnouncementDocumentsConnectFieldInput!]
+  create: [AnnouncementDocumentsCreateFieldInput!]
+}
+
+input AnnouncementDocumentsNodeAggregationWhereInput {
+  AND: [AnnouncementDocumentsNodeAggregationWhereInput!]
+  OR: [AnnouncementDocumentsNodeAggregationWhereInput!]
+  NOT: AnnouncementDocumentsNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  name_AVERAGE_LENGTH_EQUAL: Float
+  name_LONGEST_LENGTH_EQUAL: Int
+  name_SHORTEST_LENGTH_EQUAL: Int
+  name_AVERAGE_LENGTH_GT: Float
+  name_LONGEST_LENGTH_GT: Int
+  name_SHORTEST_LENGTH_GT: Int
+  name_AVERAGE_LENGTH_GTE: Float
+  name_LONGEST_LENGTH_GTE: Int
+  name_SHORTEST_LENGTH_GTE: Int
+  name_AVERAGE_LENGTH_LT: Float
+  name_LONGEST_LENGTH_LT: Int
+  name_SHORTEST_LENGTH_LT: Int
+  name_AVERAGE_LENGTH_LTE: Float
+  name_LONGEST_LENGTH_LTE: Int
+  name_SHORTEST_LENGTH_LTE: Int
+  url_AVERAGE_LENGTH_EQUAL: Float
+  url_LONGEST_LENGTH_EQUAL: Int
+  url_SHORTEST_LENGTH_EQUAL: Int
+  url_AVERAGE_LENGTH_GT: Float
+  url_LONGEST_LENGTH_GT: Int
+  url_SHORTEST_LENGTH_GT: Int
+  url_AVERAGE_LENGTH_GTE: Float
+  url_LONGEST_LENGTH_GTE: Int
+  url_SHORTEST_LENGTH_GTE: Int
+  url_AVERAGE_LENGTH_LT: Float
+  url_LONGEST_LENGTH_LT: Int
+  url_SHORTEST_LENGTH_LT: Int
+  url_AVERAGE_LENGTH_LTE: Float
+  url_LONGEST_LENGTH_LTE: Int
+  url_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+}
+
+type AnnouncementDocumentsRelationship implements DocumentProperties {
+  cursor: String!
+  node: Document!
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input AnnouncementDocumentsUpdateConnectionInput {
+  node: DocumentUpdateInput
+  edge: DocumentPropertiesUpdateInput
+}
+
+input AnnouncementDocumentsUpdateFieldInput {
+  where: AnnouncementDocumentsConnectionWhere
+  connectOrCreate: [AnnouncementDocumentsConnectOrCreateFieldInput!]
+  connect: [AnnouncementDocumentsConnectFieldInput!]
+  disconnect: [AnnouncementDocumentsDisconnectFieldInput!]
+  create: [AnnouncementDocumentsCreateFieldInput!]
+  update: AnnouncementDocumentsUpdateConnectionInput
+  delete: [AnnouncementDocumentsDeleteFieldInput!]
+}
+
+type AnnouncementEdge {
+  cursor: String!
+  node: Announcement!
+}
+
+type AnnouncementImageImagesAggregationSelection {
+  count: Int!
+  node: AnnouncementImageImagesNodeAggregateSelection
+}
+
+type AnnouncementImageImagesNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  name: StringAggregateSelectionNullable!
+  url: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+}
+
+input AnnouncementImagesAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementImagesAggregateInput!]
+  OR: [AnnouncementImagesAggregateInput!]
+  NOT: AnnouncementImagesAggregateInput
+  node: AnnouncementImagesNodeAggregationWhereInput
+}
+
+input AnnouncementImagesConnectFieldInput {
+  edge: ImagePropertiesCreateInput
+  where: ImageConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+}
+
+type AnnouncementImagesConnection {
+  edges: [AnnouncementImagesRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementImagesConnectionSort {
+  node: ImageSort
+  edge: ImagePropertiesSort
+}
+
+input AnnouncementImagesConnectionWhere {
+  OR: [AnnouncementImagesConnectionWhere!]
+  AND: [AnnouncementImagesConnectionWhere!]
+  NOT: AnnouncementImagesConnectionWhere
+  node: ImageWhere
+  edge: ImagePropertiesWhere
+}
+
+input AnnouncementImagesConnectOrCreateFieldInput {
+  where: ImageConnectOrCreateWhere!
+  onCreate: AnnouncementImagesConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementImagesConnectOrCreateFieldInputOnCreate {
+  node: ImageOnCreateInput!
+  edge: ImagePropertiesCreateInput
+}
+
+input AnnouncementImagesCreateFieldInput {
+  edge: ImagePropertiesCreateInput
+  node: ImageCreateInput!
+}
+
+input AnnouncementImagesDeleteFieldInput {
+  where: AnnouncementImagesConnectionWhere
+}
+
+input AnnouncementImagesDisconnectFieldInput {
+  where: AnnouncementImagesConnectionWhere
+}
+
+input AnnouncementImagesFieldInput {
+  connectOrCreate: [AnnouncementImagesConnectOrCreateFieldInput!]
+  connect: [AnnouncementImagesConnectFieldInput!]
+  create: [AnnouncementImagesCreateFieldInput!]
+}
+
+input AnnouncementImagesNodeAggregationWhereInput {
+  AND: [AnnouncementImagesNodeAggregationWhereInput!]
+  OR: [AnnouncementImagesNodeAggregationWhereInput!]
+  NOT: AnnouncementImagesNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  name_AVERAGE_LENGTH_EQUAL: Float
+  name_LONGEST_LENGTH_EQUAL: Int
+  name_SHORTEST_LENGTH_EQUAL: Int
+  name_AVERAGE_LENGTH_GT: Float
+  name_LONGEST_LENGTH_GT: Int
+  name_SHORTEST_LENGTH_GT: Int
+  name_AVERAGE_LENGTH_GTE: Float
+  name_LONGEST_LENGTH_GTE: Int
+  name_SHORTEST_LENGTH_GTE: Int
+  name_AVERAGE_LENGTH_LT: Float
+  name_LONGEST_LENGTH_LT: Int
+  name_SHORTEST_LENGTH_LT: Int
+  name_AVERAGE_LENGTH_LTE: Float
+  name_LONGEST_LENGTH_LTE: Int
+  name_SHORTEST_LENGTH_LTE: Int
+  url_AVERAGE_LENGTH_EQUAL: Float
+  url_LONGEST_LENGTH_EQUAL: Int
+  url_SHORTEST_LENGTH_EQUAL: Int
+  url_AVERAGE_LENGTH_GT: Float
+  url_LONGEST_LENGTH_GT: Int
+  url_SHORTEST_LENGTH_GT: Int
+  url_AVERAGE_LENGTH_GTE: Float
+  url_LONGEST_LENGTH_GTE: Int
+  url_SHORTEST_LENGTH_GTE: Int
+  url_AVERAGE_LENGTH_LT: Float
+  url_LONGEST_LENGTH_LT: Int
+  url_SHORTEST_LENGTH_LT: Int
+  url_AVERAGE_LENGTH_LTE: Float
+  url_LONGEST_LENGTH_LTE: Int
+  url_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+}
+
+type AnnouncementImagesRelationship implements ImageProperties {
+  cursor: String!
+  node: Image!
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input AnnouncementImagesUpdateConnectionInput {
+  node: ImageUpdateInput
+  edge: ImagePropertiesUpdateInput
+}
+
+input AnnouncementImagesUpdateFieldInput {
+  where: AnnouncementImagesConnectionWhere
+  connectOrCreate: [AnnouncementImagesConnectOrCreateFieldInput!]
+  connect: [AnnouncementImagesConnectFieldInput!]
+  disconnect: [AnnouncementImagesDisconnectFieldInput!]
+  create: [AnnouncementImagesCreateFieldInput!]
+  update: AnnouncementImagesUpdateConnectionInput
+  delete: [AnnouncementImagesDeleteFieldInput!]
+}
+
+type AnnouncementIntegration {
+  id: Int
+  isDeleted: Boolean!
+  labels: [String!]
+  isActive: Boolean
+  description: String
+  trId: String
+  createdAt: DateTime
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  type: String
+  updatedAt: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String!
+  updateAnnouncementWintegrationUrl: String!
+  transactionId: String
+  announcementIntegrationMainAggregate(where: AnnouncementIntegrationMainWhere, directed: Boolean = true): AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainAggregationSelection
+  announcementIntegrationMain(where: AnnouncementIntegrationMainWhere, options: AnnouncementIntegrationMainOptions, directed: Boolean = true): [AnnouncementIntegrationMain!]!
+  announcementAggregate(where: AnnouncementWhere, directed: Boolean = true): AnnouncementIntegrationAnnouncementAnnouncementAggregationSelection
+  announcement(where: AnnouncementWhere, options: AnnouncementOptions, directed: Boolean = true): [Announcement!]!
+  announcementIntegrationMainConnection(where: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementIntegrationAnnouncementIntegrationMainConnectionSort!]): AnnouncementIntegrationAnnouncementIntegrationMainConnection!
+  announcementConnection(where: AnnouncementIntegrationAnnouncementConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementIntegrationAnnouncementConnectionSort!]): AnnouncementIntegrationAnnouncementConnection!
+}
+
+type AnnouncementIntegrationAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  type: StringAggregateSelectionNullable!
+  updatedAt: StringAggregateSelectionNullable!
+  createAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  updateAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementIntegrationAnnouncementAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementIntegrationAnnouncementAggregateInput!]
+  OR: [AnnouncementIntegrationAnnouncementAggregateInput!]
+  NOT: AnnouncementIntegrationAnnouncementAggregateInput
+  node: AnnouncementIntegrationAnnouncementNodeAggregationWhereInput
+  edge: AnnouncementIntegrationAnnouncementEdgeAggregationWhereInput
+}
+
+type AnnouncementIntegrationAnnouncementAnnouncementAggregationSelection {
+  count: Int!
+  node: AnnouncementIntegrationAnnouncementAnnouncementNodeAggregateSelection
+  edge: AnnouncementIntegrationAnnouncementAnnouncementEdgeAggregateSelection
+}
+
+type AnnouncementIntegrationAnnouncementAnnouncementEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementIntegrationAnnouncementAnnouncementNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  title: StringAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  startDate: DateTimeAggregateSelectionNullable!
+  endDate: DateTimeAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  updatedAt: DateTimeAggregateSelectionNullable!
+  announcementStatus: StringAggregateSelectionNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementIntegrationAnnouncementConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementConnectInput!]
+}
+
+type AnnouncementIntegrationAnnouncementConnection {
+  edges: [AnnouncementIntegrationAnnouncementRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementIntegrationAnnouncementConnectionSort {
+  node: AnnouncementSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementIntegrationAnnouncementConnectionWhere {
+  OR: [AnnouncementIntegrationAnnouncementConnectionWhere!]
+  AND: [AnnouncementIntegrationAnnouncementConnectionWhere!]
+  NOT: AnnouncementIntegrationAnnouncementConnectionWhere
+  node: AnnouncementWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementIntegrationAnnouncementConnectOrCreateFieldInput {
+  where: AnnouncementConnectOrCreateWhere!
+  onCreate: AnnouncementIntegrationAnnouncementConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementIntegrationAnnouncementConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementIntegrationAnnouncementCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementCreateInput!
+}
+
+input AnnouncementIntegrationAnnouncementDeleteFieldInput {
+  where: AnnouncementIntegrationAnnouncementConnectionWhere
+  delete: AnnouncementDeleteInput
+}
+
+input AnnouncementIntegrationAnnouncementDisconnectFieldInput {
+  where: AnnouncementIntegrationAnnouncementConnectionWhere
+  disconnect: AnnouncementDisconnectInput
+}
+
+input AnnouncementIntegrationAnnouncementEdgeAggregationWhereInput {
+  AND: [AnnouncementIntegrationAnnouncementEdgeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationAnnouncementEdgeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationAnnouncementEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementIntegrationAnnouncementFieldInput {
+  connectOrCreate: [AnnouncementIntegrationAnnouncementConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationAnnouncementConnectFieldInput!]
+  create: [AnnouncementIntegrationAnnouncementCreateFieldInput!]
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementIntegrationAnnouncementIntegrationMainAggregateInput!]
+  OR: [AnnouncementIntegrationAnnouncementIntegrationMainAggregateInput!]
+  NOT: AnnouncementIntegrationAnnouncementIntegrationMainAggregateInput
+  node: AnnouncementIntegrationAnnouncementIntegrationMainNodeAggregationWhereInput
+  edge: AnnouncementIntegrationAnnouncementIntegrationMainEdgeAggregationWhereInput
+}
+
+type AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainAggregationSelection {
+  count: Int!
+  node: AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainNodeAggregateSelection
+  edge: AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainEdgeAggregateSelection
+}
+
+type AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementIntegrationAnnouncementIntegrationMainAnnouncementIntegrationMainNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  realm: StringAggregateSelectionNonNullable!
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementIntegrationMainConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementIntegrationMainConnectInput!]
+}
+
+type AnnouncementIntegrationAnnouncementIntegrationMainConnection {
+  edges: [AnnouncementIntegrationAnnouncementIntegrationMainRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainConnectionSort {
+  node: AnnouncementIntegrationMainSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere {
+  OR: [AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere!]
+  AND: [AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere!]
+  NOT: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+  node: AnnouncementIntegrationMainWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainConnectOrCreateFieldInput {
+  where: AnnouncementIntegrationMainConnectOrCreateWhere!
+  onCreate: AnnouncementIntegrationAnnouncementIntegrationMainConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementIntegrationMainOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementIntegrationMainCreateInput!
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainDeleteFieldInput {
+  where: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+  delete: AnnouncementIntegrationMainDeleteInput
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainDisconnectFieldInput {
+  where: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+  disconnect: AnnouncementIntegrationMainDisconnectInput
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainEdgeAggregationWhereInput {
+  AND: [AnnouncementIntegrationAnnouncementIntegrationMainEdgeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationAnnouncementIntegrationMainEdgeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationAnnouncementIntegrationMainEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainFieldInput {
+  connectOrCreate: [AnnouncementIntegrationAnnouncementIntegrationMainConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationAnnouncementIntegrationMainConnectFieldInput!]
+  create: [AnnouncementIntegrationAnnouncementIntegrationMainCreateFieldInput!]
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainNodeAggregationWhereInput {
+  AND: [AnnouncementIntegrationAnnouncementIntegrationMainNodeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationAnnouncementIntegrationMainNodeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationAnnouncementIntegrationMainNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  realm_AVERAGE_LENGTH_EQUAL: Float
+  realm_LONGEST_LENGTH_EQUAL: Int
+  realm_SHORTEST_LENGTH_EQUAL: Int
+  realm_AVERAGE_LENGTH_GT: Float
+  realm_LONGEST_LENGTH_GT: Int
+  realm_SHORTEST_LENGTH_GT: Int
+  realm_AVERAGE_LENGTH_GTE: Float
+  realm_LONGEST_LENGTH_GTE: Int
+  realm_SHORTEST_LENGTH_GTE: Int
+  realm_AVERAGE_LENGTH_LT: Float
+  realm_LONGEST_LENGTH_LT: Int
+  realm_SHORTEST_LENGTH_LT: Int
+  realm_AVERAGE_LENGTH_LTE: Float
+  realm_LONGEST_LENGTH_LTE: Int
+  realm_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementIntegrationAnnouncementIntegrationMainRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: AnnouncementIntegrationMain!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainUpdateConnectionInput {
+  node: AnnouncementIntegrationMainUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementIntegrationAnnouncementIntegrationMainUpdateFieldInput {
+  where: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+  connectOrCreate: [AnnouncementIntegrationAnnouncementIntegrationMainConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationAnnouncementIntegrationMainConnectFieldInput!]
+  disconnect: [AnnouncementIntegrationAnnouncementIntegrationMainDisconnectFieldInput!]
+  create: [AnnouncementIntegrationAnnouncementIntegrationMainCreateFieldInput!]
+  update: AnnouncementIntegrationAnnouncementIntegrationMainUpdateConnectionInput
+  delete: [AnnouncementIntegrationAnnouncementIntegrationMainDeleteFieldInput!]
+}
+
+input AnnouncementIntegrationAnnouncementNodeAggregationWhereInput {
+  AND: [AnnouncementIntegrationAnnouncementNodeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationAnnouncementNodeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationAnnouncementNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  title_AVERAGE_LENGTH_EQUAL: Float
+  title_LONGEST_LENGTH_EQUAL: Int
+  title_SHORTEST_LENGTH_EQUAL: Int
+  title_AVERAGE_LENGTH_GT: Float
+  title_LONGEST_LENGTH_GT: Int
+  title_SHORTEST_LENGTH_GT: Int
+  title_AVERAGE_LENGTH_GTE: Float
+  title_LONGEST_LENGTH_GTE: Int
+  title_SHORTEST_LENGTH_GTE: Int
+  title_AVERAGE_LENGTH_LT: Float
+  title_LONGEST_LENGTH_LT: Int
+  title_SHORTEST_LENGTH_LT: Int
+  title_AVERAGE_LENGTH_LTE: Float
+  title_LONGEST_LENGTH_LTE: Int
+  title_SHORTEST_LENGTH_LTE: Int
+  description_AVERAGE_LENGTH_EQUAL: Float
+  description_LONGEST_LENGTH_EQUAL: Int
+  description_SHORTEST_LENGTH_EQUAL: Int
+  description_AVERAGE_LENGTH_GT: Float
+  description_LONGEST_LENGTH_GT: Int
+  description_SHORTEST_LENGTH_GT: Int
+  description_AVERAGE_LENGTH_GTE: Float
+  description_LONGEST_LENGTH_GTE: Int
+  description_SHORTEST_LENGTH_GTE: Int
+  description_AVERAGE_LENGTH_LT: Float
+  description_LONGEST_LENGTH_LT: Int
+  description_SHORTEST_LENGTH_LT: Int
+  description_AVERAGE_LENGTH_LTE: Float
+  description_LONGEST_LENGTH_LTE: Int
+  description_SHORTEST_LENGTH_LTE: Int
+  startDate_MIN_EQUAL: DateTime
+  startDate_MAX_EQUAL: DateTime
+  startDate_MIN_GT: DateTime
+  startDate_MAX_GT: DateTime
+  startDate_MIN_GTE: DateTime
+  startDate_MAX_GTE: DateTime
+  startDate_MIN_LT: DateTime
+  startDate_MAX_LT: DateTime
+  startDate_MIN_LTE: DateTime
+  startDate_MAX_LTE: DateTime
+  endDate_MIN_EQUAL: DateTime
+  endDate_MAX_EQUAL: DateTime
+  endDate_MIN_GT: DateTime
+  endDate_MAX_GT: DateTime
+  endDate_MIN_GTE: DateTime
+  endDate_MAX_GTE: DateTime
+  endDate_MIN_LT: DateTime
+  endDate_MAX_LT: DateTime
+  endDate_MIN_LTE: DateTime
+  endDate_MAX_LTE: DateTime
+  trId_AVERAGE_LENGTH_EQUAL: Float
+  trId_LONGEST_LENGTH_EQUAL: Int
+  trId_SHORTEST_LENGTH_EQUAL: Int
+  trId_AVERAGE_LENGTH_GT: Float
+  trId_LONGEST_LENGTH_GT: Int
+  trId_SHORTEST_LENGTH_GT: Int
+  trId_AVERAGE_LENGTH_GTE: Float
+  trId_LONGEST_LENGTH_GTE: Int
+  trId_SHORTEST_LENGTH_GTE: Int
+  trId_AVERAGE_LENGTH_LT: Float
+  trId_LONGEST_LENGTH_LT: Int
+  trId_SHORTEST_LENGTH_LT: Int
+  trId_AVERAGE_LENGTH_LTE: Float
+  trId_LONGEST_LENGTH_LTE: Int
+  trId_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+  key_AVERAGE_LENGTH_EQUAL: Float
+  key_LONGEST_LENGTH_EQUAL: Int
+  key_SHORTEST_LENGTH_EQUAL: Int
+  key_AVERAGE_LENGTH_GT: Float
+  key_LONGEST_LENGTH_GT: Int
+  key_SHORTEST_LENGTH_GT: Int
+  key_AVERAGE_LENGTH_GTE: Float
+  key_LONGEST_LENGTH_GTE: Int
+  key_SHORTEST_LENGTH_GTE: Int
+  key_AVERAGE_LENGTH_LT: Float
+  key_LONGEST_LENGTH_LT: Int
+  key_SHORTEST_LENGTH_LT: Int
+  key_AVERAGE_LENGTH_LTE: Float
+  key_LONGEST_LENGTH_LTE: Int
+  key_SHORTEST_LENGTH_LTE: Int
+  updatedAt_MIN_EQUAL: DateTime
+  updatedAt_MAX_EQUAL: DateTime
+  updatedAt_MIN_GT: DateTime
+  updatedAt_MAX_GT: DateTime
+  updatedAt_MIN_GTE: DateTime
+  updatedAt_MAX_GTE: DateTime
+  updatedAt_MIN_LT: DateTime
+  updatedAt_MAX_LT: DateTime
+  updatedAt_MIN_LTE: DateTime
+  updatedAt_MAX_LTE: DateTime
+  announcementStatus_AVERAGE_LENGTH_EQUAL: Float
+  announcementStatus_LONGEST_LENGTH_EQUAL: Int
+  announcementStatus_SHORTEST_LENGTH_EQUAL: Int
+  announcementStatus_AVERAGE_LENGTH_GT: Float
+  announcementStatus_LONGEST_LENGTH_GT: Int
+  announcementStatus_SHORTEST_LENGTH_GT: Int
+  announcementStatus_AVERAGE_LENGTH_GTE: Float
+  announcementStatus_LONGEST_LENGTH_GTE: Int
+  announcementStatus_SHORTEST_LENGTH_GTE: Int
+  announcementStatus_AVERAGE_LENGTH_LT: Float
+  announcementStatus_LONGEST_LENGTH_LT: Int
+  announcementStatus_SHORTEST_LENGTH_LT: Int
+  announcementStatus_AVERAGE_LENGTH_LTE: Float
+  announcementStatus_LONGEST_LENGTH_LTE: Int
+  announcementStatus_SHORTEST_LENGTH_LTE: Int
+  transactionId_AVERAGE_LENGTH_EQUAL: Float
+  transactionId_LONGEST_LENGTH_EQUAL: Int
+  transactionId_SHORTEST_LENGTH_EQUAL: Int
+  transactionId_AVERAGE_LENGTH_GT: Float
+  transactionId_LONGEST_LENGTH_GT: Int
+  transactionId_SHORTEST_LENGTH_GT: Int
+  transactionId_AVERAGE_LENGTH_GTE: Float
+  transactionId_LONGEST_LENGTH_GTE: Int
+  transactionId_SHORTEST_LENGTH_GTE: Int
+  transactionId_AVERAGE_LENGTH_LT: Float
+  transactionId_LONGEST_LENGTH_LT: Int
+  transactionId_SHORTEST_LENGTH_LT: Int
+  transactionId_AVERAGE_LENGTH_LTE: Float
+  transactionId_LONGEST_LENGTH_LTE: Int
+  transactionId_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementIntegrationAnnouncementRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: Announcement!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementIntegrationAnnouncementUpdateConnectionInput {
+  node: AnnouncementUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementIntegrationAnnouncementUpdateFieldInput {
+  where: AnnouncementIntegrationAnnouncementConnectionWhere
+  connectOrCreate: [AnnouncementIntegrationAnnouncementConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationAnnouncementConnectFieldInput!]
+  disconnect: [AnnouncementIntegrationAnnouncementDisconnectFieldInput!]
+  create: [AnnouncementIntegrationAnnouncementCreateFieldInput!]
+  update: AnnouncementIntegrationAnnouncementUpdateConnectionInput
+  delete: [AnnouncementIntegrationAnnouncementDeleteFieldInput!]
+}
+
+input AnnouncementIntegrationConnectInput {
+  announcementIntegrationMain: [AnnouncementIntegrationAnnouncementIntegrationMainConnectFieldInput!]
+  announcement: [AnnouncementIntegrationAnnouncementConnectFieldInput!]
+}
+
+input AnnouncementIntegrationConnectOrCreateWhere {
+  node: AnnouncementIntegrationUniqueWhere!
+}
+
+input AnnouncementIntegrationConnectWhere {
+  node: AnnouncementIntegrationWhere!
+}
+
+input AnnouncementIntegrationCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  labels: [String!]
+  isActive: Boolean
+  description: String
+  trId: String
+  createdAt: DateTime
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  type: String
+  updatedAt: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String!
+  updateAnnouncementWintegrationUrl: String!
+  transactionId: String
+  announcementIntegrationMain: AnnouncementIntegrationAnnouncementIntegrationMainFieldInput
+  announcement: AnnouncementIntegrationAnnouncementFieldInput
+}
+
+input AnnouncementIntegrationDeleteInput {
+  announcementIntegrationMain: [AnnouncementIntegrationAnnouncementIntegrationMainDeleteFieldInput!]
+  announcement: [AnnouncementIntegrationAnnouncementDeleteFieldInput!]
+}
+
+input AnnouncementIntegrationDisconnectInput {
+  announcementIntegrationMain: [AnnouncementIntegrationAnnouncementIntegrationMainDisconnectFieldInput!]
+  announcement: [AnnouncementIntegrationAnnouncementDisconnectFieldInput!]
+}
+
+type AnnouncementIntegrationEdge {
+  cursor: String!
+  node: AnnouncementIntegration!
+}
+
+type AnnouncementIntegrationMain {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]
+  announcementIntegrationAggregate(where: AnnouncementIntegrationWhere, directed: Boolean = true): AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationAggregationSelection
+  announcementIntegration(where: AnnouncementIntegrationWhere, options: AnnouncementIntegrationOptions, directed: Boolean = true): [AnnouncementIntegration!]!
+  announcementIntegrationConnection(where: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementIntegrationMainAnnouncementIntegrationConnectionSort!]): AnnouncementIntegrationMainAnnouncementIntegrationConnection!
+}
+
+type AnnouncementIntegrationMainAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  realm: StringAggregateSelectionNonNullable!
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementIntegrationMainAnnouncementIntegrationAggregateInput!]
+  OR: [AnnouncementIntegrationMainAnnouncementIntegrationAggregateInput!]
+  NOT: AnnouncementIntegrationMainAnnouncementIntegrationAggregateInput
+  node: AnnouncementIntegrationMainAnnouncementIntegrationNodeAggregationWhereInput
+  edge: AnnouncementIntegrationMainAnnouncementIntegrationEdgeAggregationWhereInput
+}
+
+type AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationAggregationSelection {
+  count: Int!
+  node: AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationNodeAggregateSelection
+  edge: AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationEdgeAggregateSelection
+}
+
+type AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementIntegrationMainAnnouncementIntegrationAnnouncementIntegrationNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  type: StringAggregateSelectionNullable!
+  updatedAt: StringAggregateSelectionNullable!
+  createAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  updateAnnouncementWintegrationUrl: StringAggregateSelectionNonNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementIntegrationConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementIntegrationConnectInput!]
+}
+
+type AnnouncementIntegrationMainAnnouncementIntegrationConnection {
+  edges: [AnnouncementIntegrationMainAnnouncementIntegrationRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationConnectionSort {
+  node: AnnouncementIntegrationSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere {
+  OR: [AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere!]
+  AND: [AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere!]
+  NOT: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+  node: AnnouncementIntegrationWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationConnectOrCreateFieldInput {
+  where: AnnouncementIntegrationConnectOrCreateWhere!
+  onCreate: AnnouncementIntegrationMainAnnouncementIntegrationConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementIntegrationOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementIntegrationCreateInput!
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationDeleteFieldInput {
+  where: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+  delete: AnnouncementIntegrationDeleteInput
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationDisconnectFieldInput {
+  where: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+  disconnect: AnnouncementIntegrationDisconnectInput
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationEdgeAggregationWhereInput {
+  AND: [AnnouncementIntegrationMainAnnouncementIntegrationEdgeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationMainAnnouncementIntegrationEdgeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationMainAnnouncementIntegrationEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationFieldInput {
+  connectOrCreate: [AnnouncementIntegrationMainAnnouncementIntegrationConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationMainAnnouncementIntegrationConnectFieldInput!]
+  create: [AnnouncementIntegrationMainAnnouncementIntegrationCreateFieldInput!]
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationNodeAggregationWhereInput {
+  AND: [AnnouncementIntegrationMainAnnouncementIntegrationNodeAggregationWhereInput!]
+  OR: [AnnouncementIntegrationMainAnnouncementIntegrationNodeAggregationWhereInput!]
+  NOT: AnnouncementIntegrationMainAnnouncementIntegrationNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  description_AVERAGE_LENGTH_EQUAL: Float
+  description_LONGEST_LENGTH_EQUAL: Int
+  description_SHORTEST_LENGTH_EQUAL: Int
+  description_AVERAGE_LENGTH_GT: Float
+  description_LONGEST_LENGTH_GT: Int
+  description_SHORTEST_LENGTH_GT: Int
+  description_AVERAGE_LENGTH_GTE: Float
+  description_LONGEST_LENGTH_GTE: Int
+  description_SHORTEST_LENGTH_GTE: Int
+  description_AVERAGE_LENGTH_LT: Float
+  description_LONGEST_LENGTH_LT: Int
+  description_SHORTEST_LENGTH_LT: Int
+  description_AVERAGE_LENGTH_LTE: Float
+  description_LONGEST_LENGTH_LTE: Int
+  description_SHORTEST_LENGTH_LTE: Int
+  trId_AVERAGE_LENGTH_EQUAL: Float
+  trId_LONGEST_LENGTH_EQUAL: Int
+  trId_SHORTEST_LENGTH_EQUAL: Int
+  trId_AVERAGE_LENGTH_GT: Float
+  trId_LONGEST_LENGTH_GT: Int
+  trId_SHORTEST_LENGTH_GT: Int
+  trId_AVERAGE_LENGTH_GTE: Float
+  trId_LONGEST_LENGTH_GTE: Int
+  trId_SHORTEST_LENGTH_GTE: Int
+  trId_AVERAGE_LENGTH_LT: Float
+  trId_LONGEST_LENGTH_LT: Int
+  trId_SHORTEST_LENGTH_LT: Int
+  trId_AVERAGE_LENGTH_LTE: Float
+  trId_LONGEST_LENGTH_LTE: Int
+  trId_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+  key_AVERAGE_LENGTH_EQUAL: Float
+  key_LONGEST_LENGTH_EQUAL: Int
+  key_SHORTEST_LENGTH_EQUAL: Int
+  key_AVERAGE_LENGTH_GT: Float
+  key_LONGEST_LENGTH_GT: Int
+  key_SHORTEST_LENGTH_GT: Int
+  key_AVERAGE_LENGTH_GTE: Float
+  key_LONGEST_LENGTH_GTE: Int
+  key_SHORTEST_LENGTH_GTE: Int
+  key_AVERAGE_LENGTH_LT: Float
+  key_LONGEST_LENGTH_LT: Int
+  key_SHORTEST_LENGTH_LT: Int
+  key_AVERAGE_LENGTH_LTE: Float
+  key_LONGEST_LENGTH_LTE: Int
+  key_SHORTEST_LENGTH_LTE: Int
+  type_AVERAGE_LENGTH_EQUAL: Float
+  type_LONGEST_LENGTH_EQUAL: Int
+  type_SHORTEST_LENGTH_EQUAL: Int
+  type_AVERAGE_LENGTH_GT: Float
+  type_LONGEST_LENGTH_GT: Int
+  type_SHORTEST_LENGTH_GT: Int
+  type_AVERAGE_LENGTH_GTE: Float
+  type_LONGEST_LENGTH_GTE: Int
+  type_SHORTEST_LENGTH_GTE: Int
+  type_AVERAGE_LENGTH_LT: Float
+  type_LONGEST_LENGTH_LT: Int
+  type_SHORTEST_LENGTH_LT: Int
+  type_AVERAGE_LENGTH_LTE: Float
+  type_LONGEST_LENGTH_LTE: Int
+  type_SHORTEST_LENGTH_LTE: Int
+  updatedAt_AVERAGE_LENGTH_EQUAL: Float
+  updatedAt_LONGEST_LENGTH_EQUAL: Int
+  updatedAt_SHORTEST_LENGTH_EQUAL: Int
+  updatedAt_AVERAGE_LENGTH_GT: Float
+  updatedAt_LONGEST_LENGTH_GT: Int
+  updatedAt_SHORTEST_LENGTH_GT: Int
+  updatedAt_AVERAGE_LENGTH_GTE: Float
+  updatedAt_LONGEST_LENGTH_GTE: Int
+  updatedAt_SHORTEST_LENGTH_GTE: Int
+  updatedAt_AVERAGE_LENGTH_LT: Float
+  updatedAt_LONGEST_LENGTH_LT: Int
+  updatedAt_SHORTEST_LENGTH_LT: Int
+  updatedAt_AVERAGE_LENGTH_LTE: Float
+  updatedAt_LONGEST_LENGTH_LTE: Int
+  updatedAt_SHORTEST_LENGTH_LTE: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_EQUAL: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_EQUAL: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_EQUAL: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_GT: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_GT: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_GT: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_GTE: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_GTE: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_GTE: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_LT: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_LT: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_LT: Int
+  createAnnouncementWintegrationUrl_AVERAGE_LENGTH_LTE: Float
+  createAnnouncementWintegrationUrl_LONGEST_LENGTH_LTE: Int
+  createAnnouncementWintegrationUrl_SHORTEST_LENGTH_LTE: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_EQUAL: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_EQUAL: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_EQUAL: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_GT: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_GT: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_GT: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_GTE: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_GTE: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_GTE: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_LT: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_LT: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_LT: Int
+  updateAnnouncementWintegrationUrl_AVERAGE_LENGTH_LTE: Float
+  updateAnnouncementWintegrationUrl_LONGEST_LENGTH_LTE: Int
+  updateAnnouncementWintegrationUrl_SHORTEST_LENGTH_LTE: Int
+  transactionId_AVERAGE_LENGTH_EQUAL: Float
+  transactionId_LONGEST_LENGTH_EQUAL: Int
+  transactionId_SHORTEST_LENGTH_EQUAL: Int
+  transactionId_AVERAGE_LENGTH_GT: Float
+  transactionId_LONGEST_LENGTH_GT: Int
+  transactionId_SHORTEST_LENGTH_GT: Int
+  transactionId_AVERAGE_LENGTH_GTE: Float
+  transactionId_LONGEST_LENGTH_GTE: Int
+  transactionId_SHORTEST_LENGTH_GTE: Int
+  transactionId_AVERAGE_LENGTH_LT: Float
+  transactionId_LONGEST_LENGTH_LT: Int
+  transactionId_SHORTEST_LENGTH_LT: Int
+  transactionId_AVERAGE_LENGTH_LTE: Float
+  transactionId_LONGEST_LENGTH_LTE: Int
+  transactionId_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementIntegrationMainAnnouncementIntegrationRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: AnnouncementIntegration!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationUpdateConnectionInput {
+  node: AnnouncementIntegrationUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementIntegrationMainAnnouncementIntegrationUpdateFieldInput {
+  where: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+  connectOrCreate: [AnnouncementIntegrationMainAnnouncementIntegrationConnectOrCreateFieldInput!]
+  connect: [AnnouncementIntegrationMainAnnouncementIntegrationConnectFieldInput!]
+  disconnect: [AnnouncementIntegrationMainAnnouncementIntegrationDisconnectFieldInput!]
+  create: [AnnouncementIntegrationMainAnnouncementIntegrationCreateFieldInput!]
+  update: AnnouncementIntegrationMainAnnouncementIntegrationUpdateConnectionInput
+  delete: [AnnouncementIntegrationMainAnnouncementIntegrationDeleteFieldInput!]
+}
+
+input AnnouncementIntegrationMainConnectInput {
+  announcementIntegration: [AnnouncementIntegrationMainAnnouncementIntegrationConnectFieldInput!]
+}
+
+input AnnouncementIntegrationMainConnectOrCreateWhere {
+  node: AnnouncementIntegrationMainUniqueWhere!
+}
+
+input AnnouncementIntegrationMainConnectWhere {
+  node: AnnouncementIntegrationMainWhere!
+}
+
+input AnnouncementIntegrationMainCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]
+  announcementIntegration: AnnouncementIntegrationMainAnnouncementIntegrationFieldInput
+}
+
+input AnnouncementIntegrationMainDeleteInput {
+  announcementIntegration: [AnnouncementIntegrationMainAnnouncementIntegrationDeleteFieldInput!]
+}
+
+input AnnouncementIntegrationMainDisconnectInput {
+  announcementIntegration: [AnnouncementIntegrationMainAnnouncementIntegrationDisconnectFieldInput!]
+}
+
+type AnnouncementIntegrationMainEdge {
+  cursor: String!
+  node: AnnouncementIntegrationMain!
+}
+
+input AnnouncementIntegrationMainOnCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]
+}
+
+input AnnouncementIntegrationMainOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more AnnouncementIntegrationMainSort objects to sort
+  AnnouncementIntegrationMains by. The sorts will be applied in the order in
+  which they are arranged in the array.
+  """
+  sort: [AnnouncementIntegrationMainSort!]
+}
+
+type AnnouncementIntegrationMainsConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [AnnouncementIntegrationMainEdge!]!
+}
+
+"""
+Fields to sort AnnouncementIntegrationMains by. The order in which sorts are
+applied is not guaranteed when specifying many fields in one
+AnnouncementIntegrationMainSort object.
+"""
+input AnnouncementIntegrationMainSort {
+  id: SortDirection
+  isDeleted: SortDirection
+  realm: SortDirection
+}
+
+input AnnouncementIntegrationMainUniqueWhere {
+  id: Int
+}
+
+input AnnouncementIntegrationMainUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  isDeleted: Boolean
+  realm: String
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  announcementIntegration: [AnnouncementIntegrationMainAnnouncementIntegrationUpdateFieldInput!]
+}
+
+input AnnouncementIntegrationMainWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  isDeleted: Boolean
+  realm: String
+  realm_IN: [String!]
+  realm_CONTAINS: String
+  realm_STARTS_WITH: String
+  realm_ENDS_WITH: String
+  realm_MATCHES: String
+  labels: [String!]
+  labels_INCLUDES: String
+  OR: [AnnouncementIntegrationMainWhere!]
+  AND: [AnnouncementIntegrationMainWhere!]
+  NOT: AnnouncementIntegrationMainWhere
+
+  """
+  Return AnnouncementIntegrationMains where all of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_ALL: AnnouncementIntegrationWhere
+
+  """
+  Return AnnouncementIntegrationMains where none of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_NONE: AnnouncementIntegrationWhere
+
+  """
+  Return AnnouncementIntegrationMains where one of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_SINGLE: AnnouncementIntegrationWhere
+
+  """
+  Return AnnouncementIntegrationMains where some of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_SOME: AnnouncementIntegrationWhere
+  announcementIntegrationAggregate: AnnouncementIntegrationMainAnnouncementIntegrationAggregateInput
+
+  """
+  Return AnnouncementIntegrationMains where all of the related
+  AnnouncementIntegrationMainAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_ALL: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+
+  """
+  Return AnnouncementIntegrationMains where none of the related
+  AnnouncementIntegrationMainAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_NONE: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+
+  """
+  Return AnnouncementIntegrationMains where one of the related
+  AnnouncementIntegrationMainAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_SINGLE: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+
+  """
+  Return AnnouncementIntegrationMains where some of the related
+  AnnouncementIntegrationMainAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_SOME: AnnouncementIntegrationMainAnnouncementIntegrationConnectionWhere
+}
+
+input AnnouncementIntegrationOnCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  labels: [String!]
+  isActive: Boolean
+  description: String
+  trId: String
+  createdAt: DateTime
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  type: String
+  updatedAt: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String!
+  updateAnnouncementWintegrationUrl: String!
+  transactionId: String
+}
+
+input AnnouncementIntegrationOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more AnnouncementIntegrationSort objects to sort
+  AnnouncementIntegrations by. The sorts will be applied in the order in which
+  they are arranged in the array.
+  """
+  sort: [AnnouncementIntegrationSort!]
+}
+
+type AnnouncementIntegrationsConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [AnnouncementIntegrationEdge!]!
+}
+
+"""
+Fields to sort AnnouncementIntegrations by. The order in which sorts are applied
+is not guaranteed when specifying many fields in one AnnouncementIntegrationSort object.
+"""
+input AnnouncementIntegrationSort {
+  id: SortDirection
+  isDeleted: SortDirection
+  isActive: SortDirection
+  description: SortDirection
+  trId: SortDirection
+  createdAt: SortDirection
+  canDelete: SortDirection
+  key: SortDirection
+  type: SortDirection
+  updatedAt: SortDirection
+  canDisplay: SortDirection
+  createAnnouncementWintegrationUrl: SortDirection
+  updateAnnouncementWintegrationUrl: SortDirection
+  transactionId: SortDirection
+}
+
+input AnnouncementIntegrationUniqueWhere {
+  id: Int
+}
+
+input AnnouncementIntegrationUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  isDeleted: Boolean
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  isActive: Boolean
+  description: String
+  trId: String
+  createdAt: DateTime
+  canDelete: Boolean
+  tag: [String]
+  tag_POP: Int
+  tag_PUSH: [String]
+  key: String
+  type: String
+  updatedAt: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String
+  updateAnnouncementWintegrationUrl: String
+  transactionId: String
+  announcementIntegrationMain: [AnnouncementIntegrationAnnouncementIntegrationMainUpdateFieldInput!]
+  announcement: [AnnouncementIntegrationAnnouncementUpdateFieldInput!]
+}
+
+input AnnouncementIntegrationWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  isDeleted: Boolean
+  labels: [String!]
+  labels_INCLUDES: String
+  isActive: Boolean
+  description: String
+  description_IN: [String]
+  description_CONTAINS: String
+  description_STARTS_WITH: String
+  description_ENDS_WITH: String
+  description_MATCHES: String
+  trId: String
+  trId_IN: [String]
+  trId_CONTAINS: String
+  trId_STARTS_WITH: String
+  trId_ENDS_WITH: String
+  trId_MATCHES: String
+  createdAt: DateTime
+  createdAt_IN: [DateTime]
+  createdAt_LT: DateTime
+  createdAt_LTE: DateTime
+  createdAt_GT: DateTime
+  createdAt_GTE: DateTime
+  canDelete: Boolean
+  tag: [String]
+  tag_INCLUDES: String
+  key: String
+  key_IN: [String]
+  key_CONTAINS: String
+  key_STARTS_WITH: String
+  key_ENDS_WITH: String
+  key_MATCHES: String
+  type: String
+  type_IN: [String]
+  type_CONTAINS: String
+  type_STARTS_WITH: String
+  type_ENDS_WITH: String
+  type_MATCHES: String
+  updatedAt: String
+  updatedAt_IN: [String]
+  updatedAt_CONTAINS: String
+  updatedAt_STARTS_WITH: String
+  updatedAt_ENDS_WITH: String
+  updatedAt_MATCHES: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String
+  createAnnouncementWintegrationUrl_IN: [String!]
+  createAnnouncementWintegrationUrl_CONTAINS: String
+  createAnnouncementWintegrationUrl_STARTS_WITH: String
+  createAnnouncementWintegrationUrl_ENDS_WITH: String
+  createAnnouncementWintegrationUrl_MATCHES: String
+  updateAnnouncementWintegrationUrl: String
+  updateAnnouncementWintegrationUrl_IN: [String!]
+  updateAnnouncementWintegrationUrl_CONTAINS: String
+  updateAnnouncementWintegrationUrl_STARTS_WITH: String
+  updateAnnouncementWintegrationUrl_ENDS_WITH: String
+  updateAnnouncementWintegrationUrl_MATCHES: String
+  transactionId: String
+  transactionId_IN: [String]
+  transactionId_CONTAINS: String
+  transactionId_STARTS_WITH: String
+  transactionId_ENDS_WITH: String
+  transactionId_MATCHES: String
+  OR: [AnnouncementIntegrationWhere!]
+  AND: [AnnouncementIntegrationWhere!]
+  NOT: AnnouncementIntegrationWhere
+
+  """
+  Return AnnouncementIntegrations where all of the related AnnouncementIntegrationMains match this filter
+  """
+  announcementIntegrationMain_ALL: AnnouncementIntegrationMainWhere
+
+  """
+  Return AnnouncementIntegrations where none of the related AnnouncementIntegrationMains match this filter
+  """
+  announcementIntegrationMain_NONE: AnnouncementIntegrationMainWhere
+
+  """
+  Return AnnouncementIntegrations where one of the related AnnouncementIntegrationMains match this filter
+  """
+  announcementIntegrationMain_SINGLE: AnnouncementIntegrationMainWhere
+
+  """
+  Return AnnouncementIntegrations where some of the related AnnouncementIntegrationMains match this filter
+  """
+  announcementIntegrationMain_SOME: AnnouncementIntegrationMainWhere
+  announcementIntegrationMainAggregate: AnnouncementIntegrationAnnouncementIntegrationMainAggregateInput
+
+  """
+  Return AnnouncementIntegrations where all of the related Announcements match this filter
+  """
+  announcement_ALL: AnnouncementWhere
+
+  """
+  Return AnnouncementIntegrations where none of the related Announcements match this filter
+  """
+  announcement_NONE: AnnouncementWhere
+
+  """
+  Return AnnouncementIntegrations where one of the related Announcements match this filter
+  """
+  announcement_SINGLE: AnnouncementWhere
+
+  """
+  Return AnnouncementIntegrations where some of the related Announcements match this filter
+  """
+  announcement_SOME: AnnouncementWhere
+  announcementAggregate: AnnouncementIntegrationAnnouncementAggregateInput
+
+  """
+  Return AnnouncementIntegrations where all of the related
+  AnnouncementIntegrationAnnouncementIntegrationMainConnections match this filter
+  """
+  announcementIntegrationMainConnection_ALL: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where none of the related
+  AnnouncementIntegrationAnnouncementIntegrationMainConnections match this filter
+  """
+  announcementIntegrationMainConnection_NONE: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where one of the related
+  AnnouncementIntegrationAnnouncementIntegrationMainConnections match this filter
+  """
+  announcementIntegrationMainConnection_SINGLE: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where some of the related
+  AnnouncementIntegrationAnnouncementIntegrationMainConnections match this filter
+  """
+  announcementIntegrationMainConnection_SOME: AnnouncementIntegrationAnnouncementIntegrationMainConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where all of the related AnnouncementIntegrationAnnouncementConnections match this filter
+  """
+  announcementConnection_ALL: AnnouncementIntegrationAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where none of the related AnnouncementIntegrationAnnouncementConnections match this filter
+  """
+  announcementConnection_NONE: AnnouncementIntegrationAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where one of the related AnnouncementIntegrationAnnouncementConnections match this filter
+  """
+  announcementConnection_SINGLE: AnnouncementIntegrationAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementIntegrations where some of the related AnnouncementIntegrationAnnouncementConnections match this filter
+  """
+  announcementConnection_SOME: AnnouncementIntegrationAnnouncementConnectionWhere
+}
+
+type AnnouncementMain {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]!
+  announcementAggregate(where: AnnouncementWhere, directed: Boolean = true): AnnouncementMainAnnouncementAnnouncementAggregationSelection
+  announcement(where: AnnouncementWhere, options: AnnouncementOptions, directed: Boolean = true): [Announcement!]!
+  announcementConnection(where: AnnouncementMainAnnouncementConnectionWhere, first: Int, after: String, directed: Boolean = true, sort: [AnnouncementMainAnnouncementConnectionSort!]): AnnouncementMainAnnouncementConnection!
+}
+
+type AnnouncementMainAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  realm: StringAggregateSelectionNonNullable!
+}
+
+input AnnouncementMainAnnouncementAggregateInput {
+  count: Int
+  count_LT: Int
+  count_LTE: Int
+  count_GT: Int
+  count_GTE: Int
+  AND: [AnnouncementMainAnnouncementAggregateInput!]
+  OR: [AnnouncementMainAnnouncementAggregateInput!]
+  NOT: AnnouncementMainAnnouncementAggregateInput
+  node: AnnouncementMainAnnouncementNodeAggregationWhereInput
+  edge: AnnouncementMainAnnouncementEdgeAggregationWhereInput
+}
+
+type AnnouncementMainAnnouncementAnnouncementAggregationSelection {
+  count: Int!
+  node: AnnouncementMainAnnouncementAnnouncementNodeAggregateSelection
+  edge: AnnouncementMainAnnouncementAnnouncementEdgeAggregateSelection
+}
+
+type AnnouncementMainAnnouncementAnnouncementEdgeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  dateTime: DateTimeAggregateSelectionNullable!
+}
+
+type AnnouncementMainAnnouncementAnnouncementNodeAggregateSelection {
+  id: IntAggregateSelectionNullable!
+  title: StringAggregateSelectionNullable!
+  description: StringAggregateSelectionNullable!
+  startDate: DateTimeAggregateSelectionNullable!
+  endDate: DateTimeAggregateSelectionNullable!
+  trId: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+  key: StringAggregateSelectionNullable!
+  updatedAt: DateTimeAggregateSelectionNullable!
+  announcementStatus: StringAggregateSelectionNullable!
+  transactionId: StringAggregateSelectionNullable!
+}
+
+input AnnouncementMainAnnouncementConnectFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  where: AnnouncementConnectWhere
+
+  """
+  Whether or not to overwrite any matching relationship with the new properties.
+  """
+  overwrite: Boolean! = true
+  connect: [AnnouncementConnectInput!]
+}
+
+type AnnouncementMainAnnouncementConnection {
+  edges: [AnnouncementMainAnnouncementRelationship!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+input AnnouncementMainAnnouncementConnectionSort {
+  node: AnnouncementSort
+  edge: AnnouncementParentOfPropertiesSort
+}
+
+input AnnouncementMainAnnouncementConnectionWhere {
+  OR: [AnnouncementMainAnnouncementConnectionWhere!]
+  AND: [AnnouncementMainAnnouncementConnectionWhere!]
+  NOT: AnnouncementMainAnnouncementConnectionWhere
+  node: AnnouncementWhere
+  edge: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementMainAnnouncementConnectOrCreateFieldInput {
+  where: AnnouncementConnectOrCreateWhere!
+  onCreate: AnnouncementMainAnnouncementConnectOrCreateFieldInputOnCreate!
+}
+
+input AnnouncementMainAnnouncementConnectOrCreateFieldInputOnCreate {
+  node: AnnouncementOnCreateInput!
+  edge: AnnouncementParentOfPropertiesCreateInput
+}
+
+input AnnouncementMainAnnouncementCreateFieldInput {
+  edge: AnnouncementParentOfPropertiesCreateInput
+  node: AnnouncementCreateInput!
+}
+
+input AnnouncementMainAnnouncementDeleteFieldInput {
+  where: AnnouncementMainAnnouncementConnectionWhere
+  delete: AnnouncementDeleteInput
+}
+
+input AnnouncementMainAnnouncementDisconnectFieldInput {
+  where: AnnouncementMainAnnouncementConnectionWhere
+  disconnect: AnnouncementDisconnectInput
+}
+
+input AnnouncementMainAnnouncementEdgeAggregationWhereInput {
+  AND: [AnnouncementMainAnnouncementEdgeAggregationWhereInput!]
+  OR: [AnnouncementMainAnnouncementEdgeAggregationWhereInput!]
+  NOT: AnnouncementMainAnnouncementEdgeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  dateTime_MIN_EQUAL: DateTime
+  dateTime_MAX_EQUAL: DateTime
+  dateTime_MIN_GT: DateTime
+  dateTime_MAX_GT: DateTime
+  dateTime_MIN_GTE: DateTime
+  dateTime_MAX_GTE: DateTime
+  dateTime_MIN_LT: DateTime
+  dateTime_MAX_LT: DateTime
+  dateTime_MIN_LTE: DateTime
+  dateTime_MAX_LTE: DateTime
+}
+
+input AnnouncementMainAnnouncementFieldInput {
+  connectOrCreate: [AnnouncementMainAnnouncementConnectOrCreateFieldInput!]
+  connect: [AnnouncementMainAnnouncementConnectFieldInput!]
+  create: [AnnouncementMainAnnouncementCreateFieldInput!]
+}
+
+input AnnouncementMainAnnouncementNodeAggregationWhereInput {
+  AND: [AnnouncementMainAnnouncementNodeAggregationWhereInput!]
+  OR: [AnnouncementMainAnnouncementNodeAggregationWhereInput!]
+  NOT: AnnouncementMainAnnouncementNodeAggregationWhereInput
+  id_MIN_EQUAL: Int
+  id_MAX_EQUAL: Int
+  id_SUM_EQUAL: Int
+  id_AVERAGE_EQUAL: Float
+  id_MIN_GT: Int
+  id_MAX_GT: Int
+  id_SUM_GT: Int
+  id_AVERAGE_GT: Float
+  id_MIN_GTE: Int
+  id_MAX_GTE: Int
+  id_SUM_GTE: Int
+  id_AVERAGE_GTE: Float
+  id_MIN_LT: Int
+  id_MAX_LT: Int
+  id_SUM_LT: Int
+  id_AVERAGE_LT: Float
+  id_MIN_LTE: Int
+  id_MAX_LTE: Int
+  id_SUM_LTE: Int
+  id_AVERAGE_LTE: Float
+  title_AVERAGE_LENGTH_EQUAL: Float
+  title_LONGEST_LENGTH_EQUAL: Int
+  title_SHORTEST_LENGTH_EQUAL: Int
+  title_AVERAGE_LENGTH_GT: Float
+  title_LONGEST_LENGTH_GT: Int
+  title_SHORTEST_LENGTH_GT: Int
+  title_AVERAGE_LENGTH_GTE: Float
+  title_LONGEST_LENGTH_GTE: Int
+  title_SHORTEST_LENGTH_GTE: Int
+  title_AVERAGE_LENGTH_LT: Float
+  title_LONGEST_LENGTH_LT: Int
+  title_SHORTEST_LENGTH_LT: Int
+  title_AVERAGE_LENGTH_LTE: Float
+  title_LONGEST_LENGTH_LTE: Int
+  title_SHORTEST_LENGTH_LTE: Int
+  description_AVERAGE_LENGTH_EQUAL: Float
+  description_LONGEST_LENGTH_EQUAL: Int
+  description_SHORTEST_LENGTH_EQUAL: Int
+  description_AVERAGE_LENGTH_GT: Float
+  description_LONGEST_LENGTH_GT: Int
+  description_SHORTEST_LENGTH_GT: Int
+  description_AVERAGE_LENGTH_GTE: Float
+  description_LONGEST_LENGTH_GTE: Int
+  description_SHORTEST_LENGTH_GTE: Int
+  description_AVERAGE_LENGTH_LT: Float
+  description_LONGEST_LENGTH_LT: Int
+  description_SHORTEST_LENGTH_LT: Int
+  description_AVERAGE_LENGTH_LTE: Float
+  description_LONGEST_LENGTH_LTE: Int
+  description_SHORTEST_LENGTH_LTE: Int
+  startDate_MIN_EQUAL: DateTime
+  startDate_MAX_EQUAL: DateTime
+  startDate_MIN_GT: DateTime
+  startDate_MAX_GT: DateTime
+  startDate_MIN_GTE: DateTime
+  startDate_MAX_GTE: DateTime
+  startDate_MIN_LT: DateTime
+  startDate_MAX_LT: DateTime
+  startDate_MIN_LTE: DateTime
+  startDate_MAX_LTE: DateTime
+  endDate_MIN_EQUAL: DateTime
+  endDate_MAX_EQUAL: DateTime
+  endDate_MIN_GT: DateTime
+  endDate_MAX_GT: DateTime
+  endDate_MIN_GTE: DateTime
+  endDate_MAX_GTE: DateTime
+  endDate_MIN_LT: DateTime
+  endDate_MAX_LT: DateTime
+  endDate_MIN_LTE: DateTime
+  endDate_MAX_LTE: DateTime
+  trId_AVERAGE_LENGTH_EQUAL: Float
+  trId_LONGEST_LENGTH_EQUAL: Int
+  trId_SHORTEST_LENGTH_EQUAL: Int
+  trId_AVERAGE_LENGTH_GT: Float
+  trId_LONGEST_LENGTH_GT: Int
+  trId_SHORTEST_LENGTH_GT: Int
+  trId_AVERAGE_LENGTH_GTE: Float
+  trId_LONGEST_LENGTH_GTE: Int
+  trId_SHORTEST_LENGTH_GTE: Int
+  trId_AVERAGE_LENGTH_LT: Float
+  trId_LONGEST_LENGTH_LT: Int
+  trId_SHORTEST_LENGTH_LT: Int
+  trId_AVERAGE_LENGTH_LTE: Float
+  trId_LONGEST_LENGTH_LTE: Int
+  trId_SHORTEST_LENGTH_LTE: Int
+  createdAt_MIN_EQUAL: DateTime
+  createdAt_MAX_EQUAL: DateTime
+  createdAt_MIN_GT: DateTime
+  createdAt_MAX_GT: DateTime
+  createdAt_MIN_GTE: DateTime
+  createdAt_MAX_GTE: DateTime
+  createdAt_MIN_LT: DateTime
+  createdAt_MAX_LT: DateTime
+  createdAt_MIN_LTE: DateTime
+  createdAt_MAX_LTE: DateTime
+  key_AVERAGE_LENGTH_EQUAL: Float
+  key_LONGEST_LENGTH_EQUAL: Int
+  key_SHORTEST_LENGTH_EQUAL: Int
+  key_AVERAGE_LENGTH_GT: Float
+  key_LONGEST_LENGTH_GT: Int
+  key_SHORTEST_LENGTH_GT: Int
+  key_AVERAGE_LENGTH_GTE: Float
+  key_LONGEST_LENGTH_GTE: Int
+  key_SHORTEST_LENGTH_GTE: Int
+  key_AVERAGE_LENGTH_LT: Float
+  key_LONGEST_LENGTH_LT: Int
+  key_SHORTEST_LENGTH_LT: Int
+  key_AVERAGE_LENGTH_LTE: Float
+  key_LONGEST_LENGTH_LTE: Int
+  key_SHORTEST_LENGTH_LTE: Int
+  updatedAt_MIN_EQUAL: DateTime
+  updatedAt_MAX_EQUAL: DateTime
+  updatedAt_MIN_GT: DateTime
+  updatedAt_MAX_GT: DateTime
+  updatedAt_MIN_GTE: DateTime
+  updatedAt_MAX_GTE: DateTime
+  updatedAt_MIN_LT: DateTime
+  updatedAt_MAX_LT: DateTime
+  updatedAt_MIN_LTE: DateTime
+  updatedAt_MAX_LTE: DateTime
+  announcementStatus_AVERAGE_LENGTH_EQUAL: Float
+  announcementStatus_LONGEST_LENGTH_EQUAL: Int
+  announcementStatus_SHORTEST_LENGTH_EQUAL: Int
+  announcementStatus_AVERAGE_LENGTH_GT: Float
+  announcementStatus_LONGEST_LENGTH_GT: Int
+  announcementStatus_SHORTEST_LENGTH_GT: Int
+  announcementStatus_AVERAGE_LENGTH_GTE: Float
+  announcementStatus_LONGEST_LENGTH_GTE: Int
+  announcementStatus_SHORTEST_LENGTH_GTE: Int
+  announcementStatus_AVERAGE_LENGTH_LT: Float
+  announcementStatus_LONGEST_LENGTH_LT: Int
+  announcementStatus_SHORTEST_LENGTH_LT: Int
+  announcementStatus_AVERAGE_LENGTH_LTE: Float
+  announcementStatus_LONGEST_LENGTH_LTE: Int
+  announcementStatus_SHORTEST_LENGTH_LTE: Int
+  transactionId_AVERAGE_LENGTH_EQUAL: Float
+  transactionId_LONGEST_LENGTH_EQUAL: Int
+  transactionId_SHORTEST_LENGTH_EQUAL: Int
+  transactionId_AVERAGE_LENGTH_GT: Float
+  transactionId_LONGEST_LENGTH_GT: Int
+  transactionId_SHORTEST_LENGTH_GT: Int
+  transactionId_AVERAGE_LENGTH_GTE: Float
+  transactionId_LONGEST_LENGTH_GTE: Int
+  transactionId_SHORTEST_LENGTH_GTE: Int
+  transactionId_AVERAGE_LENGTH_LT: Float
+  transactionId_LONGEST_LENGTH_LT: Int
+  transactionId_SHORTEST_LENGTH_LT: Int
+  transactionId_AVERAGE_LENGTH_LTE: Float
+  transactionId_LONGEST_LENGTH_LTE: Int
+  transactionId_SHORTEST_LENGTH_LTE: Int
+}
+
+type AnnouncementMainAnnouncementRelationship implements AnnouncementParentOfProperties {
+  cursor: String!
+  node: Announcement!
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementMainAnnouncementUpdateConnectionInput {
+  node: AnnouncementUpdateInput
+  edge: AnnouncementParentOfPropertiesUpdateInput
+}
+
+input AnnouncementMainAnnouncementUpdateFieldInput {
+  where: AnnouncementMainAnnouncementConnectionWhere
+  connectOrCreate: [AnnouncementMainAnnouncementConnectOrCreateFieldInput!]
+  connect: [AnnouncementMainAnnouncementConnectFieldInput!]
+  disconnect: [AnnouncementMainAnnouncementDisconnectFieldInput!]
+  create: [AnnouncementMainAnnouncementCreateFieldInput!]
+  update: AnnouncementMainAnnouncementUpdateConnectionInput
+  delete: [AnnouncementMainAnnouncementDeleteFieldInput!]
+}
+
+input AnnouncementMainConnectInput {
+  announcement: [AnnouncementMainAnnouncementConnectFieldInput!]
+}
+
+input AnnouncementMainConnectOrCreateWhere {
+  node: AnnouncementMainUniqueWhere!
+}
+
+input AnnouncementMainConnectWhere {
+  node: AnnouncementMainWhere!
+}
+
+input AnnouncementMainCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]!
+  announcement: AnnouncementMainAnnouncementFieldInput
+}
+
+input AnnouncementMainDeleteInput {
+  announcement: [AnnouncementMainAnnouncementDeleteFieldInput!]
+}
+
+input AnnouncementMainDisconnectInput {
+  announcement: [AnnouncementMainAnnouncementDisconnectFieldInput!]
+}
+
+type AnnouncementMainEdge {
+  cursor: String!
+  node: AnnouncementMain!
+}
+
+input AnnouncementMainOnCreateInput {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]!
+}
+
+input AnnouncementMainOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more AnnouncementMainSort objects to sort AnnouncementMains by.
+  The sorts will be applied in the order in which they are arranged in the array.
+  """
+  sort: [AnnouncementMainSort!]
+}
+
+type AnnouncementMainsConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [AnnouncementMainEdge!]!
+}
+
+"""
+Fields to sort AnnouncementMains by. The order in which sorts are applied is not
+guaranteed when specifying many fields in one AnnouncementMainSort object.
+"""
+input AnnouncementMainSort {
+  id: SortDirection
+  isDeleted: SortDirection
+  realm: SortDirection
+}
+
+input AnnouncementMainUniqueWhere {
+  id: Int
+}
+
+input AnnouncementMainUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  isDeleted: Boolean
+  realm: String
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  announcement: [AnnouncementMainAnnouncementUpdateFieldInput!]
+}
+
+input AnnouncementMainWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  isDeleted: Boolean
+  realm: String
+  realm_IN: [String!]
+  realm_CONTAINS: String
+  realm_STARTS_WITH: String
+  realm_ENDS_WITH: String
+  realm_MATCHES: String
+  labels: [String!]
+  labels_INCLUDES: String
+  OR: [AnnouncementMainWhere!]
+  AND: [AnnouncementMainWhere!]
+  NOT: AnnouncementMainWhere
+
+  """
+  Return AnnouncementMains where all of the related Announcements match this filter
+  """
+  announcement_ALL: AnnouncementWhere
+
+  """
+  Return AnnouncementMains where none of the related Announcements match this filter
+  """
+  announcement_NONE: AnnouncementWhere
+
+  """
+  Return AnnouncementMains where one of the related Announcements match this filter
+  """
+  announcement_SINGLE: AnnouncementWhere
+
+  """
+  Return AnnouncementMains where some of the related Announcements match this filter
+  """
+  announcement_SOME: AnnouncementWhere
+  announcementAggregate: AnnouncementMainAnnouncementAggregateInput
+
+  """
+  Return AnnouncementMains where all of the related AnnouncementMainAnnouncementConnections match this filter
+  """
+  announcementConnection_ALL: AnnouncementMainAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementMains where none of the related AnnouncementMainAnnouncementConnections match this filter
+  """
+  announcementConnection_NONE: AnnouncementMainAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementMains where one of the related AnnouncementMainAnnouncementConnections match this filter
+  """
+  announcementConnection_SINGLE: AnnouncementMainAnnouncementConnectionWhere
+
+  """
+  Return AnnouncementMains where some of the related AnnouncementMainAnnouncementConnections match this filter
+  """
+  announcementConnection_SOME: AnnouncementMainAnnouncementConnectionWhere
+}
+
+input AnnouncementOnCreateInput {
+  id: Int
+  labels: [String!]
+  title: String
+  description: String
+  startDate: DateTime
+  endDate: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  updatedAt: DateTime
+  canDisplay: Boolean
+  announcementStatus: String
+  transactionId: String
+}
+
+input AnnouncementOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more AnnouncementSort objects to sort Announcements by. The
+  sorts will be applied in the order in which they are arranged in the array.
+  """
+  sort: [AnnouncementSort!]
+}
+
+interface AnnouncementParentOfProperties {
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementParentOfPropertiesCreateInput {
+  isDeleted: Boolean
+  id: Int
+  dateTime: DateTime
+}
+
+input AnnouncementParentOfPropertiesSort {
+  isDeleted: SortDirection
+  id: SortDirection
+  dateTime: SortDirection
+}
+
+input AnnouncementParentOfPropertiesUpdateInput {
+  isDeleted: Boolean
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  dateTime: DateTime
+}
+
+input AnnouncementParentOfPropertiesWhere {
+  isDeleted: Boolean
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  dateTime: DateTime
+  dateTime_IN: [DateTime]
+  dateTime_LT: DateTime
+  dateTime_LTE: DateTime
+  dateTime_GT: DateTime
+  dateTime_GTE: DateTime
+  OR: [AnnouncementParentOfPropertiesWhere!]
+  AND: [AnnouncementParentOfPropertiesWhere!]
+  NOT: AnnouncementParentOfPropertiesWhere
+}
+
+input AnnouncementRelationInput {
+  announcementMain: [AnnouncementAnnouncementMainCreateFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationCreateFieldInput!]
+  documents: [AnnouncementDocumentsCreateFieldInput!]
+  images: [AnnouncementImagesCreateFieldInput!]
+}
+
+type AnnouncementsConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [AnnouncementEdge!]!
+}
+
+"""
+Fields to sort Announcements by. The order in which sorts are applied is not
+guaranteed when specifying many fields in one AnnouncementSort object.
+"""
+input AnnouncementSort {
+  id: SortDirection
+  title: SortDirection
+  description: SortDirection
+  startDate: SortDirection
+  endDate: SortDirection
+  externalNode: SortDirection
+  isActive: SortDirection
+  trId: SortDirection
+  createdAt: SortDirection
+  isDeleted: SortDirection
+  isCanceled: SortDirection
+  canDelete: SortDirection
+  key: SortDirection
+  updatedAt: SortDirection
+  canDisplay: SortDirection
+  announcementStatus: SortDirection
+  transactionId: SortDirection
+}
+
+input AnnouncementUniqueWhere {
+  id: Int
+}
+
+input AnnouncementUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  title: String
+  description: String
+  startDate: DateTime
+  endDate: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  tag_POP: Int
+  tag_PUSH: [String]
+  key: String
+  updatedAt: DateTime
+  canDisplay: Boolean
+  announcementStatus: String
+  transactionId: String
+  announcementMain: [AnnouncementAnnouncementMainUpdateFieldInput!]
+  announcementIntegration: [AnnouncementAnnouncementIntegrationUpdateFieldInput!]
+  documents: [AnnouncementDocumentsUpdateFieldInput!]
+  images: [AnnouncementImagesUpdateFieldInput!]
+}
+
+input AnnouncementWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  labels: [String!]
+  labels_INCLUDES: String
+  title: String
+  title_IN: [String]
+  title_CONTAINS: String
+  title_STARTS_WITH: String
+  title_ENDS_WITH: String
+  title_MATCHES: String
+  description: String
+  description_IN: [String]
+  description_CONTAINS: String
+  description_STARTS_WITH: String
+  description_ENDS_WITH: String
+  description_MATCHES: String
+  startDate: DateTime
+  startDate_IN: [DateTime]
+  startDate_LT: DateTime
+  startDate_LTE: DateTime
+  startDate_GT: DateTime
+  startDate_GTE: DateTime
+  endDate: DateTime
+  endDate_IN: [DateTime]
+  endDate_LT: DateTime
+  endDate_LTE: DateTime
+  endDate_GT: DateTime
+  endDate_GTE: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  trId_IN: [String]
+  trId_CONTAINS: String
+  trId_STARTS_WITH: String
+  trId_ENDS_WITH: String
+  trId_MATCHES: String
+  createdAt: DateTime
+  createdAt_IN: [DateTime]
+  createdAt_LT: DateTime
+  createdAt_LTE: DateTime
+  createdAt_GT: DateTime
+  createdAt_GTE: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  tag_INCLUDES: String
+  key: String
+  key_IN: [String]
+  key_CONTAINS: String
+  key_STARTS_WITH: String
+  key_ENDS_WITH: String
+  key_MATCHES: String
+  updatedAt: DateTime
+  updatedAt_IN: [DateTime]
+  updatedAt_LT: DateTime
+  updatedAt_LTE: DateTime
+  updatedAt_GT: DateTime
+  updatedAt_GTE: DateTime
+  canDisplay: Boolean
+  announcementStatus: String
+  announcementStatus_IN: [String]
+  announcementStatus_CONTAINS: String
+  announcementStatus_STARTS_WITH: String
+  announcementStatus_ENDS_WITH: String
+  announcementStatus_MATCHES: String
+  transactionId: String
+  transactionId_IN: [String]
+  transactionId_CONTAINS: String
+  transactionId_STARTS_WITH: String
+  transactionId_ENDS_WITH: String
+  transactionId_MATCHES: String
+  OR: [AnnouncementWhere!]
+  AND: [AnnouncementWhere!]
+  NOT: AnnouncementWhere
+
+  """
+  Return Announcements where all of the related AnnouncementMains match this filter
+  """
+  announcementMain_ALL: AnnouncementMainWhere
+
+  """
+  Return Announcements where none of the related AnnouncementMains match this filter
+  """
+  announcementMain_NONE: AnnouncementMainWhere
+
+  """
+  Return Announcements where one of the related AnnouncementMains match this filter
+  """
+  announcementMain_SINGLE: AnnouncementMainWhere
+
+  """
+  Return Announcements where some of the related AnnouncementMains match this filter
+  """
+  announcementMain_SOME: AnnouncementMainWhere
+  announcementMainAggregate: AnnouncementAnnouncementMainAggregateInput
+
+  """
+  Return Announcements where all of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_ALL: AnnouncementIntegrationWhere
+
+  """
+  Return Announcements where none of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_NONE: AnnouncementIntegrationWhere
+
+  """
+  Return Announcements where one of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_SINGLE: AnnouncementIntegrationWhere
+
+  """
+  Return Announcements where some of the related AnnouncementIntegrations match this filter
+  """
+  announcementIntegration_SOME: AnnouncementIntegrationWhere
+  announcementIntegrationAggregate: AnnouncementAnnouncementIntegrationAggregateInput
+
+  """
+  Return Announcements where all of the related Documents match this filter
+  """
+  documents_ALL: DocumentWhere
+
+  """
+  Return Announcements where none of the related Documents match this filter
+  """
+  documents_NONE: DocumentWhere
+
+  """
+  Return Announcements where one of the related Documents match this filter
+  """
+  documents_SINGLE: DocumentWhere
+
+  """
+  Return Announcements where some of the related Documents match this filter
+  """
+  documents_SOME: DocumentWhere
+  documentsAggregate: AnnouncementDocumentsAggregateInput
+
+  """Return Announcements where all of the related Images match this filter"""
+  images_ALL: ImageWhere
+
+  """
+  Return Announcements where none of the related Images match this filter
+  """
+  images_NONE: ImageWhere
+
+  """Return Announcements where one of the related Images match this filter"""
+  images_SINGLE: ImageWhere
+
+  """
+  Return Announcements where some of the related Images match this filter
+  """
+  images_SOME: ImageWhere
+  imagesAggregate: AnnouncementImagesAggregateInput
+
+  """
+  Return Announcements where all of the related AnnouncementAnnouncementMainConnections match this filter
+  """
+  announcementMainConnection_ALL: AnnouncementAnnouncementMainConnectionWhere
+
+  """
+  Return Announcements where none of the related AnnouncementAnnouncementMainConnections match this filter
+  """
+  announcementMainConnection_NONE: AnnouncementAnnouncementMainConnectionWhere
+
+  """
+  Return Announcements where one of the related AnnouncementAnnouncementMainConnections match this filter
+  """
+  announcementMainConnection_SINGLE: AnnouncementAnnouncementMainConnectionWhere
+
+  """
+  Return Announcements where some of the related AnnouncementAnnouncementMainConnections match this filter
+  """
+  announcementMainConnection_SOME: AnnouncementAnnouncementMainConnectionWhere
+
+  """
+  Return Announcements where all of the related AnnouncementAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_ALL: AnnouncementAnnouncementIntegrationConnectionWhere
+
+  """
+  Return Announcements where none of the related AnnouncementAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_NONE: AnnouncementAnnouncementIntegrationConnectionWhere
+
+  """
+  Return Announcements where one of the related AnnouncementAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_SINGLE: AnnouncementAnnouncementIntegrationConnectionWhere
+
+  """
+  Return Announcements where some of the related AnnouncementAnnouncementIntegrationConnections match this filter
+  """
+  announcementIntegrationConnection_SOME: AnnouncementAnnouncementIntegrationConnectionWhere
+
+  """
+  Return Announcements where all of the related AnnouncementDocumentsConnections match this filter
+  """
+  documentsConnection_ALL: AnnouncementDocumentsConnectionWhere
+
+  """
+  Return Announcements where none of the related AnnouncementDocumentsConnections match this filter
+  """
+  documentsConnection_NONE: AnnouncementDocumentsConnectionWhere
+
+  """
+  Return Announcements where one of the related AnnouncementDocumentsConnections match this filter
+  """
+  documentsConnection_SINGLE: AnnouncementDocumentsConnectionWhere
+
+  """
+  Return Announcements where some of the related AnnouncementDocumentsConnections match this filter
+  """
+  documentsConnection_SOME: AnnouncementDocumentsConnectionWhere
+
+  """
+  Return Announcements where all of the related AnnouncementImagesConnections match this filter
+  """
+  imagesConnection_ALL: AnnouncementImagesConnectionWhere
+
+  """
+  Return Announcements where none of the related AnnouncementImagesConnections match this filter
+  """
+  imagesConnection_NONE: AnnouncementImagesConnectionWhere
+
+  """
+  Return Announcements where one of the related AnnouncementImagesConnections match this filter
+  """
+  imagesConnection_SINGLE: AnnouncementImagesConnectionWhere
+
+  """
+  Return Announcements where some of the related AnnouncementImagesConnections match this filter
+  """
+  imagesConnection_SOME: AnnouncementImagesConnectionWhere
+}
+
+type CreateAnnouncementsMutationResponse {
+  info: CreateInfo!
+  announcements: [Announcement!]!
+}
+
+type CreateDocumentsMutationResponse {
+  info: CreateInfo!
+  documents: [Document!]!
+}
+
+type CreateImagesMutationResponse {
+  info: CreateInfo!
+  images: [Image!]!
+}
+
+"""
+Information about the number of nodes and relationships created during a create mutation
+"""
+type CreateInfo {
+  bookmark: String @deprecated(reason: "This field has been deprecated because bookmarks are now handled by the driver.")
+  nodesCreated: Int!
+  relationshipsCreated: Int!
+}
+
+"""A date and time, represented as an ISO-8601 string"""
+scalar DateTime
+
+type DateTimeAggregateSelectionNullable {
+  min: DateTime
+  max: DateTime
+}
+
+"""
+Information about the number of nodes and relationships deleted during a delete mutation
+"""
+type DeleteInfo {
+  bookmark: String @deprecated(reason: "This field has been deprecated because bookmarks are now handled by the driver.")
+  nodesDeleted: Int!
+  relationshipsDeleted: Int!
+}
+
+type Document {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type DocumentAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  name: StringAggregateSelectionNullable!
+  url: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+}
+
+input DocumentConnectOrCreateWhere {
+  node: DocumentUniqueWhere!
+}
+
+input DocumentConnectWhere {
+  node: DocumentWhere!
+}
+
+input DocumentCreateInput {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type DocumentEdge {
+  cursor: String!
+  node: Document!
+}
+
+input DocumentOnCreateInput {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input DocumentOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more DocumentSort objects to sort Documents by. The sorts will
+  be applied in the order in which they are arranged in the array.
+  """
+  sort: [DocumentSort!]
+}
+
+interface DocumentProperties {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input DocumentPropertiesCreateInput {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input DocumentPropertiesSort {
+  isDeleted: SortDirection
+  isCanceled: SortDirection
+}
+
+input DocumentPropertiesUpdateInput {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input DocumentPropertiesWhere {
+  isDeleted: Boolean
+  isCanceled: Boolean
+  OR: [DocumentPropertiesWhere!]
+  AND: [DocumentPropertiesWhere!]
+  NOT: DocumentPropertiesWhere
+}
+
+type DocumentsConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [DocumentEdge!]!
+}
+
+"""
+Fields to sort Documents by. The order in which sorts are applied is not
+guaranteed when specifying many fields in one DocumentSort object.
+"""
+input DocumentSort {
+  id: SortDirection
+  name: SortDirection
+  url: SortDirection
+  createdAt: SortDirection
+  isDeleted: SortDirection
+  isCanceled: SortDirection
+}
+
+input DocumentUniqueWhere {
+  id: Int
+}
+
+input DocumentUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input DocumentWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  labels: [String!]
+  labels_INCLUDES: String
+  name: String
+  name_IN: [String]
+  name_CONTAINS: String
+  name_STARTS_WITH: String
+  name_ENDS_WITH: String
+  name_MATCHES: String
+  url: String
+  url_IN: [String]
+  url_CONTAINS: String
+  url_STARTS_WITH: String
+  url_ENDS_WITH: String
+  url_MATCHES: String
+  createdAt: DateTime
+  createdAt_IN: [DateTime]
+  createdAt_LT: DateTime
+  createdAt_LTE: DateTime
+  createdAt_GT: DateTime
+  createdAt_GTE: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  OR: [DocumentWhere!]
+  AND: [DocumentWhere!]
+  NOT: DocumentWhere
+}
+
+type Image {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type ImageAggregateSelection {
+  count: Int!
+  id: IntAggregateSelectionNullable!
+  name: StringAggregateSelectionNullable!
+  url: StringAggregateSelectionNullable!
+  createdAt: DateTimeAggregateSelectionNullable!
+}
+
+input ImageConnectOrCreateWhere {
+  node: ImageUniqueWhere!
+}
+
+input ImageConnectWhere {
+  node: ImageWhere!
+}
+
+input ImageCreateInput {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type ImageEdge {
+  cursor: String!
+  node: Image!
+}
+
+input ImageOnCreateInput {
+  id: Int
+  labels: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input ImageOptions {
+  limit: Int
+  offset: Int
+
+  """
+  Specify one or more ImageSort objects to sort Images by. The sorts will be
+  applied in the order in which they are arranged in the array.
+  """
+  sort: [ImageSort!]
+}
+
+interface ImageProperties {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input ImagePropertiesCreateInput {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input ImagePropertiesSort {
+  isDeleted: SortDirection
+  isCanceled: SortDirection
+}
+
+input ImagePropertiesUpdateInput {
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input ImagePropertiesWhere {
+  isDeleted: Boolean
+  isCanceled: Boolean
+  OR: [ImagePropertiesWhere!]
+  AND: [ImagePropertiesWhere!]
+  NOT: ImagePropertiesWhere
+}
+
+type ImagesConnection {
+  totalCount: Int!
+  pageInfo: PageInfo!
+  edges: [ImageEdge!]!
+}
+
+"""
+Fields to sort Images by. The order in which sorts are applied is not guaranteed
+when specifying many fields in one ImageSort object.
+"""
+input ImageSort {
+  id: SortDirection
+  name: SortDirection
+  url: SortDirection
+  createdAt: SortDirection
+  isDeleted: SortDirection
+  isCanceled: SortDirection
+}
+
+input ImageUniqueWhere {
+  id: Int
+}
+
+input ImageUpdateInput {
+  id: Int
+  id_INCREMENT: Int
+  id_DECREMENT: Int
+  labels: [String!]
+  labels_POP: Int
+  labels_PUSH: [String!]
+  name: String
+  url: String
+  createdAt: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+input ImageWhere {
+  id: Int
+  id_IN: [Int]
+  id_LT: Int
+  id_LTE: Int
+  id_GT: Int
+  id_GTE: Int
+  labels: [String!]
+  labels_INCLUDES: String
+  name: String
+  name_IN: [String]
+  name_CONTAINS: String
+  name_STARTS_WITH: String
+  name_ENDS_WITH: String
+  name_MATCHES: String
+  url: String
+  url_IN: [String]
+  url_CONTAINS: String
+  url_STARTS_WITH: String
+  url_ENDS_WITH: String
+  url_MATCHES: String
+  createdAt: DateTime
+  createdAt_IN: [DateTime]
+  createdAt_LT: DateTime
+  createdAt_LTE: DateTime
+  createdAt_GT: DateTime
+  createdAt_GTE: DateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  OR: [ImageWhere!]
+  AND: [ImageWhere!]
+  NOT: ImageWhere
+}
+
+type IntAggregateSelectionNullable {
+  max: Int
+  min: Int
+  average: Float
+  sum: Int
+}
+
+type Mutation {
+  createAnnouncements(input: [AnnouncementCreateInput!]!): CreateAnnouncementsMutationResponse!
+  deleteAnnouncements(where: AnnouncementWhere, delete: AnnouncementDeleteInput): DeleteInfo!
+  updateAnnouncements(where: AnnouncementWhere, update: AnnouncementUpdateInput, connect: AnnouncementConnectInput, disconnect: AnnouncementDisconnectInput, create: AnnouncementRelationInput, delete: AnnouncementDeleteInput, connectOrCreate: AnnouncementConnectOrCreateInput): UpdateAnnouncementsMutationResponse!
+  createDocuments(input: [DocumentCreateInput!]!): CreateDocumentsMutationResponse!
+  deleteDocuments(where: DocumentWhere): DeleteInfo!
+  updateDocuments(where: DocumentWhere, update: DocumentUpdateInput): UpdateDocumentsMutationResponse!
+  createImages(input: [ImageCreateInput!]!): CreateImagesMutationResponse!
+  deleteImages(where: ImageWhere): DeleteInfo!
+  updateImages(where: ImageWhere, update: ImageUpdateInput): UpdateImagesMutationResponse!
+}
+
+"""Pagination information (Relay)"""
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type Query {
+  announcements(where: AnnouncementWhere, options: AnnouncementOptions): [Announcement!]!
+  announcementsConnection(first: Int, after: String, where: AnnouncementWhere, sort: [AnnouncementSort]): AnnouncementsConnection!
+  announcementsAggregate(where: AnnouncementWhere): AnnouncementAggregateSelection!
+  announcementMains(where: AnnouncementMainWhere, options: AnnouncementMainOptions): [AnnouncementMain!]!
+  announcementMainsConnection(first: Int, after: String, where: AnnouncementMainWhere, sort: [AnnouncementMainSort]): AnnouncementMainsConnection!
+  announcementMainsAggregate(where: AnnouncementMainWhere): AnnouncementMainAggregateSelection!
+  announcementIntegrationMains(where: AnnouncementIntegrationMainWhere, options: AnnouncementIntegrationMainOptions): [AnnouncementIntegrationMain!]!
+  announcementIntegrationMainsConnection(first: Int, after: String, where: AnnouncementIntegrationMainWhere, sort: [AnnouncementIntegrationMainSort]): AnnouncementIntegrationMainsConnection!
+  announcementIntegrationMainsAggregate(where: AnnouncementIntegrationMainWhere): AnnouncementIntegrationMainAggregateSelection!
+  announcementIntegrations(where: AnnouncementIntegrationWhere, options: AnnouncementIntegrationOptions): [AnnouncementIntegration!]!
+  announcementIntegrationsConnection(first: Int, after: String, where: AnnouncementIntegrationWhere, sort: [AnnouncementIntegrationSort]): AnnouncementIntegrationsConnection!
+  announcementIntegrationsAggregate(where: AnnouncementIntegrationWhere): AnnouncementIntegrationAggregateSelection!
+  documents(where: DocumentWhere, options: DocumentOptions): [Document!]!
+  documentsConnection(first: Int, after: String, where: DocumentWhere, sort: [DocumentSort]): DocumentsConnection!
+  documentsAggregate(where: DocumentWhere): DocumentAggregateSelection!
+  images(where: ImageWhere, options: ImageOptions): [Image!]!
+  imagesConnection(first: Int, after: String, where: ImageWhere, sort: [ImageSort]): ImagesConnection!
+  imagesAggregate(where: ImageWhere): ImageAggregateSelection!
+}
+
+"""An enum for sorting in either ascending or descending order."""
+enum SortDirection {
+  """Sort by field values in ascending order."""
+  ASC
+
+  """Sort by field values in descending order."""
+  DESC
+}
+
+type StringAggregateSelectionNonNullable {
+  shortest: String!
+  longest: String!
+}
+
+type StringAggregateSelectionNullable {
+  shortest: String
+  longest: String
+}
+
+type UpdateAnnouncementsMutationResponse {
+  info: UpdateInfo!
+  announcements: [Announcement!]!
+}
+
+type UpdateDocumentsMutationResponse {
+  info: UpdateInfo!
+  documents: [Document!]!
+}
+
+type UpdateImagesMutationResponse {
+  info: UpdateInfo!
+  images: [Image!]!
+}
+
+"""
+Information about the number of nodes and relationships created and deleted during an update mutation
+"""
+type UpdateInfo {
+  bookmark: String @deprecated(reason: "This field has been deprecated because bookmarks are now handled by the driver.")
+  nodesCreated: Int!
+  nodesDeleted: Int!
+  relationshipsCreated: Int!
+  relationshipsDeleted: Int!
+}
+

@@ -1,0 +1,6 @@
+input CreateSiteInput {
+  name: String
+  referenceId: String
+  canDelete: Boolean
+  isDeleted: Boolean
+}

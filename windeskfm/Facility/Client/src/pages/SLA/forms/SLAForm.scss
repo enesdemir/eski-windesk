@@ -1,0 +1,30 @@
+@import "../../../values/colors.scss";
+
+// label.checkboxSLA {
+//   margin-right: 1rem;
+//   margin-bottom: 0rem;
+// }
+
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Checkbox ve label arasındaki mesafe */
+}
+
+.checkboxSLA {
+  min-width: 150px; /* Label'lerin genişliği eşit olsun */
+  text-align: left;
+}
+
+.escalation-container {
+  border: 2px solid #c2cbf3; /* Mavi çerçeve */
+  border-radius: 8px; /* Köşeleri yuvarlat */
+  padding: 1em;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}

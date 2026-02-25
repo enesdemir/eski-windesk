@@ -1,0 +1,112 @@
+scalar DateTime
+
+type InventoryProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  createdBy: String
+  trId: String
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type MaterialProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  trId: String
+  tag: [String]
+  count: Int
+  updatedAt: DateTime
+  createdAt: DateTime
+  referenceId: String
+}
+type TypeProperties {
+  name: String
+  
+}
+type MeasurmentUnitProperties{
+  code: String
+  name: String
+  language: String
+}
+
+
+
+
+
+
+type InventoryStoredInRelationShip {
+  amount: Int
+  reserved: Int
+  usable: Int
+  isDeleted: Boolean
+}
+
+type Inventory {
+  id: Int
+  uid: String
+  labels: [String]
+  properties: InventoryProperties
+  materials: [Material]
+}
+
+type Material {
+   id: Int
+  uid: String
+  labels: [String]
+  properties: MaterialProperties
+  type: Type
+  inventoryStoredInRelationShip: InventoryStoredInRelationShip 
+}
+
+type Type {
+   id: Int
+  uid: String
+  labels: [String]
+  properties: TypeProperties
+  measurementUnit: MeasurmentUnit
+}
+
+type MeasurmentUnit {
+  
+  labels: [String]
+  properties: MeasurmentUnitProperties
+}
+
+type InventoryForResourceStoredInRelationShip {
+  amount: Int
+  reserved: Int
+  usable: Int
+  isDeleted: Boolean
+}
+type InventoryForResource {
+  
+  labels: [String]
+  properties: InventoryProperties
+  materialsForResource: [MaterialForResource]
+}
+
+type MaterialForResource {
+  
+  labels: [String]
+  properties: MaterialProperties
+  typeForResource: TypeForResource
+  inventoryForResourceStoredInRelationShip:InventoryForResourceStoredInRelationShip
+}
+
+type TypeForResource {
+  
+  labels: [String]
+  properties: TypeProperties
+  measurementUnitForResource: MeasurmentUnitForResource
+}
+
+type MeasurmentUnitForResource {
+  
+  labels: [String]
+  properties: MeasurmentUnitProperties
+}

@@ -1,0 +1,19 @@
+"""
+KULLANMADAN SDL'LERİ GÜNCELLE
+"""
+type Mutation {
+  # UpdateUserDetails(, updateUserInput: UserInput): User!
+  # DeleteUserSession(sessionId: ID): UserSessions
+  # ImpersonateUser(): Void
+  # AddUser(addUserInput: UserInput): User!
+  # Login(loginInput: LoginInput): LoginCredentials
+
+  UpdateUserDetails(userId: String, updateUserInput: UserInput): User!
+  DeleteUserSession(sessionId: ID): UserSessions
+  ImpersonateUser(uid: String): Void
+  AddUser(addUserInput: UserInput): User!
+  Login(loginInput: LoginInput): LoginCredentials
+  AddEmployeeVirtual(addEmployeeInput: EmployeeInput): Employee!
+}
+
+scalar Void

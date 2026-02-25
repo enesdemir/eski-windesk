@@ -1,0 +1,175 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    {
+      "name": "Facility Debug",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Facility/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "name": "Asset Debug",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Asset/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Users Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Users/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "WorkOrder Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/WorkOrder/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Announcement Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Announcement/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "NotificationService Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/NotificationService/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Wintegration Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/wintegration/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Minio Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Minio/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "EmployeeService Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/Employee/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "SiteManagement Debug",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "autoAttachChildProcesses": true,
+      "restart": true,
+      "sourceMaps": true,
+      "stopOnEntry": false,
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/SiteManagement/Server",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=164096 --max-http-header-size=164384"
+      }
+    },
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach WS",
+      "port": 9229,
+      "restart": true,
+      "stopOnEntry": false,
+      "protocol": "inspector"
+    }
+  ]
+}

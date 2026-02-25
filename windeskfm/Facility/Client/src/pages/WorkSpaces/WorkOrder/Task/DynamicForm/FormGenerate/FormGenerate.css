@@ -1,0 +1,19 @@
+.wrapperForm {
+  max-width: 80%;
+  /* margin: 10px auto 0 auto; */
+  margin-top: 20px;
+  /* padding: 20px; */
+  background-color: rgb(255, 255, 255);
+  /* box-shadow: rgb(11 112 231 / 5%) 0px 4px 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(180, 183, 187);
+  border-radius: 2px; */
+  overflow: hidden;
+}
+
+.wrapperForm section {
+  padding: 10px 10px;
+}
+
+  

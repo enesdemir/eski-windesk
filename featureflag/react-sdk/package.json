@@ -1,0 +1,23 @@
+{
+    "name": "@signumtte/feature-flag-react-sdk",
+    "version": "2.0.2",
+    "description": "A React and React Native SDK that provides a useFlag hook for feature flag management via GraphQL.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch"
+    },
+    "peerDependencies": {
+        "react": "^17.0.0 || ^18.0.0"
+    },
+    "devDependencies": {
+        "@types/react": "^19.1.2",
+        "tsup": "^7.0.0",
+        "typescript": "^5.0.0"
+    },
+    "author": "Hadi Alizadeh",
+    "dependencies": {
+        "axios": "^1.8.4"
+    }
+}

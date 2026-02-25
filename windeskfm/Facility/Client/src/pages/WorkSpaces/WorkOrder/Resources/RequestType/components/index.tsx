@@ -1,0 +1,1 @@
+export { RequestTypeTable } from "./RequestTypeTable";

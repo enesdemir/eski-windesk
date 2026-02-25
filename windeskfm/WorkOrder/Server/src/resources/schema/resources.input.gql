@@ -1,0 +1,4 @@
+input IdCodeArrayInput {
+  id: String!
+  codes: [String]!
+} 

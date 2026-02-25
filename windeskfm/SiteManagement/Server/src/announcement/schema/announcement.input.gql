@@ -1,0 +1,12 @@
+input CreateAnnouncementInput {
+  type: String
+  title: String
+  content: String
+  link: String
+  document: [DocumentInput]
+  siteUids: [String]
+}
+input DocumentInput {
+  name: String
+  url: String
+}

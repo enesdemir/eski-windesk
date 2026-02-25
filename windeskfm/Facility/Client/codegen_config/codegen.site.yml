@@ -1,0 +1,17 @@
+overwrite: true
+schema: './codegen_config/schemas/site.graphql'
+documents: 'src/graphql/**/site/!(*.d|*.general).{ts,tsx}'
+generates:
+  src/graphql/types/site.types.d.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+  src/graphql:
+    preset: near-operation-file
+    presetConfig:
+      extension: .hooks.tsx
+      baseTypesPath: types/site.types.d.ts
+    plugins:
+      - typescript-react-apollo
+    config:
+      importOperationTypesFrom: Types

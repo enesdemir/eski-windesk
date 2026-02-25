@@ -1,0 +1,11 @@
+type CreateSiteResponse {
+  data: CreateSiteInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreateSiteInputResponse {
+  name: String
+  siteBankNumber: String
+}

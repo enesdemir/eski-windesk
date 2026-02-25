@@ -1,0 +1,6 @@
+type Mutation {
+  createRegulation(createRegulationInput: CreateRegulationInput!): Regulation
+  updateRegulation(updateRegulationInput: UpdateRegulationInput!): Regulation
+  deleteRegulation(deleteRegulationInput: DeleteRegulationInput!): Regulation
+
+}

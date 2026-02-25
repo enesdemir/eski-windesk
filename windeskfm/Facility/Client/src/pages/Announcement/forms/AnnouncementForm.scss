@@ -1,0 +1,34 @@
+.signum-select-button-status {
+    .p-button {
+      background-color: $secondaryDark;
+      color: #fff;
+      border-color: $bluegrey_300;
+      border-radius: 0.42857rem;
+      width: 5.21429rem;
+      height: 2.71429rem;
+  
+      &:focus {
+        box-shadow: none;
+      }
+  
+      &:not(.p-disabled):not(.p-highlight):hover {
+        background-color: $secondaryDark;
+        color: #fff;
+        border-color: $bluegrey_300;
+      }
+  
+      &.p-highlight {
+        background-color: $dangerDark;
+        color: #fff;
+        border-radius: 0;
+        border-color: $bluegrey_300;
+        border-radius: 0.42857rem;
+  
+        &:hover {
+          background-color: $dangerDark;
+          color: #fff;
+          border-color: $bluegrey_300;
+        }
+      }
+    }
+  }

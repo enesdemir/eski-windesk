@@ -1,0 +1,90 @@
+input CreateSlaInput {
+ 
+  #createdBy: String!
+  parentOfWorkFlow: String!
+  workSpaceId: Int!
+  #subSla: String!
+  name: String!
+  description: String
+  tag: [String!]
+
+  isActive: Boolean!
+  blockStates: [String]
+
+  #parentOfSla:IdLabelInput!
+}
+
+
+input CreateSubSlaInput {
+ 
+  #createdBy: IdLabelInput!
+  parentOfSla: String!
+  name: String!
+  description: String
+  tag: [String!]
+  calendarOfSubSla: String
+  startState: String!
+  endState: String!
+  time: String!
+  canExtendTime: Boolean!
+  subSlaApprover: [String]
+  orderNo: Int
+
+  hasEscalation: Boolean
+  escalationTime: String
+
+  subSlaType: String
+}
+
+
+input UpdateSlaInput {
+  id: Int!
+  parentOfWorkFlow: String
+  name: String
+  description: String
+  tag: [String]
+  blockStates: [String]
+  isActive: Boolean
+  isDeleted: Boolean  
+  isCanceled: Boolean
+  slaType: String
+  categoryProtocolCode: String
+  performanceParameter: String
+  performanceParameterDescription: String
+  service: String
+  importanceLevel: String
+  hysClass: String
+  hdsClass: String
+  heClass: String
+  areaClass: String
+  keClass: String
+  kysClass: String
+  kdsClass: String
+  performanceParameterTitle: String
+  formula: [String]
+  penalty: String
+}
+
+
+input UpdateSubSlaInput {
+ 
+  id: Int!
+  name: String
+  description: String
+  tag: [String]
+  startState: String
+  endState: String
+  calendarOfSubSla: String
+  time: String
+
+  parentOfSla: String
+  isDeleted: Boolean  isCanceled: Boolean
+
+  canExtendTime: Boolean
+  subSlaApprover: [String]
+   orderNo: Int
+
+    hasEscalation: Boolean
+  escalationTime: String 
+  subSlaType: String
+}

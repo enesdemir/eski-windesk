@@ -1,0 +1,95 @@
+scalar JSON
+
+input  TransactionInput {
+        transactionId: String
+        transactionType: String
+      }
+input SpaceInput {     
+        canRent : Boolean
+        category: String
+        name: String
+        tag: [String]
+        code: String
+        measurementBrut: String
+        measurementNet: String
+        grossArea: Float
+        netArea: Float
+        usage: String
+  
+        status:  String
+        architecturalName: String
+        nodeType: String
+        architecturalCode: String
+        description: String
+        roomTag: [String]
+
+        blocked: Boolean
+
+        transactionInput:TransactionInput
+
+        oldCode: String  #kontrol değişkeni
+      }
+
+
+ input  FloorInput {
+       code:String
+       name: String
+  
+       tag: [String],
+       description: String
+       nodeType: String
+       elevation: Float,
+       height: Float,
+       category: String
+      }     
+
+ input  BlockInput {
+        code: String
+        name:  String
+
+        tag: [String]
+        description: String
+        nodeType: String
+      }     
+
+  input  BuildingInput {
+        code: String   
+        name: String
+        projectName: [String]
+        projectDescription: String
+        phase: String
+    
+        category:String
+        areaMeasurement: Float
+        address:String
+        status:String,
+        owner:String,
+        operator: String
+        contractor:String
+        handoverDate: String
+        operationStartDate: String
+        warrantyExpireDate: String
+
+        tag: [String],
+        description: String
+        nodeType: String
+        siteDescription: String
+        siteName: String
+      }
+
+input FacilityStructureInput {
+   header:String
+   transactionInput:TransactionInput
+   spaceInput: SpaceInput
+   floorInput: FloorInput
+   blockInput:BlockInput
+   buildingInput:BuildingInput
+}
+
+input  SpaceBlockDivideInput {
+        spaceNo: String!   
+        spaceCode: String!
+        spaceName: [String]
+        facilityStructureInput: FacilityStructureInput
+}       
+

@@ -1,0 +1,7 @@
+scalar JSON
+scalar Void
+type Query {
+      getAllEmployees: Void
+       
+
+}

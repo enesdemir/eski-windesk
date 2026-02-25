@@ -1,0 +1,26 @@
+input getLimeSurveyInput {
+  code: String
+}
+input GetLimeSurveyUrlInput {
+  surveyId: Int
+}
+input getLimeSurveyAnswersAsExcelInput {
+  surveyId: Int
+}
+input getLimeSurveysDetailInput {
+  surveyId: Int
+}
+input createLimeSurveyInput {
+  gsid: String
+  sid: String
+  active: String
+  startDate: LocalDateTime
+  expires: LocalDateTime
+  surveyls_title: String
+  url: String
+  Site: [siteInput]
+}
+input siteInput {
+  name: String
+  referenceUid: String
+}

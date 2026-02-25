@@ -1,0 +1,13 @@
+input CreateAlarmSettingInput {
+  emailFlag: Boolean
+  smsFlag: Boolean
+  notificationFlag: Boolean
+
+  thresholdType: String
+
+  emailUserUids: [String]
+  smsUserUids: [String]
+  notificationUserUids: [String]
+
+  StockThresholdUID: String
+}

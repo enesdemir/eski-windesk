@@ -1,0 +1,25 @@
+/* Giriş Animasyonu (enter) */
+.rotate-enter {
+  transform: rotate(-360deg) scale(0.5); /* Dönerek küçülerek başlar */
+  opacity: 0; /* Görünmez */
+}
+.rotate-enter-active {
+  transform: rotate(0deg) scale(1); /* Normal pozisyona gelir */
+  opacity: 1; /* Görünür */
+  transition:
+    transform 500ms ease-out,
+    opacity 500ms ease-out;
+}
+
+/* Çıkış Animasyonu (exit) */
+.rotate-exit {
+  transform: rotate(0deg) scale(1); /* Normal pozisyondan başlar */
+  opacity: 1; /* Görünür */
+}
+.rotate-exit-active {
+  transform: rotate(360deg) scale(0.5); /* Dönerek küçülerek çıkar */
+  opacity: 0; /* Görünmez */
+  transition:
+    transform 500ms ease-in,
+    opacity 500ms ease-in;
+}

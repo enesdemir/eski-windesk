@@ -1,0 +1,14 @@
+.generalTabView .p-tabview-nav-link{
+display: flex;
+width: 12.85714rem;
+height: 2.57143rem;
+padding: 0.71429rem 1rem;
+flex-direction: column;
+align-items: flex-start;
+gap: 0.71429rem;
+flex-shrink: 0;
+
+border-radius: 0.42857rem;
+border: 1px solid var(--bluegrey_300, #9FA9B7);
+background: var(--primaryLight-3B82F6, #5897F0);
+}

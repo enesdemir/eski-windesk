@@ -1,0 +1,221 @@
+name: Create Release on Encoded Branch Push
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to create release from'
+        required: true
+        default: 'encoded@prod@IFM'
+
+jobs:
+  create_release:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          fetch-depth: 1
+
+      - name: Read and bump version
+        id: read_version
+        run: |
+          if [ ! -f version.txt ]; then
+            echo "0.0.0" > version.txt
+          fi
+
+          VERSION=$(cat version.txt)
+          echo "CURRENT_VERSION=$VERSION" >> $GITHUB_ENV
+
+          IFS='.' read -r -a version_parts <<< "$VERSION"
+          version_parts[2]=$((version_parts[2] + 1))
+          NEW_VERSION="${version_parts[0]}.${version_parts[1]}.${version_parts[2]}"
+
+          echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
+          echo "$NEW_VERSION" > version.txt
+
+      - name: Commit new version
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add version.txt
+          git commit -m "Bump version to ${NEW_VERSION}" || echo "No changes to commit"
+          git push origin ${{ github.event.inputs.branch }}
+
+      - name: Prepare zip folder and clean old artifacts
+        run: |
+          rm -rf zip
+          mkdir -p zip
+
+      - name: Zip application and other folders (disk-friendly)
+        run: |
+          zip_folder="$PWD/zip"
+          target_folder="."
+          client_folder="Facility/Client"
+          encoded_folders=("Facility" "Asset" "Users" "WorkOrder" "Minio" "Employee")
+          folders=("Announcement" "ConfigService" "LogService" "NotificationService" "wintegration")
+
+          # Extra safety: remove leftover node_modules (if any)
+          find "$target_folder" -type d \( -path "*/Client/*/node_modules" -o -path "*/Server/*/node_modules" \) -exec rm -rf {} + || true
+
+          # Zip entire application, EXCLUDING .git, .github, zip folder and any node_modules
+          zip -r "$zip_folder/application.zip" "$target_folder" \
+            -x "./.git/*" "./.github/*" "./zip/*" "*/node_modules/*"
+
+          # Zip Client folder if exists (no node_modules expected, but safe anyway)
+          if [ -d "$target_folder/$client_folder" ]; then
+            zip -r "$zip_folder/Client.zip" "$target_folder/$client_folder" \
+              -x "*/node_modules/*"
+          fi
+
+          # Zip Server folders for each encoded service and extra folders
+          for folder in "${encoded_folders[@]}" "${folders[@]}"; do
+            if [ -d "$target_folder/$folder/Server" ]; then
+              zip -r "$zip_folder/${folder}.zip" "$target_folder/$folder/Server" \
+                -x "*/node_modules/*"
+            fi
+          done
+
+      - name: Create Release
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          tag_name: "${{ github.event.inputs.branch }}@v${{ env.NEW_VERSION }}"
+          release_name: "${{ github.event.inputs.branch }} Release v${{ env.NEW_VERSION }}"
+          draft: false
+          prerelease: false
+          commitish: ${{ github.event.inputs.branch }}
+
+      - name: Upload application.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/application.zip
+          asset_name: application.zip
+          asset_content_type: application/zip
+
+      - name: Upload Announcement.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Announcement.zip
+          asset_name: Announcement.zip
+          asset_content_type: application/zip
+
+      - name: Upload Asset.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Asset.zip
+          asset_name: Asset.zip
+          asset_content_type: application/zip
+
+      - name: Upload Client.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Client.zip
+          asset_name: Client.zip
+          asset_content_type: application/zip
+
+      - name: Upload ConfigService.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/ConfigService.zip
+          asset_name: ConfigService.zip
+          asset_content_type: application/zip
+
+      - name: Upload Facility.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Facility.zip
+          asset_name: Facility.zip
+          asset_content_type: application/zip
+
+      - name: Upload LogService.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/LogService.zip
+          asset_name: LogService.zip
+          asset_content_type: application/zip
+
+      - name: Upload Minio.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Minio.zip
+          asset_name: Minio.zip
+          asset_content_type: application/zip
+
+      - name: Upload NotificationService.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/NotificationService.zip
+          asset_name: NotificationService.zip
+          asset_content_type: application/zip
+
+      - name: Upload Users.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Users.zip
+          asset_name: Users.zip
+          asset_content_type: application/zip
+
+      - name: Upload wintegration.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/wintegration.zip
+          asset_name: wintegration.zip
+          asset_content_type: application/zip
+
+      - name: Upload WorkOrder.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/WorkOrder.zip
+          asset_name: WorkOrder.zip
+          asset_content_type: application/zip
+
+      - name: Upload Employee.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./zip/Employee.zip
+          asset_name: Employee.zip
+          asset_content_type: application/zip

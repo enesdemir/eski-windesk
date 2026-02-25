@@ -1,0 +1,214 @@
+enum TimePeriodUnits {
+  Minutes
+  Hours
+  Days
+  Weeks
+  Months
+  Years
+}
+
+enum PrewiewProcessType {
+  Update
+  Cancel
+}
+scalar Upload
+scalar LocalDateTime
+
+# type SupportMain {
+#   id: Int
+#   labels: [String]
+#   name: String
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+# }
+
+# type WorkSpaceSupportMain {
+#   id: Int
+#   labels: [String]
+#   name: String
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+#   updatedAt: LocalDateTime
+# }
+
+# type Support {
+#   id: Int
+#   name: String
+#   labels: [String]
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+#   updatedAt: LocalDateTime
+# }
+input UserInput {
+  labels: [String]
+  id: String
+}
+
+input CreateWorkSpaceSupportMainInput {
+  name: String
+  description: String
+  woCategory: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  tags: [String]
+  priority: PriorityInput
+  supportCategory: SupportTypeInput
+  component: [ComponentInput]
+  system: [SystemInput]
+  location: [LocationInput]
+  documents: [DocumentInput]
+  images: [DocumentInput]
+  workspace: IdLabels
+  workflow: IdLabels
+  responsibleUser: UserInput
+}
+
+input DocumentInput {
+  name: String
+  url: String
+}
+
+input SupportCategory {
+  id: Int
+  labels: [String]
+}
+
+input LocationInput {
+  id: Int
+  labels: [String]
+}
+
+input SupportTypeInput {
+  id: Int
+  labels: [String]
+}
+
+input PriorityInput {
+  code: String
+  labels: [String]
+}
+
+input SystemInput {
+  id: Int
+  labels: [String]
+}
+
+input ComponentInput {
+  id: Int
+  labels: [String]
+}
+
+input UpdateWorkSpaceSupportMainInput {
+  id: Int
+}
+
+input UpdateSupportPrewiewScheduleInput {
+  id: Int!
+  taskStartDate: LocalDateTime
+  prewiewProcessType: PrewiewProcessType!
+}
+
+input IdLabels {
+  id: Int
+  labels: [String]
+}
+input ScheduleCheckListInput {
+  scheduleUID: ID
+  checklist: IdLabels
+}
+input AddChecksToSupportNodesInput {
+  support: IdLabels
+  checkLists: [ScheduleCheckListInput]
+}
+
+input SetSupportTaskStatusInput {
+  supportTask: IdLabels
+  supportTaskScopeItem: IdLabels
+}
+
+input SetCheckListValueInput {
+  checkList: IdLabels
+  checkItem: IdLabels
+  value: String
+  # valueDataType: String --> *(will be generic)
+  # use it in type
+  # (cause all of data will be stored as String)
+  # documents:
+  # images
+}
+
+input SetWorkSafetyRegulationInput {
+  checkItem: IdLabels
+  value: String
+}
+
+input CheckItemValueInput {
+  value: IdLabels
+}
+
+type Mutation {
+  createSupportPlan(createSupportInput: CreateWorkSpaceSupportMainInput): WorkSpaceSupportMain
+  # updateMaintenancePlan(updateMaintenanceInput: UpdateWorkSpaceMaintenanceMainInput): WorkSpaceMaintenanceMain
+  # removeMaintenancePlan(id: Int): Message
+  addChecksToSupportNodes(addChecksToSupportNodesInput: AddChecksToSupportNodesInput): Message
+  setWorkSafetyRegulation(setWorkSafetyRegulationInput: SetWorkSafetyRegulationInput): Message
+  setCheckListValuesStatus(setCheckListValueInput: SetCheckListValueInput): Message
+  updateSupportPrewiewSchedule(updateSupportPrewiewScheduleInput: UpdateSupportPrewiewScheduleInput): SupportPreview
+  uploadFile(fileUploadMetaInput: FileUploadMetaInput, files: [Upload!]): Message
+  rollbackSupportPlanCreation(WorkSpaceSupportMainId: Int): Message
+  cancelSupportPlans(supportMainIds: [Int]): Message
+  rescheduleSupportPlan(SupportMainId: Int): Message
+  updateSupportPlan(updateSupportPlanInput: UpdateSupportPlanInput): Message
+}
+input UpdateSupportPlanInput {
+  name: String
+  id: Int
+  description: String
+  woCategory: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  tags: [String]
+  priority: CodeInput
+  supportCategory: CodeInput
+  component: [IdLabels]
+  system: [IdLabels]
+  location: [IdLabels]
+  workspace: IdLabels
+  workflow: IdLabels
+  responsibleUser: UserInput
+}
+
+type Message {
+  status: Int
+  message: String
+}
+
+input FileUploadMetaInput {
+  id: Int
+  labels: [String]
+  key: String
+}

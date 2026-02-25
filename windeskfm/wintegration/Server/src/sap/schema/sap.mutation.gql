@@ -1,0 +1,6 @@
+scalar JSON
+scalar Void
+
+# type Mutation {
+#   create(mahalInput: Data): [MAHALTYPE!]
+# }

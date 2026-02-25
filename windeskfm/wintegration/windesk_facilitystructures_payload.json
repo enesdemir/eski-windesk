@@ -1,0 +1,109 @@
+//Building (Blok grup)
+
+{
+ "name":"A Blokgrubu",
+ "phase":"Kar merkezi bilgisi gelecek",  //SAP den
+//  "code": "1-01-001",   windeskde olmayıp eklenen alan
+
+//  "projectName":"Buraya sap deki bölge kodu geldi (duran varlık no)",     windeskde olmayıp eklenen alan
+//  "projectDescription":"Buraya sap deki bölge adı geldi",                 windeskde olmayıp eklenen alan
+
+"category":"11-11-14-14",
+"areaMeasurement":200,
+"address":"ankara",
+"images":[],
+"status":"FacilityStatus1",
+"owner":"atamer",
+"operator":"ekin",
+"contractor":"ayşe",
+"handoverDate":"2024-12-14T21:00:00.000Z",
+"operationStartDate":"2024-12-15T21:00:00.000Z",
+"warrantyExpireDate":"2024-12-20T21:00:00.000Z",
+"documents":[],
+"tag":["bg"],
+"description":"test desc",
+"nodeType":"Building",
+
+
+"siteDescription":"site açıklaması",
+"siteName":"IFM"}
+
+
+//Blok
+{
+    "name": "1. Blok",
+    //"code": "1-01-001", //windeskde olmayıp eklenen alan
+    "tag": [
+      "1bl"
+    ],
+    "description": "1 blok desc",
+    "nodeType": "Block"
+  }
+
+//Floor 
+
+{
+   //"code": "1-01-001",  windeskde olmayıp eklenen alan
+    "name": "2.kat",
+    "tag": [],
+    "description": "test desc kat 2",
+    "nodeType": "Floor",
+    "elevation": 3000,
+    "height": 300,
+    "category": "FacilityFloorType2"
+  }
+
+
+//Space  (mahal)
+
+{
+
+"canRent":true,   //js
+"category":"13-81-11-99-00", //js
+"name":"Toplantı odası", //js
+"tag":["toplantı"], //s
+"code":"1-01-001-1110", //js
+"status":"FacilityStatus3", //js
+"grossArea":500, //js
+"netArea":450, //js
+"measurementBrut": "A001" ,
+"measurementNet": "A002",
+"usage": "0020", //j
+
+
+"architecturalName":"Architectural Name 1",  //js
+"images":[], //s
+"nodeType":"Space", //s
+"architecturalCode":"288",  //js
+"description":"toplantı odası desc", //js
+"usableHeight":344, //js
+"roomTag":["room"], //js  
+
+/*
+ Tvf Mahal No
+ Toplam alan yeşil alan 
+ kiralanabilir alan  sonra sadan gelecek */
+
+},
+
+//space (update payload in windesk)
+
+{
+"code":"001111",
+"name":"Space-11",
+"architecturalName":"Maueyene Odası111",
+"category":"13-41-41-99-00",
+"canRent":true,
+"tag":["space","sss"],
+"images":[],
+"status":"FacilityStatus4",
+"nodeType":"Space","architecturalCode":"muayene111111",
+"description":"test",
+"usableHeight":32423411111,
+"grossArea":22222,
+"netArea":1111,
+"roomTag":["space","rrr"],
+"deleteFiles":[],
+
+"blocked": false  //sap için eklendi
+}

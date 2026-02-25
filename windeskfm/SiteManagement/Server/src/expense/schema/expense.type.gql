@@ -1,0 +1,45 @@
+type CreateExpenseResponse {
+  data: CreateExpenseInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreateExpenseInputResponse {
+  mainCategory: String
+  category: String
+  budgetSubUid: String
+  totalCost: Float
+  amount: Float
+  unitPrice: Float
+  dueDate: LocalDateTime
+  priceIncreaseRate: Float
+
+  commonAreaTotalPower: Float
+  dailyPowerConsumption: Float
+  description: String
+
+  numberOfCaretakerApartments: Int
+  usageLimit: Float
+
+  vacantCaretakerApartments: Int
+  vacantCaretakerApartmentConsumptionPercentage: Float
+  monthsForFuelUsage: [String]
+
+  estimatedFuelCost: Float
+  scheduledDay: Int
+  totalLandscapeArea: Float
+  estimatedFuelConsumption: Float
+
+  numberofApartments: Int
+  pestControlAndLandscapingMaintenance: Float
+
+  waterRequirementforLandscapeArea: Float
+  calculationRate: Float
+
+  numberofBlocks: Int
+  estimatedWaterConsumptionLimit: Float
+
+  costType: String
+  amountIncludingVAT: Float
+}

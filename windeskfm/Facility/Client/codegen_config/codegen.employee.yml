@@ -1,0 +1,17 @@
+overwrite: true
+schema: './codegen_config/schemas/employee.graphql'
+documents: 'src/graphql/**/employee/!(*.d|*.general).{ts,tsx}'
+generates:
+  src/graphql/types/employee.types.d.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+  src/graphql:
+    preset: near-operation-file
+    presetConfig:
+      extension: .hooks.tsx
+      baseTypesPath: types/employee.types.d.ts
+    plugins:
+      - typescript-react-apollo
+    config:
+      importOperationTypesFrom: Types

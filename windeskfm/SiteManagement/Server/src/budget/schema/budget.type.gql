@@ -1,0 +1,29 @@
+type CreateBudgetResponse {
+  data: CreateBudgetInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreateBudgetInputResponse {
+  type: String
+  name: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  document: [Document]
+  SiteUid: String
+  Uid: String
+  buildingUid: String
+  accrualType: String
+  coalBurningStartDate: LocalDateTime
+  coalBurningEndDate: LocalDateTime
+  excludedResidentialGroups: [String]
+  revolvingBudget: Boolean
+  totalBreakdownRepairCost: Float
+  status: String
+}
+
+type Document {
+  url: String
+  name: String
+}

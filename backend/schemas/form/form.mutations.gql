@@ -1,0 +1,6 @@
+scalar LocalDateTime
+
+type Mutation {
+  createForm(createFormInput: CreateFormInput!): Form
+  updateForm(updateFormInput: UpdateFormInput!): Form
+}

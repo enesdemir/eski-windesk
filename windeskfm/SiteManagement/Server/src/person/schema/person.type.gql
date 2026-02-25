@@ -1,0 +1,33 @@
+type CreatePersonResponse {
+  data: CreatePersonInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreatePersonInputResponse {
+  TCKN: String
+  personType: String
+  firstName: String
+  lastName: String
+  phone: String
+  email: String
+  residentialAddress: String
+  notificationAddress: String
+  province: String
+  district: String
+  gender: String
+  placeOfBirth: String
+  dateOfBirth: LocalDateTime
+  bloodType: String
+  IBAN: String
+  education: String
+  profession: String
+  passportNo: String
+  emergencyContactFirstName: String
+  emergencyContactLastName: String
+  emergencyContactRelation: String
+  emergencyContactProfession: String
+  emergencyContactPhone: String
+  periodUid: String
+}

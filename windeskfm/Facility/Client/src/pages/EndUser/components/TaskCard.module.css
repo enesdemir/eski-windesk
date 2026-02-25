@@ -1,0 +1,9 @@
+.lineClamp{
+  display: -webkit-box;
+  line-clamp: 1; /* Change the line limit here */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-color: "red";
+}

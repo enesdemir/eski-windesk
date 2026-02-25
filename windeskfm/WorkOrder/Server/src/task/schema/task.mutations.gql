@@ -1,0 +1,11 @@
+scalar JSON
+
+type Mutation {
+  addNodeToTask(addNodeToTaskInput: [AddNodeToTaskInput]!): String
+  addNodeToSubTask(addNodeToSubTaskInput: [AddNodeToSubTaskInput]!): String
+  deleteNodeFromTask(deleteNodeFromTaskInput: [DeleteNodeFromTaskInput]!): ResponseObject
+  create(createTaskInput: CreateTaskInput!): [TaskCommon]!
+  subTaskMaterialRequest(subTaskMaterialRequestInput: SubTaskMaterialRequestInput): FaultTask
+  subTaskMaterialRequestForResource(subTaskMaterialRequestInputForResource: SubTaskMaterialRequestInputForResource): FaultTask
+  update(updateTaskInput: UpdateTaskInput!): [TaskGeneral]!
+}

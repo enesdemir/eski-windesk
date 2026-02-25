@@ -1,0 +1,3 @@
+export const OPTIONAL_ROOT_CAUSE_CUSTOMER  =  {IFM: 'IFM', HERHANGI:'x'};
+
+

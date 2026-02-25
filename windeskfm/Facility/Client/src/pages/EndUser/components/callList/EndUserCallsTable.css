@@ -1,0 +1,16 @@
+/* Expander column'un sağ border'ını gizle ve padding'i azalt */
+.no-right-border {
+  border-right: none !important;
+  padding-right: 0 !important;
+}
+
+/* Task No column'un sol border'ını gizle ve padding'i azalt */
+.no-left-border {
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+
+/* DataTable satırları için bold stil */
+.bold-row td {
+  font-weight: bold !important;
+}

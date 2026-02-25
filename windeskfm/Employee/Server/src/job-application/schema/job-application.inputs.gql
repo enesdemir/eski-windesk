@@ -1,0 +1,62 @@
+input ApplicantInput {
+  firstName: String!
+  lastName: String!
+  nationality: String
+  email: String!
+  phone: String!
+  tcNumber: String!
+  birthDate: String!
+}
+
+input VirtualUserInput {
+  uid: String!
+  referenceId: String!
+  firstName: String!
+  lastName: String!
+  email: String!
+  role: ReviewerRole!
+  department: String!
+  isDeleted: Boolean!
+}
+
+input StageFlowInput {
+  name: String!
+  description: String
+  version: String = "1.0"
+  isActive: Boolean = true
+  isDefault: Boolean = false
+}
+
+input ApprovalStageTemplateInput {
+  stageFlowId: ID!
+  name: String!
+  description: String
+  requiredApprovals: Int!
+  requiresAllApprovals: Boolean = true
+  expectedDuration: String
+  deadline: String
+  evaluationCriteria: [String!]!
+  assignedReviewers: [VirtualUserInput!]!
+}
+
+input ApplicationInput {
+  applicantId: ID!
+  targetPosition: String!
+  targetDepartment: String!
+  targetSalaryRange: String
+  jobRequirements: [String!]!
+  totalStages: Int!
+  priority: Priority = NORMAL
+}
+
+input ApprovalStageInput {
+  applicationId: ID!
+  name: String!
+  description: String
+  requiredApprovals: Int!
+  requiresAllApprovals: Boolean = true
+  expectedDuration: String
+  deadline: String
+  evaluationCriteria: [String!]!
+  assignedReviewers: [VirtualUserInput!]!
+}

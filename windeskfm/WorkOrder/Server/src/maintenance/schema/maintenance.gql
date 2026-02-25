@@ -1,0 +1,215 @@
+enum TimePeriodUnits {
+  Minutes
+  Hours
+  Days
+  Weeks
+  Months
+  Years
+}
+
+enum PrewiewProcessType {
+  Update
+  Cancel
+}
+scalar Upload
+scalar LocalDateTime
+
+# type MaintenanceMain {
+#   id: Int
+#   labels: [String]
+#   name: String
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+ 
+# }
+# type WorkSpaceMaintenanceMain {
+#   id: Int
+#   labels: [String]
+#   name: String
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+#   updatedAt: LocalDateTime
+# }
+
+# type Maintenance {
+#   id: Int
+#   name: String
+#   labels: [String]
+#   canDisplay: Boolean
+#   createdAt: LocalDateTime
+#   description: String
+#   endDate: LocalDateTime
+#   isActive: Boolean
+#   isDeleted: Boolean  isCanceled: Boolean
+#   key: String
+#   owner: String
+#   startDate: LocalDateTime
+#   trid: ID
+#   updatedAt: LocalDateTime
+# }
+
+input CreateWorkSpaceMaintenanceMainInput {
+  name: String
+  description: String
+  woCategory: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  tags: [String]
+  priority: PriorityInput
+  maintenanceCategory: MaintenanceTypeInput
+  component: [ComponentInput]
+  system: [SystemInput]
+  location: [LocationInput]
+  documents: [DocumentInput]
+  images: [DocumentInput]
+  workspace: IdLabels
+  workflow: IdLabels
+  responsibleUser: UserInput
+}
+input CodeInput {
+  code: String
+}
+input UpdateMaintenancePlanInput {
+  name: String
+  id: Int
+  description: String
+  woCategory: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  tags: [String]
+  priority: CodeInput
+  maintenanceCategory: CodeInput
+  component: [IdLabels]
+  system: [IdLabels]
+  location: [IdLabels]
+  workspace: IdLabels
+  workflow: IdLabels
+  responsibleUser: UserInput
+}
+
+input DocumentInput {
+  name: String
+  url: String
+}
+
+input MaintenanceCategory {
+  id: Int
+  labels: [String]
+}
+
+input LocationInput {
+  id: Int
+  labels: [String]
+}
+
+input MaintenanceTypeInput {
+  id: Int
+  labels: [String]
+}
+
+input PriorityInput {
+  labels: [String]
+  code: String
+}
+
+input UserInput {
+  labels: [String]
+  id: String
+}
+
+input SystemInput {
+  id: Int
+  labels: [String]
+}
+
+input ComponentInput {
+  id: Int
+  labels: [String]
+}
+
+input UpdateWorkSpaceMaintenanceMainInput {
+  id: Int
+}
+
+input UpdateMaintenancePrewiewScheduleInput {
+  id: Int!
+  taskStartDate: LocalDateTime
+  prewiewProcessType: PrewiewProcessType!
+}
+
+input IdLabels {
+  id: Int
+  labels: [String]
+}
+input ScheduleCheckListInput {
+  scheduleUID: ID
+  checklist: IdLabels
+}
+input AddChecksToMaintenanceNodesInput {
+  maintenance: IdLabels
+  checkLists: [ScheduleCheckListInput]
+}
+
+input SetMaintenanceTaskStatusInput {
+  maintenanceTask: IdLabels
+  maintenanceTaskScopeItem: IdLabels
+}
+
+input SetCheckListValueInput {
+  checkList: IdLabels
+  checkItem: IdLabels
+  value: String
+  # valueDataType: String --> *(will be generic)
+  # use it in type
+  # (cause all of data will be stored as String)
+  # documents:
+  # images
+}
+
+input SetWorkSafetyRegulationInput {
+  checkItem: IdLabels
+  value: String
+}
+
+input CheckItemValueInput {
+  value: IdLabels
+}
+
+type Mutation {
+  createMaintenancePlan(createMaintenanceInput: CreateWorkSpaceMaintenanceMainInput): WorkSpaceMaintenanceMain
+  addChecksToMaintenanceNodes(addChecksToMaintenanceNodesInput: AddChecksToMaintenanceNodesInput): Message
+  setWorkSafetyRegulation(setWorkSafetyRegulationInput: SetWorkSafetyRegulationInput): Message
+  setCheckListValuesStatus(setCheckListValueInput: SetCheckListValueInput): Message
+  uploadFile(fileUploadMetaInput: FileUploadMetaInput, files: [Upload!]): Message
+  rollbackMaintenancePlanCreation(WorkSpaceMaintenanceMainId: Int): Message
+  cancelMaintenancePlans(MaintenanceMainIds: [Int]): Message
+  rescheduleMaintenancePlan(MaintenanceMainId: Int): Message
+  updateMaintenancePlan(updateMaintenancePlanInput: UpdateMaintenancePlanInput): Message
+}
+
+type Message {
+  status: Int
+  message: String
+}
+
+input FileUploadMetaInput {
+  id: Int
+  labels: [String]
+  key: String
+}

@@ -1,0 +1,20 @@
+input DocumentInput {
+  name: String
+  url: String
+}
+input CreateBudgetInput {
+  type: String
+  name: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  document: [DocumentInput]
+  SiteUid: String
+  buildingUid: String
+  accrualType: String
+  coalBurningStartDate: LocalDateTime
+  coalBurningEndDate: LocalDateTime
+  excludedResidentialGroups: [String]
+  revolvingBudget: Boolean
+  totalBreakdownRepairCost: Float
+  status: String
+}

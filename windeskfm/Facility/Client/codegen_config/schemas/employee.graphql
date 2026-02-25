@@ -1,0 +1,893 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+"""
+Indicates exactly one field must be supplied and this field must not be `null`.
+"""
+directive @oneOf on INPUT_OBJECT
+
+type Applicant {
+  uid: ID
+  firstName: String
+  lastName: String
+  nationality: String
+  tcNumber: String
+  birthPlace: String
+  birthDate: String
+  gender: String
+  maritalStatus: String
+  numberOfChildren: Int
+  profession: String
+  email: String
+  phone: String
+  residenceAddress: String
+  hasPhysicalDisability: Boolean
+  retirementStatus: RetirementStatus
+  hasCriminalRecord: Boolean
+  militaryStatus: MilitaryStatus
+  militaryExemptionReason: String
+  iskurRegistrationNumber: String
+  educationLevel: EducationLevel
+  graduationYear: String
+  graduationPlace: String
+  schoolNameAndDepartment: String
+  additionalEducations: JSON
+  preferredWorkLocation: String
+  currentlyWorking: Boolean
+  workExperience: JSON
+  computerSkillLevel: ComputerSkillLevel
+  languages: [JSON]
+  skills: [String]
+  certifications: [String]
+  references: [JSON]
+  hasAcceptedDeclaration: Boolean
+  cvType: String
+  profilePhotoUrl: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  applications: [Application]
+  documents: [Document]
+}
+
+input ApplicantInput {
+  firstName: String!
+  lastName: String!
+  nationality: String
+  email: String!
+  phone: String!
+  tcNumber: String!
+  birthDate: String!
+}
+
+type Application {
+  uid: ID
+  applicationNumber: String
+  status: ApplicationStatus
+  currentStage: Int
+  totalStages: Int
+  priority: Priority
+  targetPosition: String
+  targetPositionType: PositionType
+  otherPositionDescription: String
+  targetDepartment: String
+  targetSalaryRange: String
+  targetWorkLocation: JSON
+  jobRequirements: [String]
+  interviewScheduled: Boolean
+  interviewDate: String
+  interviewType: String
+  n8nWorkflowId: String
+  n8nExecutionId: String
+  webhookUrl: String
+  submittedAt: LocalDateTime
+  lastActivityAt: LocalDateTime
+  expectedCompletionDate: LocalDateTime
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  canDisplay: Boolean
+  applicant: Applicant
+  stageFlow: StageFlow
+  stages: [ApprovalStage]
+  documents: [Document]
+}
+
+input ApplicationInput {
+  applicantId: ID!
+  targetPosition: String!
+  targetDepartment: String!
+  targetSalaryRange: String
+  jobRequirements: [String!]!
+  totalStages: Int!
+  priority: Priority = NORMAL
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  INTERVIEW_SCHEDULED
+  APPROVED
+  REJECTED
+  AWAITING_EMPLOYMENT
+  WITHDRAWN
+}
+
+type ApprovalStage {
+  uid: ID
+  level: Int
+  name: String
+  description: String
+  status: StageStatus
+  isTemplate: Boolean
+  templateId: String
+  requiredApprovals: Int
+  receivedApprovals: Int
+  requiresAllApprovals: Boolean
+  evaluationCriteria: [String]
+  comments: String
+  internalNotes: String
+  score: Int
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  canDelete: Boolean
+  canDisplay: Boolean
+  application: Application
+  stageFlow: StageFlow
+  assignedReviewers: [VirtualUser]
+  nextStage: ApprovalStage
+  reviews: [ReviewEntry]
+}
+
+input ApprovalStageInput {
+  applicationId: ID!
+  name: String!
+  description: String
+  requiredApprovals: Int!
+  requiresAllApprovals: Boolean = true
+  expectedDuration: String
+  deadline: String
+  evaluationCriteria: [String!]!
+  assignedReviewers: [VirtualUserInput!]!
+}
+
+input ApprovalStageTemplateInput {
+  stageFlowId: ID!
+  name: String!
+  description: String
+  requiredApprovals: Int!
+  requiresAllApprovals: Boolean = true
+  expectedDuration: String
+  deadline: String
+  evaluationCriteria: [String!]!
+  assignedReviewers: [VirtualUserInput!]!
+}
+
+type AssignedToReviewProperties {
+  assignedAt: LocalDateTime
+  isDeleted: Boolean
+}
+
+input CardInput {
+  uid: String!
+  cardNumber: String!
+}
+
+type Classification {
+  uid: String
+  canDelete: Boolean
+  isDeleted: Boolean
+  name: String
+  realm: String
+}
+
+type ClassifiedByEmployeeStatuProperties {
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  createdAtStr: String
+}
+
+type ClassifiedByProperties {
+  isDeleted: Boolean
+}
+
+type Company {
+  uid: ID
+  name: String
+  employees: [Employee]
+  Logo: Image
+  isDeleted: Boolean
+}
+
+enum ComputerSkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+scalar DateTime
+
+enum Decision {
+  APPROVED
+  REJECTED
+  CONDITIONAL
+}
+
+type Document {
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  url: String
+  originalName: String
+  documentType: DocumentType
+  fileSize: Int
+  description: String
+  tag: [String]
+  uploadedAt: LocalDateTime
+  applicant: Applicant
+  application: Application
+}
+
+enum DocumentType {
+  CV
+  COVER_LETTER
+  DIPLOMA
+  CERTIFICATE
+  ID_COPY
+  PHOTO
+  REFERENCE
+}
+
+enum EducationLevel {
+  PRIMARY_SCHOOL
+  MIDDLE_SCHOOL
+  HIGH_SCHOOL
+  UNIVERSITY
+  MASTERS
+  PHD
+}
+
+type Employee {
+  uid: ID
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  name: String
+  employeeCategoryStr: String
+  pidOrder: Float
+  pid: String
+  firstName: String
+  firstName_ar: String
+  lastName: String
+  lastName_ar: String
+  email: String
+  company: String
+  department: String
+  jobTitle: String
+  jobTitle_ar: String
+  tag: [String]
+  phone: String
+  tckn: String
+  gender: String
+  imageOfEmployee: [Image]
+  parentOfEmployee: EmployeeMain
+  userOfEmployee: User
+  cardOfEmployee: EmployeeCard
+  statuOfEmployee: [EmployeeStatu]
+  attachedDocuments: [Document]
+  attachedImages: [Image]
+  requestTypes: [VirtualRequestType]
+  workSpaces: [VirtualWorkSpace]
+  Company: Company
+}
+
+type EmployeeCard {
+  uid: ID
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  pid: String
+  cardNumber: String
+  deactivationReason: String
+  tag: [String]
+  usingOfEmployee: Employee
+}
+
+type EmployeeCardTemplate {
+  name: String
+  isDeleted: Boolean
+  uid: ID
+  templateSchema: String
+  BackgroundImage: Image
+}
+
+type EmployeeCategory {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  language: String
+  code: String
+  name: String
+  description: String
+  tag: [String]
+  selectable: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trParentOfEmployeeCategory: EmployeeCategoryTr
+  enParentOfEmployeeCategory: EmployeeCategoryEn
+  arParentOfEmployeeCategory: EmployeeCategoryAr
+  subEmployeeCategories: [EmployeeCategory]
+  mainEmployeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryAr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryAr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryEn {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryEn: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryMain {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  parentOfEmployeeCategoryMain: Classification
+  employeeCategoriesTr: [EmployeeCategoryTr]
+  employeeCategoriesEn: [EmployeeCategoryEn]
+  employeeCategoriesAr: [EmployeeCategoryAr]
+}
+
+type EmployeeCategoryTr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryTr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+input EmployeeDeletingInput {
+  uid: String
+}
+
+input EmployeeInput {
+  employeePropsInput: EmployeePropsInput
+  employeeStatu: String
+}
+
+type EmployeeMain {
+  uid: ID
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  employes: [Employee]
+}
+
+type EmployeeOfProperties {
+  isDeleted: Boolean
+}
+
+input EmployeePropsInput {
+  firstName: String!
+  firstName_ar: String
+  lastName: String!
+  lastName_ar: String
+  email: String
+  company: String
+  department: String
+  jobTitle: String!
+  jobTitle_ar: String
+  tag: [String]
+  phone: String!
+  tckn: String
+  gender: String
+  image: String
+  employeeCategoryStr: String
+  pidOrder: Float
+  pid: String
+  workSpaces: [WorkSpace]
+}
+
+type EmployeeStatu {
+  id: Int
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  activePointer: Boolean
+  key: String
+  language: String
+  code: String
+  name: String
+  description: String
+  tag: [String]
+  selectable: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trParentOfEmployeeStatu: EmployeeStatuTr
+  enParentOfEmployeeStatu: EmployeeStatuEn
+  arParentOfEmployeeStatu: EmployeeStatuAr
+  trustedEmployeeStatu1(realm: String): [String]
+}
+
+type EmployeeStatuAr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  employeeStatus: [EmployeeStatu]
+}
+
+type EmployeeStatuEn {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  employeeStatus: [EmployeeStatu]
+}
+
+type EmployeeStatuTr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  employeeStatus: [EmployeeStatu]
+}
+
+input EmployeeUpdateProps {
+  firstName: String
+  firstName_ar: String
+  lastName: String
+  lastName_ar: String
+  email: String
+  company: String
+  department: String
+  jobTitle: String
+  jobTitle_ar: String
+  tag: [String]
+  phone: String
+  tckn: String
+  gender: String
+  image: String
+  employeeCategoryStr: String
+  pidOrder: Float
+  pid: String
+  workSpaces: [WorkSpace]
+}
+
+input EmployeeUpdatingInput {
+  uid: String
+  employeeProps: EmployeeUpdateProps
+  employeeStatu: String
+  workSpaces: [WorkSpace]
+}
+
+type HasStageProperties {
+  level: Int
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+}
+
+type Image {
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  url: String
+}
+
+input ImageInput {
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  url: String!
+}
+
+type ImageOfProperties {
+  isDeleted: Boolean
+}
+
+scalar JSON
+
+scalar LocalDateTime
+
+enum MilitaryStatus {
+  COMPLETED
+  EXEMPT
+  DEFERRED
+  NOT_APPLICABLE
+}
+
+type Mutation {
+  employeeCreate(employeeInput: EmployeeInput): [Employee]
+  employeeDelete(employeeDeletingInput: EmployeeDeletingInput): [Employee]
+  employeeUpdate(employeeUpdatingInput: EmployeeUpdatingInput): [Employee]
+  updateUserVirtual(userInput: UserInput): [User]
+  createUserVirtual(pid: String): [User]
+  createCard(cardInput: CardInput): [EmployeeCard]
+  updateCard(updateCardInput: UpdateCardInput): [EmployeeCard]
+  createStageFlow(flow: StageFlowInput!): StageFlow
+  updateStageFlow(stageFlowId: ID!, flow: StageFlowInput!): StageFlow
+  deleteStageFlow(stageFlowId: ID!): Boolean
+  addStageToFlow(stageFlowId: ID!, afterStageId: ID!, stage: ApprovalStageTemplateInput!): ApprovalStage
+  removeStageFromFlow(stageFlowId: ID!, stageId: ID!): Boolean
+  updateStageTemplate(stageId: ID!, stage: ApprovalStageTemplateInput!): ApprovalStage
+  createApplicationWithStageFlow(applicationId: ID!, stageFlowId: ID!): Application
+  createApplicationWithStages(applicationId: ID!, middleStages: [ApprovalStageInput!], firstStageName: String = "ApplicationSubmitted", lastStageName: String = "HRApproval"): Application
+  addIntermediateStage(applicationId: ID!, afterStageId: ID!, stage: ApprovalStageInput!): ApprovalStage
+  approveStage(stageId: ID!, reviewerId: ID!, decision: Decision!, comments: String, score: Int): ApprovalStage
+  assignReviewersToStage(stageId: ID!, reviewers: [VirtualUserInput!]!): ApprovalStage
+  removeReviewerFromStage(stageId: ID!, reviewerId: ID!): ApprovalStage
+  updateStageReviewers(stageId: ID!, reviewers: [VirtualUserInput!]!): ApprovalStage
+  deleteApplication(applicationId: ID!): Boolean
+}
+
+type NextStageProperties {
+  isDeleted: Boolean
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+}
+
+type ParentOfPropertiesWithId {
+  isDeleted: Boolean
+  employeeId: String
+}
+
+enum PositionType {
+  SITE_MANAGER
+  ACCOUNTANT
+  PUBLIC_RELATIONS
+  TECHNICIAN
+  BLOCK_SUPERVISOR
+  OTHER
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+type Query {
+  getEmployeeCategory(code: String): [EmployeeCategory]
+  getEmployeeStatu(code: String): [EmployeeStatu]
+  getAllEmployees: [Employee]
+  getStageFlows: [StageFlow!]!
+  getStageFlow(stageFlowId: ID!): StageFlow
+  getDefaultStageFlow: StageFlow
+  getStageFlowStages(stageFlowId: ID!): [ApprovalStage!]!
+  getApplicationStages(applicationId: ID!): [ApprovalStage]
+  getMyPendingStages(reviewerId: ID!): [ApprovalStage]
+  getApplicationStageHistory(applicationId: ID!): [ApprovalStage]
+}
+
+input RequestType {
+  id: [String]
+  code: String
+  language: String
+}
+
+type RequestTypeMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  requestTypes: [VirtualRequestType]
+}
+
+enum RetirementStatus {
+  NONE
+  RETIRED
+  PARTIAL_RETIREMENT
+}
+
+type ReviewedProperties {
+  decision: String
+  reviewedAt: LocalDateTime
+  comments: String
+  score: Int
+  isDeleted: Boolean
+}
+
+type ReviewEntry {
+  stageUid: ID
+  reviewer: VirtualUser
+  decision: String
+  reviewedAt: LocalDateTime
+  comments: String
+  score: Int
+}
+
+enum ReviewerRole {
+  HR_MANAGER
+  HR_SPECIALIST
+  OPERATIONS_MANAGER
+  TECH_LEAD
+  GENERAL_MANAGER
+}
+
+type StageFlow {
+  uid: ID!
+  name: String!
+  description: String
+  version: String
+  isActive: Boolean
+  isDefault: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  canDelete: Boolean
+  canDisplay: Boolean
+  stages: [ApprovalStage]
+  applications: [Application]
+}
+
+input StageFlowInput {
+  name: String!
+  description: String
+  version: String = "1.0"
+  isActive: Boolean = true
+  isDefault: Boolean = false
+}
+
+enum StageStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+type SubmittedApplicationProperties {
+  submittedAt: LocalDateTime
+  isDeleted: Boolean
+}
+
+input UpdateCardInput {
+  uid: String!
+  isActive: Boolean
+  deactivationReason: String
+}
+
+type UploadedDocumentProperties {
+  uploadedAt: LocalDateTime
+  isDeleted: Boolean
+}
+
+type User {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  pid: String
+  imageOfUser: Image
+  parentOfUser: UserMain
+  employeeOfUser: Employee
+}
+
+input UserInput {
+  referenceId: String
+  referenceLabel: [String!]
+  url: String
+  urlType: String
+  pid: String
+}
+
+type UserMain {
+  uid: ID
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  users: [User]
+}
+
+type UsesFlowProperties {
+  assignedAt: LocalDateTime
+  isDeleted: Boolean
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+type VirtualRequestType {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  language: String
+  referenceCode: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  workSpaces: [VirtualWorkSpace]
+  requestTypeMain: RequestTypeMain
+}
+
+type VirtualUser {
+  uid: ID
+  referenceId: String
+  firstName: String
+  lastName: String
+  email: String
+  role: ReviewerRole
+  department: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  canDelete: Boolean
+  canDisplay: Boolean
+  assignedStages: [ApprovalStage]
+  reviewedStages: [ApprovalStage]
+}
+
+input VirtualUserInput {
+  uid: String!
+  referenceId: String!
+  firstName: String!
+  lastName: String!
+  email: String!
+  role: ReviewerRole!
+  department: String!
+  isDeleted: Boolean!
+}
+
+type VirtualWorkSpace {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  requestTypes: [VirtualRequestType]
+  workSpaceMain: WorkSpaceMain
+}
+
+input WorkSpace {
+  workSpaceId: String
+  requestTypes: [RequestType]
+}
+
+type WorkSpaceMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  workSpaces: [VirtualWorkSpace]
+}
+

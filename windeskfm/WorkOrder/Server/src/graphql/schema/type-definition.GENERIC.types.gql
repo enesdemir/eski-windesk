@@ -1,0 +1,6210 @@
+type Call {
+  id: Int
+  uid: ID
+  createdAt: LocalDateTime
+  no: Float
+  code: String
+  requestedBy: [UserVirtualWorkSpace!]!
+  description: String
+  issueRequestType: [IssueRequestType!]!
+  requestedSpaceTo: [FacilityStructureVirtualTask!]!
+  requestedSpaceFrom: [FacilityStructureVirtualTask!]!
+  requestedComponent: [ComponentVirtualTask!]!
+  contactNumber: String
+  appointmentDate: LocalDateTime
+  patientFullName: String
+  patientProtocolNumber: String
+  viewingDate: LocalDateTime
+  viewingPlaningDate: LocalDateTime
+  callCode: String
+  voiceRecordId: String
+  IVRDigits: String
+  DNIS: String
+  ANI: String
+  resultCode: String
+  status: String
+  direction: String
+  channel: String
+  createdBy: [UserVirtualWorkSpace!]!
+  assignee: [UserVirtualWorkSpace!]!
+  isActive: Boolean
+  isCanceled: Boolean
+  isDeleted: Boolean
+  key: String
+  trId: String
+  updatedAt: LocalDateTime
+  task: [TaskGeneral!]!
+  hasAssignedToUser: Boolean
+  documents: [Document!]!
+  workSpace: [WorkSpace!]!
+  slaType: String
+  disputeTask: [TaskGeneral!]!
+  appointmentTask: [AppointmentTask!]!
+  appointmentTaskAction: [AppointmentTask!]!
+  appointmentHistory: [AppointmentHistory!]!
+}
+
+type CallSequence {
+  id: Int
+  callSequence(realm: String!, key: String!): [Float]
+}
+
+type AppointmentTask {
+  id: Int
+  uid: ID
+  createdAt: LocalDateTime
+  taskCode: String
+  requestedBy: String
+  description: String
+  issueRequestType: String
+  requestedSpaceTo: String
+  requestedSpaceFrom: String
+  requestedComponent: String
+  appointmentDate: LocalDateTime
+  slaTime: String
+  categoryProtocolCode: String
+  performanceParameter: String
+  timeZone: String
+  isActive: Boolean
+  isCanceled: Boolean
+  isDeleted: Boolean
+  key: String
+  trId: String
+  updatedAt: LocalDateTime
+  call: [Call!]!
+  callAction: [Call!]!
+  jobId: String
+  appointmentHistory: [AppointmentHistory!]!
+  topRequestType: [IssueRequestType!]!
+}
+
+type AppointmentHistory {
+  id: Int
+  uid: ID
+  createdAt: LocalDateTime
+  taskCode: String
+  callCode: String
+  requestedBy: String
+  createdBy: String
+  appointmentDate: LocalDateTime
+  isActive: Boolean
+  isCanceled: Boolean
+  isDeleted: Boolean
+  key: String
+  trId: String
+  updatedAt: LocalDateTime
+  jobId: String
+  processType: String
+  processSource: String
+  lastProcess: Boolean
+  appointmentTask: [AppointmentTask!]!
+  call: [Call!]!
+}
+
+type CheckList {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  createdAt: LocalDateTime
+  checkItemOrder: [String]
+  description: String
+  isActive: Boolean
+  versionNo: String
+  validityStatus: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  estimatedTime: String
+  timeType: String
+  key: String
+  name: String!
+  tag: [String]!
+  updatedAt: LocalDateTime
+  CheckListValues: [CheckListValue!]!
+  checkListType: [CheckListType!]!
+  scheduler: [Schedule!]!
+  includesOfCheckItems: [CheckItem!]!
+  hasRegulations: [Regulation!]!
+  CheckListMain: [CheckListMain!]!
+}
+
+type CheckListType {
+  canDelete: Boolean
+  canDisplay: Boolean
+  code: String
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  language: String
+  name: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  realm: String
+}
+
+type Regulation {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  checkListsHas: [CheckList!]!
+  CheckListValue: [CheckItemValue!]!
+  className: String
+  createdAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type ChecklistValueScope {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  name: String!
+  MaintenanceTask: [Maintenance!]!
+  SupportTask: [Support!]!
+  ScopeItem: [ChecklistValueScope!]!
+}
+
+type Technician {
+  id: Int
+  referenceId: String!
+  referenceLabel: [String]!
+  url: String!
+  urlType: String!
+  userOriginal: JSON
+}
+
+type Effort {
+  id: Int
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  description: String
+  effortDuration: String
+  effortOfUsers: [UserVirtualWorkSpace!]!
+  effortType: String
+  endDate: LocalDateTime
+  ScopeMaintenanceEffort: [CheckListValue!]!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  owner: String
+  startDate: LocalDateTime
+  trId: String
+  updatedAt: LocalDateTime
+  deletedBy: [UserVirtualWorkSpace!]!
+}
+
+type Component {
+  id: Int
+  referenceId: Int
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceLabel: [String]
+  updatedAt: LocalDateTime
+  url: String
+  urlType: String
+}
+
+type System {
+  id: Int
+  referenceId: Int
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceLabel: [String]
+  updatedAt: LocalDateTime
+  url: String
+  urlType: String
+}
+
+type FacilityStructure {
+  id: Int
+  referenceId: Int
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceLabel: [String]
+  updatedAt: LocalDateTime
+  url: String
+  urlType: String
+}
+
+type CheckListValue {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  createdAt: LocalDateTime
+  name: String!
+  key: String
+  completionTime: LocalDateTime
+  Effort: [Effort!]!
+  CheckList: [CheckList!]!
+  MaintenanceTask: [Maintenance!]!
+  SupportTask: [Support!]!
+  ScopeItem: [ChecklistValueScope!]!
+  Status: [CheckListValueStatusNode!]!
+  Regulation: [Regulation!]!
+  Component: [Component!]!
+  System: [System!]!
+  FacilityStructure: [FacilityStructure!]!
+  Technician: [Technician!]!
+  CheckItemValue: [CheckItemValue!]!
+  Image: [Image!]!
+  Document: [Document!]!
+  UsedSpare: [Spare!]!
+  UsedResources: [Resource!]!
+  RequestedMaterial: [MaterialRequestTask!]!
+}
+
+type Image {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdAtDate: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String!
+  updatedAt: LocalDateTime!
+  updatedAtDate: String!
+  url: String!
+  user: [UserVirtualWorkSpace!]!
+}
+
+type Document {
+  description: String
+  id: Int
+  key: String
+  name: String
+  url: String
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  faultsAttacheddocuments: [FaultTask!]!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  taskKey: String
+  updatedAt: LocalDateTime
+  labels: [String]
+  tag: [String]
+  canDisplay: Boolean
+  createdAtDate: String
+  owner: String
+  trId: String
+  updatedAtDate: String
+  workspace: [WorkSpace!]!
+  user: [UserVirtualWorkSpace!]!
+  deletedBy: [UserVirtualWorkSpace!]!
+  state: [WorkSpaceWorkFlowState!]!
+}
+
+type CheckListValueStatusMain {
+  id: Int
+  labels: [String]
+  language: String
+  name: String
+  code: String
+  Statuses: [CheckListValueStatusNode!]!
+}
+
+type CheckListValueStatusNode {
+  id: Int
+  labels: [String]
+  language: String
+  name: String
+  code: String
+  CheckListValue: [CheckListValue!]!
+}
+
+type WorkOrderRoot {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  parentOfClassifications: [Classification!]!
+  parentOfCronJobs: [CronJobMain!]!
+  parentOfDecisionModelNotations: [DecisionModelNotationMain!]!
+  parentOfFeatures: [FeatureMain!]!
+  parentOfProjectTypes: [ProjectTypeMain!]!
+  parentOfTaskTypes: [TaskTypeMain!]!
+  parentOfWorkFlows: [WorkFlowMain!]!
+  parentOfWorkSpaces: [WorkSpaceMain!]!
+  parentOfUserMain: [UserMain!]!
+  realm: String!
+  tag: [String]!
+  updatedAt: LocalDateTime!
+}
+
+type WorkOrderClassificationQuery {
+  code: String
+  name: String
+  key: String
+  issueRequestTypeFirstLevels_en: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_tr: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_ar: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevel(key: String!): [WorkOrderClassificationQuery]
+}
+
+type Classification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  code: String
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  priorityTr: [PriorityTr!]!
+  priorityEn: [PriorityEn!]!
+  requestTypeTr: [RequestTypeTr!]!
+  requestTypeEn: [RequestTypeEn!]!
+  requestSubjectTypeTr: [RequestedSubjectTypeTr!]!
+  requestSubjectTypeEn: [RequestedSubjectTypeEn!]!
+  woCategoryTr: [WoCategoryTr!]!
+  woCategoryEn: [WoCategoryEn!]!
+  supportWoCategoryTr: [SupportWoCategoryTr!]!
+  supportWoCategoryEn: [SupportWoCategoryEn!]!
+  supportTypeTr: [SupportTypeTr!]!
+  supportTypeEn: [SupportTypeEn!]!
+  issueRequestTypeTr: [IssueRequestTypeTr!]!
+  issueRequestTypeEn: [IssueRequestTypeEn!]!
+  issueRequestTypeAr: [IssueRequestTypeAr!]!
+  materialRequestCategoryTr: [MaterialRequestCategoryTr!]!
+  materialRequestCategoryEn: [MaterialRequestCategoryEn!]!
+}
+
+type CronJobMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type DecisionModelNotationMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type MaintenanceMainNode {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  realm: String!
+  name: String
+  rootsParentOf: [WorkOrderRoot!]!
+  MaintenanceMain: [MaintenanceMain!]!
+}
+
+type WorkFlowMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  parentOfWorkFlows: [WorkSpaceWorkFlow!]!
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type WorkFlow {
+  id: Int
+  labels: [String]
+}
+
+type State {
+  id: Int
+  labels: [String]
+}
+
+type WorkSpaceMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  createdBy: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfWorkSpaces: [WorkSpace!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type TaskTypeMain {
+  id: Int
+  labels: [String]
+  name: String
+  canDelete: Boolean
+  realm: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  rootsParentOf: [WorkOrderRoot!]!
+  childsTr: [TaskTypeTr!]!
+  childsEn: [TaskTypeEn!]!
+}
+
+type FeatureMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type RegulationMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type CheckListMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfCheckList: [CheckList!]!
+  realm: String!
+}
+
+type CheckItemsMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  CheckItems: [CheckItem!]!
+  realm: String!
+}
+
+type SchedulesNodes {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type UserMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  childs: [UserVirtualWorkSpace!]!
+  parentOfUsers: [UserVirtualWorkSpaceForQuery!]!
+}
+
+type LanguageMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  parentOfTr: [Tr!]!
+  parentOfEn: [En!]!
+  parentOfAr: [Ar!]!
+  languages: [Language!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type Language {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type En {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Ar {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type ProjectTypeMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  tag: [String]
+  updatedAt: LocalDateTime
+  rootsParentOf: [WorkOrderRoot!]!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type ProjectTypesEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectTypesTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  language: String!
+  name: String!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type SlaMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  parentOfSlas: [Sla!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime!
+}
+
+type Ids {
+  name: String
+  id: Int
+  name1: String
+  id1: [Int]
+  name2: String
+  id2: [Int]
+  totalCount: Float
+  labels: [String]
+  taskState: [Id1Id2]
+}
+
+type Id1Id2 {
+  id1: Int
+  id2: Int
+}
+
+type TaskStateGroup {
+  taskId: Int
+  stateId: Int
+  groupId: Int
+}
+
+type WareHouseMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [WareHouse!]!
+}
+
+type ContactMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [Contact!]!
+}
+
+type FacilityStructureMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [FacilityStructureVirtualTask!]!
+}
+
+type AssetMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  spareMain: [SpareMain!]!
+  resourceMain: [ResourceMain!]!
+  componetMain: [ComponentMain!]!
+}
+
+type SpareMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Spare!]!
+}
+
+type ResourceMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Resource!]!
+}
+
+type ComponentMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [ComponentVirtualTask!]!
+}
+
+type SiemensMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type YysMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type CheckItem {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  checkItemsParentOf: [CheckItemsMain!]!
+  includesOfCheckList: [CheckList!]!
+  className: String!
+  createdAt: LocalDateTime!
+  description: String!
+  documentRequired: Boolean
+  isRequired: Boolean
+  inputType: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String!
+  name: String!
+  photoRequired: Boolean
+  tag: [String]!
+  updatedAt: LocalDateTime
+  CheckItemValue: [CheckItemValue!]!
+  sortUUID: String
+}
+
+type CheckItemValue {
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  inputValue: JSON
+  inputValueParsed: JSON
+  id: Int
+  labels: [String]
+  name: String
+  tag: [String]
+  CheckListValue: [CheckListValue!]!
+  CheckItem: [CheckItem!]!
+  Image: [Image!]!
+  Document: [Document!]!
+}
+
+type WorkOrderRoot {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  parentOfClassifications: [Classification!]!
+  parentOfCronJobs: [CronJobMain!]!
+  parentOfDecisionModelNotations: [DecisionModelNotationMain!]!
+  parentOfFeatures: [FeatureMain!]!
+  parentOfProjectTypes: [ProjectTypeMain!]!
+  parentOfTaskTypes: [TaskTypeMain!]!
+  parentOfWorkFlows: [WorkFlowMain!]!
+  parentOfWorkSpaces: [WorkSpaceMain!]!
+  parentOfUserMain: [UserMain!]!
+  realm: String!
+  tag: [String]!
+  updatedAt: LocalDateTime!
+}
+
+type WorkOrderClassificationQuery {
+  code: String
+  name: String
+  key: String
+  issueRequestTypeFirstLevels_en: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_tr: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_ar: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevel(key: String!): [WorkOrderClassificationQuery]
+}
+
+type Classification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  code: String
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  priorityTr: [PriorityTr!]!
+  priorityEn: [PriorityEn!]!
+  requestTypeTr: [RequestTypeTr!]!
+  requestTypeEn: [RequestTypeEn!]!
+  requestSubjectTypeTr: [RequestedSubjectTypeTr!]!
+  requestSubjectTypeEn: [RequestedSubjectTypeEn!]!
+  woCategoryTr: [WoCategoryTr!]!
+  woCategoryEn: [WoCategoryEn!]!
+  supportWoCategoryTr: [SupportWoCategoryTr!]!
+  supportWoCategoryEn: [SupportWoCategoryEn!]!
+  supportTypeTr: [SupportTypeTr!]!
+  supportTypeEn: [SupportTypeEn!]!
+  issueRequestTypeTr: [IssueRequestTypeTr!]!
+  issueRequestTypeEn: [IssueRequestTypeEn!]!
+  issueRequestTypeAr: [IssueRequestTypeAr!]!
+  materialRequestCategoryTr: [MaterialRequestCategoryTr!]!
+  materialRequestCategoryEn: [MaterialRequestCategoryEn!]!
+}
+
+type CronJobMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type DecisionModelNotationMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type MaintenanceMainNode {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  realm: String!
+  name: String
+  rootsParentOf: [WorkOrderRoot!]!
+  MaintenanceMain: [MaintenanceMain!]!
+}
+
+type WorkFlowMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  parentOfWorkFlows: [WorkSpaceWorkFlow!]!
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type WorkFlow {
+  id: Int
+  labels: [String]
+}
+
+type State {
+  id: Int
+  labels: [String]
+}
+
+type WorkSpaceMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  createdBy: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfWorkSpaces: [WorkSpace!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type TaskTypeMain {
+  id: Int
+  labels: [String]
+  name: String
+  canDelete: Boolean
+  realm: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  rootsParentOf: [WorkOrderRoot!]!
+  childsTr: [TaskTypeTr!]!
+  childsEn: [TaskTypeEn!]!
+}
+
+type FeatureMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type RegulationMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type CheckListMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfCheckList: [CheckList!]!
+  realm: String!
+}
+
+type CheckItemsMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  CheckItems: [CheckItem!]!
+  realm: String!
+}
+
+type SchedulesNodes {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type UserMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  childs: [UserVirtualWorkSpace!]!
+  parentOfUsers: [UserVirtualWorkSpaceForQuery!]!
+}
+
+type LanguageMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  parentOfTr: [Tr!]!
+  parentOfEn: [En!]!
+  parentOfAr: [Ar!]!
+  languages: [Language!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type Language {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type En {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Ar {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type ProjectTypeMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  tag: [String]
+  updatedAt: LocalDateTime
+  rootsParentOf: [WorkOrderRoot!]!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type ProjectTypesEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectTypesTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  language: String!
+  name: String!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type SlaMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  parentOfSlas: [Sla!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime!
+}
+
+type Ids {
+  name: String
+  id: Int
+  name1: String
+  id1: [Int]
+  name2: String
+  id2: [Int]
+  totalCount: Float
+  labels: [String]
+  taskState: [Id1Id2]
+}
+
+type Id1Id2 {
+  id1: Int
+  id2: Int
+}
+
+type TaskStateGroup {
+  taskId: Int
+  stateId: Int
+  groupId: Int
+}
+
+type WareHouseMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [WareHouse!]!
+}
+
+type ContactMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [Contact!]!
+}
+
+type FacilityStructureMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [FacilityStructureVirtualTask!]!
+}
+
+type AssetMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  spareMain: [SpareMain!]!
+  resourceMain: [ResourceMain!]!
+  componetMain: [ComponentMain!]!
+}
+
+type SpareMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Spare!]!
+}
+
+type ResourceMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Resource!]!
+}
+
+type ComponentMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [ComponentVirtualTask!]!
+}
+
+type SiemensMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type YysMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type ChangeReason {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [ChangeReasonEn!]!
+  parentOfTr: [ChangeReasonTr!]!
+}
+
+type ChangeReasonEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeReason!]!
+}
+
+type ChangeReasonTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeReason!]!
+}
+
+type ChangeRisk {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [ChangeReasonEn!]!
+  parentOfTr: [ChangeReasonTr!]!
+}
+
+type ChangeRiskEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeRisk!]!
+}
+
+type ChangeRiskTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeRisk!]!
+}
+
+type ChangeType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [ChangeTypeEn!]!
+  parentOfTr: [ChangeTypeTr!]!
+}
+
+type ChangeTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeType!]!
+}
+
+type ChangeTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChangeType!]!
+}
+
+type ChannelSource {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [ChannelSourceEn!]!
+  parentOfTr: [ChannelSourceTr!]!
+}
+
+type ChannelSourceEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChannelSource!]!
+}
+
+type ChannelSourceTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ChannelSource!]!
+}
+
+type Hardware {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [HardwareEn!]!
+  parentOfTr: [HardwareTr!]!
+}
+
+type HardwareEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Hardware!]!
+}
+
+type HardwareTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Hardware!]!
+}
+
+type Impact {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [ImpactEn!]!
+  parentOfTr: [ImpactTr!]!
+}
+
+type ImpactEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Impact!]!
+}
+
+type ImpactTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Impact!]!
+}
+
+type InvestigationReason {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [InvestigationReasonEn!]!
+  parentOfTr: [InvestigationReasonTr!]!
+}
+
+type InvestigationReasonEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [InvestigationReason!]!
+}
+
+type InvestigationReasonTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [InvestigationReason!]!
+}
+
+type Priority {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [PriorityEn!]!
+  parentOfTr: [PriorityTr!]!
+  description: String
+  tag: [String]
+  trustedPriority2(realm: String!): [Int]
+  trustedPriority1(realm: String!): [Int]
+}
+
+type PriorityEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  priorities: [Priority!]!
+}
+
+type PriorityTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  priorities: [Priority!]!
+}
+
+type RootCause {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [RootCauseEn!]!
+  parentOfTr: [RootCauseTr!]!
+  parentOfAr: [RootCauseAr!]!
+  upperRootCause: [RootCause!]!
+  description: String
+  tag: [String]
+  trustedRootCause2(realm: String!): [Int]
+  trustedRootCause1(realm: String!): [Int]
+  issueRequestTypes: [IssueRequestType!]!
+  isHelpDeskRootCause: Boolean
+}
+
+type RootCauseEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [RootCause!]!
+}
+
+type RootCauseTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [RootCause!]!
+}
+
+type RootCauseAr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [RootCause!]!
+}
+
+type WorkOrderRootCause {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [WorkOrderRootCauseEn!]!
+  parentOfTr: [WorkOrderRootCauseTr!]!
+  upperRootCause: [WorkOrderRootCause!]!
+  description: String
+  tag: [String]
+  trustedRootCause2(realm: String!): [Int]
+  trustedRootCause1(realm: String!): [Int]
+}
+
+type WorkOrderRootCauseEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [WorkOrderRootCause!]!
+}
+
+type WorkOrderRootCauseTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [WorkOrderRootCause!]!
+}
+
+type SupportRootCause {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SupportRootCauseEn!]!
+  parentOfTr: [SupportRootCauseTr!]!
+  upperRootCause: [SupportRootCause!]!
+  description: String
+  tag: [String]
+  trustedRootCause2(realm: String!): [Int]
+  trustedRootCause1(realm: String!): [Int]
+}
+
+type SupportRootCauseEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [SupportRootCause!]!
+}
+
+type SupportRootCauseTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootCauses: [SupportRootCause!]!
+}
+
+type RequestType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [RequestTypeEn!]!
+  parentOfTr: [RequestTypeTr!]!
+  description: String
+  tag: [String]
+  trustedRequestType2(realm: String!): [Int]
+  trustedRequestType1(realm: String!): [Int]
+}
+
+type RequestTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  requestTypes: [RequestType!]!
+}
+
+type RequestTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  requestTypes: [RequestType!]!
+}
+
+type RequestedSubjectType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [RequestedSubjectTypeEn!]!
+  parentOfTr: [RequestedSubjectTypeTr!]!
+  trustedRequestedSubjectType2(realm: String!): [Int]
+  trustedRequestedSubjectType1(realm: String!): [Int]
+}
+
+type RequestedSubjectTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  requestedSubjectTypes: [RequestedSubjectType!]!
+}
+
+type RequestedSubjectTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  requestedSubjectTypes: [RequestedSubjectType!]!
+}
+
+type ServiceDeskTeam {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [ServiceDeskTeamEn!]!
+  parentOfTr: [ServiceDeskTeamTr!]!
+  description: String
+  tag: [String]
+}
+
+type ServiceDeskTeamEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ServiceDeskTeam!]!
+}
+
+type ServiceDeskTeamTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [ServiceDeskTeam!]!
+}
+
+type Software {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [SoftwareEn!]!
+  parentOfTr: [SoftwareTr!]!
+}
+
+type SoftwareEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Software!]!
+}
+
+type SoftwareTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [Software!]!
+}
+
+type TaskClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [TaskClassEn!]!
+  parentOfTr: [TaskClassTr!]!
+}
+
+type TaskClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [TaskClass!]!
+}
+
+type TaskClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [TaskClass!]!
+}
+
+type TaskExecutionType {
+  canDelete: Boolean!
+  id: Int
+  labels: [String]
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [TaskExecutionTypeEn!]!
+  parentOfTr: [TaskExecutionTypeTr!]!
+}
+
+type TaskExecutionTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [TaskExecutionType!]!
+}
+
+type TaskExecutionTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [TaskExecutionType!]!
+}
+
+type WoCategory {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [WoCategoryEn!]!
+  parentOfTr: [WoCategoryTr!]!
+  trustedWoCategory2(realm: String!): [Int]
+  trustedWoCategory1(realm: String!): [Int]
+}
+
+type WoCategoryEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  woCategories: [WoCategory!]!
+}
+
+type WoCategoryTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  woCategories: [WoCategory!]!
+}
+
+type WorkSpaceType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  language: String!
+  name: String!
+  updatedAt: LocalDateTime
+  description: String
+  tag: [String]
+  workSpaceTypesEnsParentOf: [WorkSpaceTypesEn!]!
+  workSpaceTypesTrsParentOf: [WorkSpaceTypesTr!]!
+}
+
+type WorkSpaceTypesEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  parentOfWorkSpaceTypes: [WorkSpaceType!]!
+}
+
+type WorkSpaceTypesTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  parentOfWorkSpaceTypes: [WorkSpaceType!]!
+}
+
+type SupportWoCategory {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [SupportWoCategoryEn!]!
+  parentOfTr: [SupportWoCategoryTr!]!
+  trustedSupportWoCategory2(realm: String!): [Int]
+  trustedSupportWoCategory1(realm: String!): [Int]
+}
+
+type SupportWoCategoryEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+}
+
+type SupportWoCategoryTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+}
+
+type SupportType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [SupportTypeEn!]!
+  parentOfTr: [SupportTypeTr!]!
+  trustedSupportType2(realm: String!): [Int]
+  trustedSupportType1(realm: String!): [Int]
+}
+
+type SupportTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  supportTypes: [SupportType!]!
+}
+
+type SupportTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  supportTypes: [SupportType!]!
+}
+
+type IssueRequestType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  featureList: [String]
+  parentOfAr: [IssueRequestTypeAr!]!
+  parentOfEn: [IssueRequestTypeEn!]!
+  parentOfTr: [IssueRequestTypeTr!]!
+  parentOfIssueRequestType: [IssueRequestType!]!
+  trustedIssueRequestType2(realm: String!): [Int]
+  trustedIssueRequestType1(realm: String!): [Int]
+  serviceCorrectionCoefficient: String
+  category: String
+  rootCauses: [RootCause!]!
+  recursiveParentsOfIssueRequestType: [IssueRequestType]
+  rootParentsOfIssueRequestType: [IssueRequestType]
+  proposalName: [IssueRequestType!]!
+  addedByToTask: [UserVirtualWorkSpace!]!
+}
+
+type IssueRequestTypeAr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  issueRequestTypes: [IssueRequestType!]!
+  otherSystemUpdate: [OtherSystemYys!]!
+}
+
+type IssueRequestTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  issueRequestTypes: [IssueRequestType!]!
+  otherSystemUpdate: [OtherSystemYys!]!
+}
+
+type IssueRequestTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  issueRequestTypes: [IssueRequestType!]!
+  otherSystemUpdate: [OtherSystemYys!]!
+}
+
+type AdditionalSupportRequestType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  featureList: [String]
+  parentOfEn: [AdditionalSupportRequestTypeEn!]!
+  parentOfTr: [AdditionalSupportRequestTypeTr!]!
+  trustedAdditionalSupportRequestType2(realm: String!): [Int]
+  trustedAdditionalSupportRequestType1(realm: String!): [Int]
+}
+
+type AdditionalSupportRequestTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  additionalSupportRequestTypes: [AdditionalSupportRequestType!]!
+}
+
+type AdditionalSupportRequestTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  additionalSupportRequestTypes: [AdditionalSupportRequestType!]!
+}
+
+type SLAType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLATypeEn!]!
+  parentOfTr: [SLATypeTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLATypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  slaTypes: [SLAType!]!
+}
+
+type SLATypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  slaTypes: [SLAType!]!
+}
+
+type SLAImportanceLevel {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAImportanceLevelEn!]!
+  parentOfTr: [SLAImportanceLevelTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAImportanceLevelEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  importanceLevels: [SLAImportanceLevel!]!
+}
+
+type SLAImportanceLevelTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  importanceLevels: [SLAImportanceLevel!]!
+}
+
+type SLAHYSClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAHYSClassEn!]!
+  parentOfTr: [SLAHYSClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAHYSClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  hysClasses: [SLAHYSClass!]!
+}
+
+type SLAHYSClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  hysClasses: [SLAHYSClass!]!
+}
+
+type SLAHDSClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAHDSClassEn!]!
+  parentOfTr: [SLAHDSClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAHDSClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  hdsClasses: [SLAHDSClass!]!
+}
+
+type SLAHDSClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  hdsClasses: [SLAHDSClass!]!
+}
+
+type SLAHEClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAHEClassEn!]!
+  parentOfTr: [SLAHEClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAHEClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  heClasses: [SLAHEClass!]!
+}
+
+type SLAHEClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  heClasses: [SLAHEClass!]!
+}
+
+type AreaClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [AreaClassEn!]!
+  parentOfTr: [AreaClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type AreaClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  areaClasses: [AreaClass!]!
+}
+
+type AreaClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  areaClasses: [AreaClass!]!
+}
+
+type SLAKEClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAKEClassEn!]!
+  parentOfTr: [SLAKEClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAKEClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  keClasses: [SLAKEClass!]!
+}
+
+type SLAKEClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  keClasses: [SLAKEClass!]!
+}
+
+type SLAKYSClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAKYSClassEn!]!
+  parentOfTr: [SLAKYSClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAKYSClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  kysClasses: [SLAHYSClass!]!
+}
+
+type SLAKYSClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  kysClasses: [SLAHYSClass!]!
+}
+
+type SLAKDSClass {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  parentOfEn: [SLAKDSClassEn!]!
+  parentOfTr: [SLAKDSClassTr!]!
+  description: String
+  tag: [String]
+}
+
+type SLAKDSClassEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  kdsClasses: [SLAKDSClass!]!
+}
+
+type SLAKDSClassTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  kdsClasses: [SLAKDSClass!]!
+}
+
+type Penalty {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  classType: String
+  errorScore: String
+  penaltyRate: String
+  slaType: String
+}
+
+type MaterialRequestCategory {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  trId: String
+  updatedAt: LocalDateTime!
+  description: String
+  tag: [String]
+  parentOfEn: [MaterialRequestCategoryEn!]!
+  parentOfTr: [MaterialRequestCategoryTr!]!
+  MaterialRequestCategory2(realm: String!): [Int]
+  trustedMaterialRequestCategory1(realm: String!): [Int]
+}
+
+type MaterialRequestCategoryEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  materialRequestCategories: [MaterialRequestCategory!]!
+}
+
+type MaterialRequestCategoryTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  materialRequestCategories: [MaterialRequestCategory!]!
+}
+
+type UserMaterialDeliverDetail {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  taskId: Int!
+  wareHouseId: Int!
+  amount: Float!
+  deliveredDate: LocalDateTime!
+  parentOfUser: UserVirtualWorkSpace!
+  parentOfSpare: Spare!
+  parentOfResource: Resource!
+}
+
+type UserMaterialUseDetail {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  taskId: Int!
+  amount: Float!
+  usedDate: LocalDateTime!
+  parentOfUser: UserVirtualWorkSpace!
+  parentOfSpare: Spare!
+  parentOfResource: Resource!
+}
+
+type Spare {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  materialRequestsDeliveredSpareOf: [MaterialRequestTask!]!
+  materialRequestsHasVirtualRelation: [MaterialRequestTask!]!
+  materialRequestsRequestedSpareOf: [MaterialRequestTask!]!
+  spareAdderUsersForRequest: [UserVirtualWorkSpace!]!
+  spareAdderUsersForDeliver: [UserVirtualWorkSpace!]!
+  spareAdderUsersForUse: [UserVirtualWorkSpace!]!
+  parentOfSpare: SpareMain!
+}
+
+type Resource {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  materialRequestsDeliveredResourcesOf: [MaterialRequestTask!]!
+  materialRequestsHasVirtualRelation: [MaterialRequestTask!]!
+  materialRequestsRequestedResourcesOf: [MaterialRequestTask!]!
+  resourcesAdderUsersForRequest: [UserVirtualWorkSpace!]!
+  resourcesAdderUsersForDeliver: [UserVirtualWorkSpace!]!
+  resourcesAdderUsersForUse: [UserVirtualWorkSpace!]!
+  parentOfResource: ResourceMain!
+}
+
+type FacilityStructureVirtualTask {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  nameOriginal: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  referenceRootId: String
+  referenceStructureId: String
+  referenceBuildingId: String
+  referenceBlockId: String
+  referenceFloorId: String
+  referenceSpaceId: String
+  parentOfSpace: FacilityStructureMain!
+  defaultLocation: [UserVirtualWorkSpace!]!
+}
+
+type ComponentVirtualTask {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  parentOfComponent: ComponentMain!
+}
+
+type WareHouse {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  parentOfWareHouse: WareHouseMain!
+}
+
+type Contact {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  parentOfContact: ContactMain!
+}
+
+type OtherSystemInfo {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  uid: String
+  parentOfSiemens: SiemensMain!
+  parentOfYys: YysMain!
+}
+
+type OtherSystemYys {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  uid: String
+}
+
+type UserVirtualWorkSpaceForQuery {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  userName: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  userGroupsHasMember: [UserGroupVirtualWorkSpace!]!
+  workSpacesHasMember: [WorkSpace!]!
+  workSpacesIsDefaultOf: [WorkSpace!]!
+  statesAssignedto: [WorkSpaceWorkFlowState!]!
+  userOriginal: JSON
+  nameOriginal: String
+  faultsCreatedby: [FaultTask!]!
+  faultsHasVirtualRelation: [FaultTask!]!
+  faultsRequestedby: [FaultTask!]!
+  parentOfUser: UserMain!
+}
+
+type DMN2 {
+  id: Int
+  name: String
+  rules: String
+  argWeight: String
+  columnSchema: String
+  WorkSpace: WorkSpace
+}
+
+type MaintenanceMain {
+  id: Int
+  labels: [String]
+  scopeType: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  woCategory: String
+  owner: String
+  trId: String!
+  updatedAt: LocalDateTime
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  Components: [ComponentsMain!]!
+  FacilityStructures: [FacilityStructuresMain!]!
+  Systems: [SystemsMain!]!
+  tags: [String]
+  prioritiy: [Priority!]!
+  createdbyUsers: [UserVirtualWorkSpace!]!
+  MaintenanceType: [MaintenanceType!]!
+  WorkSpaceMaintenanceMains: [WorkSpaceMaintenanceMain!]!
+  Status: [MaintenanceMainStatus!]!
+  Tasks: [Maintenance!]!
+  responsibleUser: [UserVirtualWorkSpace!]!
+  responsibleUserVirtual: [UserVirtualWorkSpace!]!
+}
+
+type MaintenancePrioritiy {
+  id: Int
+  labels: [String!]!
+  isDeleted: Boolean
+  isCanceled: Boolean
+  code: String
+  realm: String
+  name: String
+  language: String
+}
+
+type MaintenanceType {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  language: String
+  owner: String
+  key: String
+  name: String
+  code: String
+  trId: String
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type MaintenanceMainStatusMain {
+  id: Int
+  labels: [String]
+  name: String
+  realm: String
+  parentOfStatuses: [MaintenanceMainStatusMain!]!
+  Statuses: [MaintenanceMainStatus!]!
+}
+
+type MaintenanceMainStatus {
+  id: Int
+  labels: [String]
+  language: String
+  name: String
+  code: String
+  MaintenancePlan: [MaintenanceMain!]!
+}
+
+type WorkSpaceMaintenanceMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  maintenancePeriodUnit: String
+  maintenancePeriodValue: Float
+  name: String
+  owner: String
+  totalEstimatedTimeUnit: String
+  totalEstimatedTimeValue: Float
+  trId: String
+  workFlows: [WorkSpaceWorkFlow!]!
+  workSpaces: [WorkSpace!]!
+  updatedAt: LocalDateTime
+  previewScheduler: [Schedule!]!
+  maintenanceMains: [MaintenanceMain!]!
+  createdbyUsers: [UserVirtualWorkSpace!]!
+  TaskScheduler: [SubSchedule!]!
+  responsibleUser: [UserVirtualWorkSpace!]!
+  responsibleUserVirtual: [UserVirtualWorkSpace!]!
+}
+
+type Maintenance {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  ScheduledBy: [Schedule!]!
+  SubSchedule: [SubSchedule!]!
+  MaintenancePlan: [MaintenanceMain!]!
+  WorkSpaceMaintenanceMain: [WorkSpaceMaintenanceMain!]!
+  taskNo: Float
+  taskCode: String
+}
+
+type WorkOrderRoot {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  parentOfClassifications: [Classification!]!
+  parentOfCronJobs: [CronJobMain!]!
+  parentOfDecisionModelNotations: [DecisionModelNotationMain!]!
+  parentOfFeatures: [FeatureMain!]!
+  parentOfProjectTypes: [ProjectTypeMain!]!
+  parentOfTaskTypes: [TaskTypeMain!]!
+  parentOfWorkFlows: [WorkFlowMain!]!
+  parentOfWorkSpaces: [WorkSpaceMain!]!
+  parentOfUserMain: [UserMain!]!
+  realm: String!
+  tag: [String]!
+  updatedAt: LocalDateTime!
+}
+
+type WorkOrderClassificationQuery {
+  code: String
+  name: String
+  key: String
+  issueRequestTypeFirstLevels_en: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_tr: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevels_ar: [WorkOrderClassificationQuery]
+  issueRequestTypeFirstLevel(key: String!): [WorkOrderClassificationQuery]
+}
+
+type Classification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  code: String
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  priorityTr: [PriorityTr!]!
+  priorityEn: [PriorityEn!]!
+  requestTypeTr: [RequestTypeTr!]!
+  requestTypeEn: [RequestTypeEn!]!
+  requestSubjectTypeTr: [RequestedSubjectTypeTr!]!
+  requestSubjectTypeEn: [RequestedSubjectTypeEn!]!
+  woCategoryTr: [WoCategoryTr!]!
+  woCategoryEn: [WoCategoryEn!]!
+  supportWoCategoryTr: [SupportWoCategoryTr!]!
+  supportWoCategoryEn: [SupportWoCategoryEn!]!
+  supportTypeTr: [SupportTypeTr!]!
+  supportTypeEn: [SupportTypeEn!]!
+  issueRequestTypeTr: [IssueRequestTypeTr!]!
+  issueRequestTypeEn: [IssueRequestTypeEn!]!
+  issueRequestTypeAr: [IssueRequestTypeAr!]!
+  materialRequestCategoryTr: [MaterialRequestCategoryTr!]!
+  materialRequestCategoryEn: [MaterialRequestCategoryEn!]!
+}
+
+type CronJobMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type DecisionModelNotationMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type MaintenanceMainNode {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  realm: String!
+  name: String
+  rootsParentOf: [WorkOrderRoot!]!
+  MaintenanceMain: [MaintenanceMain!]!
+}
+
+type WorkFlowMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  parentOfWorkFlows: [WorkSpaceWorkFlow!]!
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type WorkFlow {
+  id: Int
+  labels: [String]
+}
+
+type State {
+  id: Int
+  labels: [String]
+}
+
+type WorkSpaceMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  createdBy: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfWorkSpaces: [WorkSpace!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type TaskTypeMain {
+  id: Int
+  labels: [String]
+  name: String
+  canDelete: Boolean
+  realm: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  rootsParentOf: [WorkOrderRoot!]!
+  childsTr: [TaskTypeTr!]!
+  childsEn: [TaskTypeEn!]!
+}
+
+type FeatureMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type RegulationMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+}
+
+type CheckListMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  parentOfCheckList: [CheckList!]!
+  realm: String!
+}
+
+type CheckItemsMain {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  CheckItems: [CheckItem!]!
+  realm: String!
+}
+
+type SchedulesNodes {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type UserMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  childs: [UserVirtualWorkSpace!]!
+  parentOfUsers: [UserVirtualWorkSpaceForQuery!]!
+}
+
+type LanguageMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  parentOfTr: [Tr!]!
+  parentOfEn: [En!]!
+  parentOfAr: [Ar!]!
+  languages: [Language!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+}
+
+type Language {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Tr {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type En {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Ar {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type ProjectTypeMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  tag: [String]
+  updatedAt: LocalDateTime
+  rootsParentOf: [WorkOrderRoot!]!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type ProjectTypesEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectTypesTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [ProjectTypeMain!]!
+  parentOfProjectTypes: [ProjectType!]!
+}
+
+type ProjectType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  language: String!
+  name: String!
+  projectTypesEnsParentOf: [ProjectTypesEn!]!
+  projectTypesTrsParentOf: [ProjectTypesTr!]!
+}
+
+type SlaMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  name: String!
+  owner: String
+  parentOfSlas: [Sla!]!
+  realm: String!
+  rootsParentOf: [WorkOrderRoot!]!
+  tag: [String]
+  updatedAt: LocalDateTime!
+}
+
+type Ids {
+  name: String
+  id: Int
+  name1: String
+  id1: [Int]
+  name2: String
+  id2: [Int]
+  totalCount: Float
+  labels: [String]
+  taskState: [Id1Id2]
+}
+
+type Id1Id2 {
+  id1: Int
+  id2: Int
+}
+
+type TaskStateGroup {
+  taskId: Int
+  stateId: Int
+  groupId: Int
+}
+
+type WareHouseMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [WareHouse!]!
+}
+
+type ContactMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [Contact!]!
+}
+
+type FacilityStructureMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [FacilityStructureVirtualTask!]!
+}
+
+type AssetMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  spareMain: [SpareMain!]!
+  resourceMain: [ResourceMain!]!
+  componetMain: [ComponentMain!]!
+}
+
+type SpareMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Spare!]!
+}
+
+type ResourceMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [Resource!]!
+}
+
+type ComponentMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  assetMain: [AssetMain!]!
+  childs: [ComponentVirtualTask!]!
+}
+
+type SiemensMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type YysMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  tag: [String]
+  realm: String!
+  updatedAt: LocalDateTime
+  childs: [OtherSystemInfo!]!
+}
+
+type WorkSpaceEnvironment {
+  id: Int
+  labels: [String]
+  isCanceled: Boolean
+  isDeleted: Boolean
+  requestTypeBy: [IssueRequestType!]!
+  parentWorkSpace: WorkSpace
+  FacilityStructure: [FacilityStructure!]!
+}
+
+type Schedule {
+  id: Int
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  targetId: Int!
+  name: String
+  trId: String
+  targetLabels: [String]
+  schedulerHandlerKey: String!
+  oneTimeOccurrenceDateTime: LocalDateTime
+  planStartDate: DateTime
+  planEndDate: DateTime
+  startDate: DateTime
+  endDate: DateTime
+  recurrenceType: String
+  Status: [SchedulerStatus!]!
+  labels: [String!]!
+  plan: [WorkSpaceMaintenanceMain!]!
+  supportPreview: [SupportPreview!]!
+  supportPlan: [WorkSpaceSupportMain!]!
+  parentSchedule: [Schedule!]!
+  subSchedule: [SubSchedule!]!
+  CheckList: [CheckList!]!
+  dailyOccurrenceTime: String
+  timeString: String
+}
+
+type SubSchedule {
+  id: Int
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  targetId: Int
+  name: String
+  trId: String
+  targetLabels: [String]
+  schedulerHandlerKey: String!
+  oneTimeOccurrenceDateTime: LocalDateTime
+  planStartDate: DateTime
+  planEndDate: DateTime
+  startDate: DateTime
+  endDate: DateTime
+  Status: [SchedulerStatus!]!
+  labels: [String]
+  plan: [WorkSpaceMaintenanceMain!]!
+  supportPreview: [SupportPreview!]!
+  supportPlan: [WorkSpaceSupportMain!]!
+  parentSchedule: [Schedule!]!
+  CheckList: [CheckList!]!
+}
+
+type SchedulerStatusMain {
+  id: Int
+  name: String
+  realm: String
+  Statuses: [SchedulerStatus!]!
+}
+
+type SchedulerStatus {
+  id: Int
+  name: String
+  StatusesParent: [SchedulerStatusMain!]!
+}
+
+type Sla {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String!
+  createdBy: [UserVirtualWorkSpace!]!
+  parentOfWorkFlow: [WorkSpaceWorkFlow!]!
+  subSla: [SubSla!]!
+  blockStates: [WorkSpaceWorkFlowState!]!
+  name: String
+  description: String
+  tag: [String]
+  parentOfSla: [SlaMain!]!
+  faultTasks: [FaultTask!]!
+  materialRequestTasks: [MaterialRequestTask!]!
+  issueTasks: [IssueTask!]!
+  supportTasks: [SupportTask!]!
+  maintenanceTasks: [MaintenanceTask!]!
+  taskGenerals: [TaskGeneral!]!
+  slaType: [SLAType!]!
+  categoryProtocolCode: String
+  performanceParameter: String
+  performanceParameterDescription: String
+  service: [IssueRequestType!]!
+  importanceLevel: [SLAImportanceLevel!]!
+  hysClass: [SLAHYSClass!]!
+  hdsClass: [SLAHDSClass!]!
+  heClass: [SLAHEClass!]!
+  areaClass: [AreaClass!]!
+  keClass: [SLAKEClass!]!
+  kysClass: [SLAKYSClass!]!
+  kdsClass: [SLAKDSClass!]!
+  performanceParameterTitle: String
+  penalty: [Penalty!]!
+  penaltyIssueRequestType: [IssueRequestType!]!
+  penaltyEquation: [SLAPenaltyEquation!]!
+  BIZA: String
+  m2: Float
+}
+
+type SubSla {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  trId: String
+  createdBy: [UserVirtualWorkSpace!]!
+  parentOfSla: [Sla!]!
+  calendarOfSubSla: [SlaCalendar!]!
+  orderNo: Int
+  name: String
+  description: String
+  tag: [String]
+  startState: [WorkSpaceWorkFlowState!]!
+  endState: [WorkSpaceWorkFlowState!]!
+  time: String
+  canExtendTime: Boolean
+  hasEscalation: Boolean
+  escalationTime: String
+  subSlaApprover: [UserGroupVirtualWorkSpace!]!
+  faultTasks: [FaultTask!]!
+  materialRequestTasks: [MaterialRequestTask!]!
+  issueTasks: [IssueTask!]!
+  supportTasks: [SupportTask!]!
+  maintenanceTasks: [MaintenanceTask!]!
+  taskGenerals: [TaskGeneral!]!
+  slaExtendedTimeApproveTasks: [SlaExtendedTimeApproveTask!]!
+  subSlaExtendedTime: [SubSlaExtendedTime!]!
+  subSlaType: String
+}
+
+type PenaltyParametersMain {
+  canDelete: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isActive: Boolean
+  name: String
+  tanent: String
+  realm: String
+  key: String
+  parentRoot: WorkOrderRoot!
+}
+
+type SLAPenaltyEquationMain {
+  canDelete: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isActive: Boolean
+  name: String
+  tanent: String
+  realm: String
+  key: String
+  parentRoot: WorkOrderRoot!
+}
+
+type PenaltyParameters {
+  id: Int
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  key: String!
+  canDelete: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isActive: Boolean
+  usageService: String
+  serviceHDK: String
+  biza: String
+  tanent: String
+  parent: PenaltyParametersMain!
+}
+
+type SLAPenaltyEquation {
+  id: Int
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  name: String
+  equation: String
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isActive: Boolean
+  minMaxMap: String
+  tanent: String
+  parent: SLAPenaltyEquationMain!
+  sla: [Sla!]!
+  formulaType: String
+}
+
+type SlaCalendar {
+  id: Int
+  key: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDisplay: Boolean
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  name: String
+  description: String
+  tag: [String!]
+  childOfSlaCalendarMain: [SlaCalendarMain!]!
+  parentOfDay: [Day!]!
+}
+
+type SlaCalendarMain {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String
+  realm: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDisplay: Boolean
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  name: String
+  description: String
+  tag: [String!]
+  parentOfSlaCalendar: [SlaCalendar!]!
+}
+
+type WeekdayMain {
+  id: Int
+  canDelete: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  name: String
+  code: String
+  realm: String
+  canCopied: Boolean
+  isRoot: Boolean
+  isActive: Boolean
+  default: Boolean
+  parentOfWeekday_en: [WeekdayMain_en!]!
+}
+
+type WeekdayMain_en {
+  id: Int
+  canDelete: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  name: String
+  code: String
+  realm: String
+  canCopied: Boolean
+  isRoot: Boolean
+  isActive: Boolean
+  default: Boolean
+  childOfWeekdayMain: [WeekdayMain!]!
+  parentOfDay: [Day!]!
+}
+
+type Day {
+  id: Int
+  canCopied: Boolean
+  canDelete: Boolean
+  code: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  name: String
+  childOfWeekday: [WeekdayMain!]!
+  childOfSlaCalendar: [SlaCalendar!]!
+  parentOfWorkingHour: [WorkingHours!]!
+}
+
+type WorkingHours {
+  startTime: LocalDateTime
+  endTime: LocalDateTime
+  childOfDay: [Day!]!
+  id: Int
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isAllDay: Boolean
+  startEndTime: JSON
+}
+
+type Support {
+  id: Int
+  name: String
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  createdbyUsers: [UserVirtualWorkSpace!]!
+  requestedbyUsers: [UserVirtualWorkSpace!]!
+  currentStateStates: [WorkSpaceWorkFlowState!]!
+  defaultStateStates: [WorkSpaceWorkFlowState!]!
+  wocategoryWoCategories: [WoCategory!]!
+  preveiw: [SupportPreview!]!
+  ScheduledBy: [Schedule!]!
+  SubSchedule: [SubSchedule!]!
+  SupportPlan: [SupportMain!]!
+  TaskScheduler: [SubSchedule!]!
+  CheckListValue: [CheckListValue!]!
+  WorkSpaceSupportMain: [WorkSpaceSupportMain!]!
+  taskNo: Float
+  taskCode: String
+}
+
+type SupportMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  scopeType: String
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String!
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  tags: [String]
+  woCategory: String
+  updatedAt: LocalDateTime
+  WorkSpaceSupportMains: [WorkSpaceSupportMain!]!
+  Components: [ComponentsMain!]!
+  FacilityStructures: [FacilityStructuresMain!]!
+  Systems: [SystemsMain!]!
+  SupportType: [SupportType!]!
+  prioritiy: [Priority!]!
+  createdbyUsers: [UserVirtualWorkSpace!]!
+  Status: [SupportMainStatus!]!
+  Tasks: [Support!]!
+  responsibleUser: [UserVirtualWorkSpace!]!
+  responsibleUserVirtual: [UserVirtualWorkSpace!]!
+}
+
+type WorkSpaceSupportMain {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  workFlows: [WorkSpaceWorkFlow!]!
+  workSpaces: [WorkSpace!]!
+  preveiws: [SupportPreview!]!
+  previewScheduler: [Schedule!]!
+  supportMains: [SupportMain!]!
+  documents: [Document!]!
+  images: [Image!]!
+  createdbyUsers: [UserVirtualWorkSpace!]!
+  TaskScheduler: [SubSchedule!]!
+  responsibleUser: [UserVirtualWorkSpace!]!
+  responsibleUserVirtual: [UserVirtualWorkSpace!]!
+}
+
+type SupportType {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  language: String
+  owner: String
+  key: String
+  name: String
+  code: String
+  trId: String
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+}
+
+type SupportPriority {
+  id: Int
+  labels: [String!]!
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  name: String
+  language: String
+  supportPlan: [SupportMain!]!
+}
+
+type SupportMainStatus {
+  id: Int
+  labels: [String]
+  name: String
+  SupportPlan: [SupportMain!]!
+}
+
+type SupportFacilityStructures {
+  FacilityStructures: [FacilityStructure!]!
+}
+
+type MaintenanceComponents {
+  hasVirtualRelationComponents: [Component!]!
+}
+
+type SupportMainNode {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  SupportMain: [SupportMain!]!
+}
+
+type SystemsMain {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String!
+  updatedAt: LocalDateTime
+  SupportPlan: [SupportMain!]!
+  willBeAppliedToSystem: [System!]!
+}
+
+type SupportMainStatusMain {
+  id: Int
+  realm: String
+  labels: [String]
+  name: String
+  parentOfStatuses: [SupportMainStatusMain!]!
+  Statuses: [SupportMainStatus!]!
+}
+
+type SupportPreview {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  taskStartDate: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String!
+  trId: String!
+  updatedAt: LocalDateTime!
+  WorkSpaceSupportMain: [WorkSpaceSupportMain!]!
+  TaskScheduler: [Schedule!]!
+}
+
+type SupportMainStatus {
+  id: Int
+  labels: [String]
+  language: String
+  name: String
+  code: String
+  SupportPlan: [SupportMain!]!
+}
+
+type ComponentsMain {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  willBeAppliedToComponents: [Component!]!
+  SupportPlan: [SupportMain!]!
+}
+
+type FacilityStructuresMain {
+  id: Int
+  labels: [String!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String
+  updatedAt: LocalDateTime
+  SupportPlan: [SupportMain!]!
+  willBeAppliedToFacilityStructures: [FacilityStructure!]!
+}
+
+type SupportWoCategory {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: LocalDateTime!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  owner: String!
+  trId: String!
+  updatedAt: LocalDateTime!
+  parentOfEn: [SupportWoCategoryEn!]!
+  parentOfTr: [SupportWoCategoryTr!]!
+}
+
+type SupportWoCategoryEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [SupportWoCategory!]!
+}
+
+type SupportWoCategoryTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isRoot: Boolean!
+  key: String!
+  language: String!
+  name: String!
+  realm: String!
+  mainRootsParentOf: [Classification!]!
+  rootsParentOf: [SupportWoCategory!]!
+}
+
+type MaintenancePrioritiy {
+  id: Int
+  labels: [String!]!
+  isDeleted: Boolean
+  isCanceled: Boolean
+  realm: String
+  name: String
+  language: String
+  MaintenancePlan: [MaintenanceMain!]!
+  SupportPlan: [SupportMain!]!
+}
+
+type TaskSequence {
+  id: Int
+  taskSequence(realm: String!, key: String!): [Float]
+}
+
+type IssueSequence {
+  id: Int
+  issueSequence(realm: String!, key: String!): [Float]
+}
+
+type FaultSequence {
+  id: Int
+  faultSequence(realm: String!, key: String!): [Float]
+}
+
+type SupportSequence {
+  id: Int
+  supportSequence(realm: String!, key: String!): [Float]
+}
+
+type MaterialRequestSequence {
+  id: Int
+  materialRequestSequence(realm: String!, key: String!): [Float]
+}
+
+type AdditionalSupportSequence {
+  id: Int
+  additionalSupportSequence(realm: String!, key: String!): [Float]
+}
+
+type MaintenanceSequence {
+  id: Int
+  maintenanceSequence(realm: String!, key: String!): [Float]
+}
+
+type EscalationSequence {
+  id: Int
+  escalationSequence(realm: String!, key: String!): [Float]
+}
+
+type ComplaintSequence {
+  id: Int
+  complaintSequence(realm: String!, key: String!): [Float]
+}
+
+type TaskCommon {
+  id: Int
+  labels: [String!]
+  taskNo: Float
+  taskCode: String
+  slaType: SlaTypeEnum
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  appointmentDate: LocalDateTime
+  dueDate: LocalDateTime
+  name: String
+  description: String
+  tag: [String]
+  timeZone: String!
+  rootCauseDescription: String
+  isHelpDesk: Boolean
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  rootCause: [RootCause!]!
+  supportWoCategory: [SupportWoCategory!]!
+  supportType: [SupportType!]!
+  issueRequestType: [IssueRequestType!]!
+  additionalSupportRequestType: [AdditionalSupportRequestType!]!
+  note: [Note!]!
+  effort: [Effort!]!
+  originiatedBy: [TaskGeneral!]!
+  templatedBy: [TaskType!]!
+  createdBy: [UserVirtualWorkSpace!]!
+  requestedBy: [UserVirtualWorkSpace!]!
+  requestedComponents: [ComponentVirtualTask!]!
+  requestedSpaces: [FacilityStructureVirtualTask!]!
+  usedSpareOf: [Spare!]!
+  usedResourcesOf: [Resource!]!
+  requestedSpareOf: [Spare!]!
+  requestedResourcesOf: [Resource!]!
+  deliveredSpareOf: [Spare!]!
+  deliveredResourcesOf: [Resource!]!
+  workSpace: [WorkSpace!]!
+  workSpaceParentOf: [WorkSpace!]!
+  project: [Project!]!
+  folder: [Folder!]!
+  depended_on: [WorkSpaceWorkFlow!]!
+  currentState: [WorkSpaceWorkFlowState!]!
+  defaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  subSlaOut: [SubSla!]!
+  fromIntegration: Boolean
+  integrationSource: String
+  integrationCode: String
+  integrationTransactionId: String
+  referenceId: [OtherSystemInfo!]!
+  finished: Boolean
+  rejected: Boolean
+  call: [Call!]!
+  otherCall: [Call!]!
+  disputeCall: [Call!]!
+  completedBy: UserVirtualWorkSpace!
+  completedByGroup: UserGroupVirtualWorkSpace!
+  canceledBy: UserVirtualWorkSpace!
+  canceledByRequester: Boolean
+  isIdentityCardTask: Boolean
+}
+
+type FaultTask {
+  id: Int
+  labels: [String!]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  appointmentDate: LocalDateTime!
+  dueDate: LocalDateTime!
+  name: String
+  description: String
+  tag: [String]
+  createdBy: UserVirtualWorkSpace!
+  originiatedBy: [MaterialRequestTask!]!
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  requestedBy: UserVirtualWorkSpace!
+  requestedComponents: [ComponentVirtualTask!]!
+  requestedSpaces: [FacilityStructureVirtualTask!]!
+  usedSpare: [Spare!]!
+  finished: Boolean
+  rejected: Boolean
+  completedBy: UserVirtualWorkSpace!
+  completedByGroup: UserGroupVirtualWorkSpace!
+}
+
+type MaterialRequestTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  name: String
+  description: String
+  tag: [String]
+  originiatedBy: [FaultTask!]!
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  documents: [Document!]!
+  images: [Image!]!
+  requestedspareofSpares: [Spare!]!
+  deliveredSpares: [Spare!]!
+  requestedResourcesOf: [Resource!]!
+  deliveredResourcesOf: [Resource!]!
+  createdBy: UserVirtualWorkSpace!
+  requestedBy: UserVirtualWorkSpace!
+  originatedFrom: [TaskGeneral!]!
+  taskNo: Float
+  taskCode: String
+  finished: Boolean
+  rejected: Boolean
+}
+
+type IssueTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  name: String
+  description: String
+  tag: [String]
+  originiatedBy: [FaultTask!]!
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  createdBy: UserVirtualWorkSpace!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type AdditionalSupportTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  name: String
+  description: String
+  tag: [String]
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  createdBy: UserVirtualWorkSpace!
+  usedResources: [Resource!]!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type SlaExtendedTimeApproveTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  name: String
+  description: String
+  tag: [String]
+  originiatedBy: [TaskGeneral!]!
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  subSla: [SubSla!]!
+  createdBy: UserVirtualWorkSpace!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type SupportTask {
+  id: Int
+  labels: [String!]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  appointmentDate: LocalDateTime!
+  dueDate: LocalDateTime!
+  name: String
+  description: String
+  tag: [String]
+  createdBy: UserVirtualWorkSpace!
+  originiatedBy: [MaterialRequestTask!]!
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  requestedBy: UserVirtualWorkSpace!
+  requestedComponents: [ComponentVirtualTask!]!
+  requestedSpaces: [FacilityStructureVirtualTask!]!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type TaskGeneral {
+  id: Int
+  key: String
+  labels: [String]
+  taskNo: Float
+  taskCode: String
+  slaType: SlaTypeEnum
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String
+  description: String
+  appointmentDate: LocalDateTime
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  timeZone: String
+  rootCauseDescription: String
+  isHelpDesk: Boolean
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  subSlaOut: [SubSla!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  parentWorkSpace: [WorkSpace!]!
+  workSpace: [WorkSpace!]!
+  project: [Project!]!
+  folder: [Folder!]!
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  rootCause: [RootCause!]!
+  issueRequestType: [IssueRequestType!]!
+  additionalSupportRequestType: [AdditionalSupportRequestType!]!
+  referenceId: [OtherSystemInfo!]!
+  requestedBy: UserVirtualWorkSpace!
+  requestedComponents: [ComponentVirtualTask!]!
+  requestedSpaces: [FacilityStructureVirtualTask!]!
+  createdBy: UserVirtualWorkSpace!
+  taskType: [TaskType!]!
+  effort: [Effort!]!
+  usedSpareParts: [Spare!]!
+  usedResourcesParts: [Resource!]!
+  notes: [Note!]!
+  requestedMaterials: [MaterialRequestTask!]!
+  documents: [Document!]!
+  images: [Image!]!
+  originatedBy: [TaskGeneral!]!
+  originatedByIn: [TaskGeneral!]!
+  originatedByCheckList: [CheckListValue!]!
+  requestedspareofSpares: [Spare!]!
+  requestedResourcesOf: [Resource!]!
+  deliveredspareofSpares: [Spare!]!
+  deliveredResourcesOf: [Resource!]!
+  checklists: [CheckListValue!]!
+  subSchedule: [SubSchedule!]!
+  subSlaExtendedTime: [SubSlaExtendedTime!]!
+  selectedState(name: String): Int
+  selectedStateName: String
+  finished: Boolean
+  rejected: Boolean
+  call: [Call!]!
+  otherCall: [Call!]!
+  disputeCall: [Call!]!
+  completedBy: UserVirtualWorkSpace!
+  completedByGroup: UserGroupVirtualWorkSpace!
+  canceledBy: UserVirtualWorkSpace!
+  canceledByRequester: Boolean
+  isIdentityCardTask: Boolean
+}
+
+type SubSlaExtendedTime {
+  id: Int
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isCanceled: Boolean
+  isDeleted: Boolean
+  key: String
+  trId: String
+  updatedAt: LocalDateTime
+  time: String
+  deliveredTime: String
+  requestedAt: LocalDateTime
+  subSla: SubSla!
+  requestedGroupBy: UserGroupVirtualWorkSpace!
+  requestedUserBy: UserVirtualWorkSpace!
+  task: TaskGeneral!
+}
+
+type Note {
+  id: Int
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdDate: LocalDateTime
+  isActive: Boolean
+  isCanceled: Boolean
+  isDeleted: Boolean
+  key: String
+  note: String
+  noteDate: LocalDateTime
+  trId: String
+  updatedAt: LocalDateTime
+  updatedDate: LocalDateTime
+  owner: [UserVirtualWorkSpace!]!
+  deletedBy: [UserVirtualWorkSpace!]!
+  hasStateChange: [WorkSpaceWorkFlowState!]!
+}
+
+type TaskTypeTr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean
+  key: String
+  name: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isRoot: Boolean
+  language: String
+  realm: String
+  childs: [TaskType!]!
+}
+
+type TaskTypeEn {
+  id: Int
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean
+  key: String
+  name: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  isRoot: Boolean
+  language: String
+  realm: String
+  childs: [TaskType!]!
+}
+
+type TaskType {
+  id: Int
+  labels: [String]
+  code: String
+  name: String
+  language: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdAtDate: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  owner: String
+  trId: String
+  type: String
+  updatedAt: LocalDateTime
+  updatedAtDate: String
+  taskTypeDependedOnMainWorkFlow: [WorkSpaceWorkFlow!]!
+  workFlowsWorkflowTaskType: [WorkSpaceWorkFlow!]!
+  childs: [TaskTypeProperty!]!
+  parentOfTr: [TaskTypeTr!]!
+  parentOfEn: [TaskTypeEn!]!
+  trustedTemplatedBy(realm: String!): [Int]
+}
+
+type TaskTypeProperty {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdAtDate: String
+  foreignUrl: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  kafkaEvent: String
+  key: String
+  language: String
+  multiLabel: Boolean
+  name: String
+  owner: String
+  trId: String
+  type: String
+  uniqueRel: Boolean
+  updatedAt: LocalDateTime
+  updatedAtDate: String
+  urlType: String
+  variableName: String
+  nodePropArray: [String]
+  relNodeLabel: String
+  relParentNodeLabel: String
+  relatedNode: [String]
+  parent: [TaskType!]!
+}
+
+type ExceptedTimeRemainingDurationStatFlag {
+  expectedSubSlaEndTime: LocalDateTime
+  remainingRealTime: Float
+  isPassiveTime: Boolean
+  remainingTotalTime: Float
+}
+
+type MaintenanceTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parentWorkSpace: [WorkSpace!]!
+  name: String!
+  description: String
+  tag: [String]
+  templatedBy: [TaskType!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  createdBy: UserVirtualWorkSpace!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type OutSourceTask {
+  id: Int
+  key: String
+  labels: [String]
+  outSourceTaskId: String
+  taskNo: Float
+  taskCode: String
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  name: String
+  description: String
+  appointmentDate: LocalDateTime
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime
+  timeZone: String!
+  sla: [Sla!]!
+  subSla: [SubSla!]!
+  subSlaOut: [SubSla!]!
+  workSpaceDependedOn: [WorkSpaceWorkFlow!]!
+  workSpaceCurrrentState: [WorkSpaceWorkFlowState!]!
+  workSpaceDefaultState: [WorkSpaceWorkFlowState!]!
+  parentWorkSpace: [WorkSpace!]!
+  workSpace: [WorkSpace!]!
+  project: [Project!]!
+  folder: [Folder!]!
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  rootCause: [RootCause!]!
+  issueRequestType: [IssueRequestType!]!
+  additionalSupportRequestType: [AdditionalSupportRequestType!]!
+  requestedBy: UserVirtualWorkSpace!
+  requestedComponents: [ComponentVirtualTask!]!
+  requestedSpaces: [FacilityStructureVirtualTask!]!
+  createdBy: UserVirtualWorkSpace!
+  taskType: [TaskType!]!
+  effort: [Effort!]!
+  usedSpareParts: [Spare!]!
+  usedResourcesParts: [Resource!]!
+  notes: [Note!]!
+  requestedMaterials: [MaterialRequestTask!]!
+  documents: [Document!]!
+  originatedBy: [OutSourceTask!]!
+  originatedByIn: [OutSourceTask!]!
+  originatedByCheckList: [CheckListValue!]!
+  requestedspareofSpares: [Spare!]!
+  requestedResourcesOf: [Resource!]!
+  deliveredspareofSpares: [Spare!]!
+  deliveredResourcesOf: [Resource!]!
+  checklists: [CheckListValue!]!
+  subSchedule: [SubSchedule!]!
+  finished: Boolean
+  rejected: Boolean
+}
+
+type WorkSpaceWorkFlowMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  owner: String
+  workSpacesParentOf: [WorkSpace!]!
+  parentOfWorkFlows: [WorkSpaceWorkFlow!]!
+  tag: [String]
+  updatedAt: LocalDateTime
+  rootParentOf: [WorkOrderRoot!]!
+}
+
+type WorkSpaceWorkFlow {
+  id: Int
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  isCanceled: Boolean
+  canDelete: Boolean
+  className: String
+  default: Boolean
+  tag: [String]
+  name: String
+  code: String
+  description: String
+  referenceId: Int
+  parentOfCancelledStates: [WorkSpaceWorkFlowCancelledStates!]!
+  parentOfDeferredStates: [WorkSpaceWorkFlowDeferredStates!]!
+  parentOfDoneStates: [WorkSpaceWorkFlowDoneStates!]!
+  parentOfWorkingStates: [WorkSpaceWorkFlowWorkingStates!]!
+  parentOfMainStates: [WorkSpaceWorkFlowMainStates!]!
+  workFlowsParentOf: [WorkSpaceWorkFlowMain!]!
+  taskType: [TaskType!]!
+  slas: [Sla!]!
+  sourceWorkFlow: [WorkSpaceWorkFlow!]!
+}
+
+type WorkSpaceWorkFlowState {
+  id: Int
+  labels: [String]
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  canDelete: Boolean!
+  key: String
+  name: String
+  isDefault: Boolean
+  isFinalState: Boolean
+  willAllowedRejectStateStates: [WorkSpaceWorkFlowState!]!
+  statesWillAllowedRejectState: [WorkSpaceWorkFlowState!]!
+  nextStateStates: [WorkSpaceWorkFlowState!]!
+  statesNextState: [WorkSpaceWorkFlowState!]!
+  maintenanceCurrentState: [Maintenance!]!
+  maintenanceDefaultState: [Maintenance!]!
+  supportCurrentState: [Support!]!
+  supportDefaultState: [Support!]!
+  maintenanceTaskCurrentState: [MaintenanceTask!]!
+  maintenanceTaskDefaultState: [MaintenanceTask!]!
+  supportTaskCurrentState: [SupportTask!]!
+  supportTaskDefaultState: [SupportTask!]!
+  issueCurrentState: [IssueTask!]!
+  issueDefaultState: [IssueTask!]!
+  additionalSupportCurrentState: [AdditionalSupportTask!]!
+  additionalSupportDefaultState: [AdditionalSupportTask!]!
+  faultCurrentState: [FaultTask!]!
+  faultDefaultState: [FaultTask!]!
+  materialRequestCurrentState: [MaterialRequestTask!]!
+  materialRequestDefaultState: [MaterialRequestTask!]!
+  currentState: [TaskGeneral!]!
+  defaultState: [TaskGeneral!]!
+  willApproveByUserGroups: [UserGroupVirtualWorkSpace!]!
+  willAssignToUserGroups: [UserGroupVirtualWorkSpace!]!
+  doneStatesParentOf: [WorkSpaceWorkFlowDoneStates!]!
+  workingStatesParentOf: [WorkSpaceWorkFlowWorkingStates!]!
+  deferredStatesParentOf: [WorkSpaceWorkFlowDeferredStates!]!
+  cancelledStatesParentOf: [WorkSpaceWorkFlowCancelledStates!]!
+  mainStatesParentOf: [WorkSpaceWorkFlowMainStates!]!
+  statesTaskNextState: [WorkSpaceWorkFlowState!]!
+  taskNextStateStates: [WorkSpaceWorkFlowState!]!
+  assignedUser: [UserVirtualWorkSpace!]!
+  rejectedByUser: [UserVirtualWorkSpace!]!
+  approvedByUser: [UserVirtualWorkSpace!]!
+  rejectedByGroup: [UserGroupVirtualWorkSpace!]!
+  approvedByGroup: [UserGroupVirtualWorkSpace!]!
+  slasOfblockState: [Sla!]!
+  assignedUserFilteredByTaskWhichOnUser(referenceId: String!): [UserVirtualWorkSpace]
+  isDMN: Boolean
+  isSubSlaTimeExtentionState: Boolean
+  referenceId: Int
+  sourceWorkState: [WorkSpaceWorkFlowState!]!
+  isAutoAssign: Boolean
+  hasAutoNote: Boolean
+  isRequestTypeEditable: Boolean
+  isAllowRelatedIssueCreation: Boolean
+  defaultRootCause: [RootCause!]!
+  isExcluded: Boolean
+  stateColor: String
+  isRelatedIssueTargetState: Boolean
+  isIdentityCardState: Boolean
+  canceledState: Boolean
+  isAnnex22State: Boolean
+}
+
+type WorkSpaceWorkFlowDoneStates {
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  parentOfStates: [WorkSpaceWorkFlowState!]!
+  workFlowsParentOf: [WorkSpaceWorkFlow!]!
+  referenceId: Int
+}
+
+type WorkSpaceWorkFlowDeferredStates {
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  parentOfStates: [WorkSpaceWorkFlowState!]!
+  workFlowsParentOf: [WorkSpaceWorkFlow!]!
+  referenceId: Int
+}
+
+type WorkSpaceWorkFlowCancelledStates {
+  id: Int
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  parentOfStates: [WorkSpaceWorkFlowState!]!
+  workFlowsParentOf: [WorkSpaceWorkFlow!]!
+  referenceId: Int
+}
+
+type WorkSpaceWorkFlowWorkingStates {
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  parentOfStates: [WorkSpaceWorkFlowState!]!
+  workFlowsParentOf: [WorkSpaceWorkFlow!]!
+  referenceId: Int
+}
+
+type WorkSpaceWorkFlowMainStates {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  parentOfStates: [WorkSpaceWorkFlowState!]!
+  workFlowsParentOf: [WorkSpaceWorkFlow!]!
+  referenceId: Int
+}
+
+type WorkSpace {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  classifiedByWorkSpaceType: [WorkSpaceType!]!
+  copiedFromProjectType: [ProjectType!]!
+  createdByUser: [UserVirtualWorkSpace!]!
+  hasMemberUsers: [UserVirtualWorkSpace!]!
+  isDefaultOfUsers: [UserVirtualWorkSpace!]!
+  usingWorkspaceAsUserGroupUserGroups: [UserGroupVirtualWorkSpace!]!
+  workflows: [WorkSpaceWorkFlowMain!]!
+  WorkSpaceMaintenanceMains: [WorkSpaceMaintenanceMain!]!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  owner: String
+  tag: [String]
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  isArchived: Boolean
+  createdAt: LocalDateTime
+  parentOfWorkSpace: [WorkSpaceMain!]!
+  tasks: [TaskGeneral!]!
+  taskTypes: [TaskType!]!
+  timezone: String
+  category: String
+  documents: [Document!]!
+  DMN2: [DMN2!]!
+  workSpaceEnvironments: WorkSpaceEnvironment!
+}
+
+type UserGroupVirtualWorkSpace {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  updatedAt: LocalDateTime
+  url: String
+  urlType: String
+  statesWillApproveBy: [WorkSpaceWorkFlowState!]!
+  statesWillAssignTo: [WorkSpaceWorkFlowState!]!
+  hasMemberUsers: [UserVirtualWorkSpace!]!
+  workSpacesUsingWorkspaceAsUserGroup: [WorkSpace!]!
+  userGroupForSubSlaOut: [UserGroupVirtualWorkSpace!]!
+  userGroupForSubSlaIn: [UserGroupVirtualWorkSpace!]!
+  approverForSubSla: [SubSla!]!
+  email: String
+  issueRequestType: [IssueRequestType!]!
+  isDefault: Boolean
+  hasGroupAdminUsers: [UserVirtualWorkSpace!]!
+}
+
+type Folder {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  description: String!
+  folderType: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isPublic: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  tag: [String]!
+  updatedAt: LocalDateTime!
+  workSpaceParentOf: [WorkSpace!]!
+  projectParentOf: [Project!]!
+  folderParentOf: [Folder!]!
+  usingFolderAsUserGroupUserGroups: [UserGroupVirtualWorkSpace!]!
+  hasMemberUsers: [UserVirtualWorkSpace!]!
+  workSpace(containerId: Int!, realm: String!): Int
+  documents: [Document!]!
+}
+
+type Project {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  description: String!
+  folderType: String!
+  isActive: Boolean!
+  isDeleted: Boolean
+  isCanceled: Boolean!
+  isPublic: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  tag: [String]!
+  updatedAt: LocalDateTime!
+  startDate: LocalDateTime!
+  dueDate: LocalDateTime!
+  workSpaceParentOf: [WorkSpace!]!
+  projectParentOf: [Project!]!
+  folderParentOf: [Folder!]!
+  usingProjectAsUserGroupUserGroups: [UserGroupVirtualWorkSpace!]!
+  hasMemberUsers: [UserVirtualWorkSpace!]!
+  workSpace(containerId: Int!, realm: String!): Int
+  documents: [Document!]!
+}
+
+type UserVirtualWorkSpace {
+  id: Int
+  labels: [String]
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  isCanceled: Boolean
+  key: String
+  name: String
+  userName: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  type: String
+  userGroupsHasMember: [UserGroupVirtualWorkSpace!]!
+  workSpacesHasMember: [WorkSpace!]!
+  workSpacesIsDefaultOf: [WorkSpace!]!
+  statesAssignedto: [WorkSpaceWorkFlowState!]!
+  userOriginal: JSON
+  nameOriginal: String
+  faultsCreatedby: [FaultTask!]!
+  faultsHasVirtualRelation: [FaultTask!]!
+  faultsRequestedby: [FaultTask!]!
+  parentOfUser: UserMain!
+  spareAdderUsersForRequest: [Spare!]!
+  spareAdderUsersForDeliver: [Spare!]!
+  spareAdderUsersForUse: [Spare!]!
+  resourcesAdderUsersForRequest: [Resource!]!
+  resourcesAdderUsersForDeliver: [Resource!]!
+  resourcesAdderUsersForUse: [Resource!]!
+  deliveredMaterials: [UserMaterialDeliverDetail!]!
+  usedMaterials: [UserMaterialUseDetail!]!
+  isSystemUser: Boolean
+  tanent: String
+  completedBy: [TaskGeneral!]!
+  defaultLocation: [FacilityStructureVirtualTask!]!
+}

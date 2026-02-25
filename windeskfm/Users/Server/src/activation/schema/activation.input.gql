@@ -1,0 +1,10 @@
+input CreateActivationInput {
+  userId: String!
+  customer: String!
+  customerStage: String!
+  phoneNumber: String!
+}
+
+input VerifyActivationInput {
+  hash: String!
+}

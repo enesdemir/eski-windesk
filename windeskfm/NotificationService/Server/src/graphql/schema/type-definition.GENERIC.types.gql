@@ -1,0 +1,149 @@
+type VirtualUserMain {
+  uid: ID!
+  isDeleted: Boolean
+  createdAt: String
+  updatedAt: String
+  trId: String
+  User: [VirtualUser!]!
+}
+
+type VirtualUser {
+  uid: ID!
+  isDeleted: Boolean
+  createdAt: String
+  updatedAt: String
+  trId: String
+  referenceId: String
+  targetNodeType: String
+  targetServiceName: String
+  Device: [Device!]!
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+  id: Int
+}
+
+type HasVirtualRelationProperties {
+  isDeleted: Boolean!
+  id: Int
+}
+
+type Virtual {
+  id: Int
+  canDelete: Boolean
+  createdAt: DateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  referenceId: String
+  referenceLabel: [String]
+  trId: String
+  updatedAt: DateTime
+  url: String
+  urlType: String
+  virtualPropertyFieldForTargetDatabase: String
+  usingByHasVirtual: [EmailTemplate!]!
+}
+
+type EmailTemplate {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  createdAt: DateTime
+  description: String
+  externalNode: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  templateKeys: [String]
+  name: String
+  templateJson: String!
+  updatedAt: DateTime
+  emailTemplateMain: [EmailTemplateMain!]!
+  emailTemplateUsingBy: [Virtual!]!
+}
+
+type EmailTemplateMain {
+  id: Int
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  labels: [String!]
+  name: String
+  realm: String
+  tag: [String!]
+  updatedAt: DateTime
+  parentOfEmailTemplate: [EmailTemplate!]!
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+  id: Int
+}
+
+type MobileNotificationTemplate {
+  id: Int
+  labels: [String!]
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  createdAt: DateTime
+  externalNode: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  templateKeys: [String]
+  name: String
+  title: String
+  description: String
+  updatedAt: DateTime
+  mobileNotificationTemplateMain: [MobileNotificationTemplateMain!]!
+}
+
+type MobileNotificationTemplateMain {
+  id: Int
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  labels: [String!]
+  name: String
+  realm: String
+  tag: [String!]
+  updatedAt: DateTime
+  parentOfMobileNotificationTemplate: [MobileNotificationTemplate!]!
+}
+
+type DeviceMain {
+  uid: ID!
+  isDeleted: Boolean
+  createdAt: String
+  updatedAt: String
+  trId: String
+  Device: [Device!]!
+}
+
+type Device {
+  uid: ID!
+  isDeleted: Boolean
+  createdAt: String
+  updatedAt: String
+  trId: String
+  device_model: String
+  device_brand: String
+  device_ip: String
+  device_os: String
+  device_os_version: String
+  app_version: String
+  push_token: String
+  User: [VirtualUser!]!
+  DeviceMain: DeviceMain
+}

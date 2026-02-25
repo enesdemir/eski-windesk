@@ -1,0 +1,18 @@
+.document-list {
+
+    height: auto;
+    overflow-y: scroll;
+}
+
+.note-list {
+    height: 400px;
+    overflow-y: scroll;
+}
+
+/* .detail-card .card{
+border: 1px solid #BCC3CD;
+} */
+
+.note-editor .ql-image{
+    display: none !important;
+}

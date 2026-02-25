@@ -1,0 +1,4 @@
+type Mutation {
+  createMappedSpace(createMappedSpaceInput: CreateMappedSpaceInput!): MapFloorPlanResult!
+  deleteMappedSpace(deleteMappedSpaceInput: DeleteMappedSpaceInput!): MapFloorPlanResult!
+}

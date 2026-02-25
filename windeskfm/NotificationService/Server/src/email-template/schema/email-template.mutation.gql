@@ -1,0 +1,5 @@
+type Mutation {
+    createEmailTemplate(input:CreateEmailTemplateInput!):[EmailTemplate]
+    updateEmailTemplate(input:UpdateEmailTemplateInput!):[EmailTemplate]
+    deleteEmailTemplate(input:DeleteEmailTemplateInput!):[EmailTemplate]
+}    

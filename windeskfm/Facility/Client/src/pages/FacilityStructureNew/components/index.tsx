@@ -1,0 +1,1 @@
+export { FacilityStructureTable } from "./FacilityStructureTable";

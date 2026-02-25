@@ -1,0 +1,94 @@
+/**
+ * Chart color constants
+ */
+export const CHART_COLORS = {
+  OVERDUE: "#d32f2f",
+  OVERDUE_HOVER: "#ff1a1a",
+  ON_TIME: "#689f38",
+  ON_TIME_HOVER: "#33cc00",
+  WARNING: "#FFC107",
+  WARNING_HOVER: "#ffcc00",
+  INFO: "#42A5F5",
+  INFO_HOVER: "#2196F3",
+  SECONDARY: "#607D8B",
+  SECONDARY_HOVER: "#78909C",
+  ORANGE: "#FF9800",
+  ORANGE_HOVER: "#ff8c1a",
+  GRAY: "#9E9E9E",
+  GRAY_HOVER: "#BDBDBD",
+} as const;
+
+/**
+ * Chart configuration constants
+ */
+export const CHART_CONFIG = {
+  MAX_LABEL_LENGTH: 10,
+  MAX_LABEL_LENGTH_SMALL: 3,
+  MAX_LABEL_LENGTH_MEDIUM: 7,
+  LABEL_COUNT_THRESHOLD_SMALL: 3,
+  LABEL_COUNT_THRESHOLD_MEDIUM: 11,
+  RESIZE_DELAY: 200,
+  ANIMATION_DURATION: 1000,
+  ANIMATION_EASING: "easeInOutQuart" as const,
+  CUTOUT_PERCENTAGE: "60%",
+  CHART_HEIGHT: "150px",
+  MIN_CHART_HEIGHT: "200px",
+} as const;
+
+/**
+ * Priority color mapping
+ */
+export const PRIORITY_COLORS = [
+  CHART_COLORS.OVERDUE,
+  CHART_COLORS.ON_TIME,
+  CHART_COLORS.WARNING,
+  CHART_COLORS.ORANGE,
+  CHART_COLORS.GRAY,
+] as const;
+
+export const PRIORITY_HOVER_COLORS = [
+  CHART_COLORS.OVERDUE_HOVER,
+  CHART_COLORS.ON_TIME_HOVER,
+  CHART_COLORS.WARNING_HOVER,
+  CHART_COLORS.ORANGE_HOVER,
+  CHART_COLORS.GRAY_HOVER,
+] as const;
+
+/**
+ * Request type color mapping
+ */
+export const REQUEST_TYPE_COLORS = [
+  CHART_COLORS.ON_TIME,
+  CHART_COLORS.WARNING,
+  CHART_COLORS.OVERDUE,
+  CHART_COLORS.ORANGE,
+  CHART_COLORS.INFO,
+  CHART_COLORS.SECONDARY,
+] as const;
+
+export const REQUEST_TYPE_HOVER_COLORS = [
+  CHART_COLORS.ON_TIME_HOVER,
+  CHART_COLORS.WARNING_HOVER,
+  CHART_COLORS.OVERDUE_HOVER,
+  CHART_COLORS.ORANGE_HOVER,
+  CHART_COLORS.INFO_HOVER,
+  CHART_COLORS.SECONDARY_HOVER,
+] as const;
+
+/**
+ * Overdue status values
+ */
+export const OVERDUE_STATUS = {
+  TURKISH: "Gecikmiş",
+  ENGLISH: "Overdue",
+} as const;
+
+/**
+ * Default service name for unspecified services
+ */
+export const DEFAULT_SERVICE_NAME = "Belirtilmemiş";
+
+/**
+ * Hours in a day
+ */
+export const HOURS_IN_DAY = 24;

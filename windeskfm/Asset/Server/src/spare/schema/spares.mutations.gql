@@ -1,0 +1,13 @@
+type Mutation {
+    createSpare(createSpareInput: CreateSpareInput!): Spare
+}
+type Mutation {
+    multiCreateSpare(createSparesInput: [CreateSpareInput]!): [Spare]
+}
+type Mutation {
+    updateSpare(updateSpareInput: UpdateSpareInput!): Spare
+}
+
+type Mutation {
+    spareAddToWareHouse(spareAddToWareHouseInput: SpareAddToWareHouseInput!): String
+}

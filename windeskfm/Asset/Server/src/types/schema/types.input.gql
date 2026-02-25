@@ -1,0 +1,24 @@
+input TypeWhereProperties {
+  superSet: SuperSet
+  searchString: String
+}
+
+input TypeOptionProperties {
+  page: String!
+  limit: String!
+  orderBy: OrderBy
+  orderByColumn: String
+  withSpare: Boolean
+}
+
+enum SuperSet {
+  Spare
+  Component
+  Resource
+  All
+}
+
+enum OrderBy{
+  ASC
+  DESC 
+}

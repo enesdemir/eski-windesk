@@ -1,0 +1,7 @@
+type Mutation {
+  warehouseOperation(input: WarehouseOperationInput): CreateWarehouseResponse
+  createWarehouse(input: CreateWarehouseInput): CreateWarehouseResponse
+  updateWarehouse(input: UpdateWarehouseInput): UpdateWarehouseResponse
+  deleteWarehouse(input: DeleteWarehouseInput): DeleteWarehouseResponse
+  StockThreshold(input: StockThresholdInput): StockThresholdResponse
+}

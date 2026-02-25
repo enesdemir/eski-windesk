@@ -1,0 +1,97 @@
+name: Notify changed services
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop]
+
+jobs:
+  notify-services:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Shallow-checkout just HEAD & parent
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: Also fetch PR’s base SHA (if PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin ${{ github.event.pull_request.base.sha }} --no-tags --depth=1
+
+      - name: Detect changed services
+        id: detect
+        run: |
+          # Determine the SHAs to diff
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            BASE=${{ github.event.pull_request.base.sha }}
+            HEAD=${{ github.event.pull_request.merge_commit_sha }}
+          else
+            BASE=${{ github.event.before }}
+            HEAD=${{ github.sha }}
+          fi
+
+          # Get the list of changed files
+          files=$(git diff --name-only "$BASE" "$HEAD")
+
+          # Map your service paths to API names
+          declare -A services_map=(
+            ["Announcement/Server"]="announcement-api"
+            ["Asset/Server"]="asset-api"
+            ["Config/Server"]="config-api"
+            ["Employee/Server"]="employee-api"
+            ["Facility/Server"]="facility-api"
+            ["Facility/Client"]="facility-client"
+            ["Log/Server"]="log-api"
+            ["Minio/Server"]="minio-api"
+            ["Notification/Server"]="notification-api"
+            ["Users/Server"]="users-api"
+            ["wintegration/Server"]="wintegration-api"
+            ["WorkOrder/Server"]="workorder-api"
+          )
+
+          # Collect only the services whose directories changed
+          entries=()
+          for path in "${!services_map[@]}"; do
+            if echo "$files" | grep -qE "^${path}/"; then
+              entries+=("{\"path\":\"$path\",\"name\":\"${services_map[$path]}\"}")
+            fi
+          done
+
+          # If nothing changed, bail out
+          if [ ${#entries[@]} -eq 0 ]; then
+            echo "no_changes=true" >> $GITHUB_OUTPUT
+          else
+            # Join entries with commas for valid JSON array
+            joined=$(IFS=, ; echo "${entries[*]}")
+            echo "joined_entries=$joined" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Ensure jq is available
+        if: steps.detect.outputs.no_changes != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq
+
+      - name: Build JSON payload file
+        if: steps.detect.outputs.no_changes != 'true'
+        run: |
+          # Wrap the comma-separated fragments in [ … ] so it's a JSON array literal
+          raw='[${{ steps.detect.outputs.joined_entries }}]'
+
+          # Include branch names (head = source branch, base = target branch)
+          jq -n \
+            --arg branch "${{ github.event.pull_request.head.ref }}" \
+            --arg baseBranch "${{ github.event.pull_request.base.ref }}" \
+            --argjson services "$raw" \
+            '{ branch: $branch, baseBranch: $baseBranch, services: $services }' > payload.json
+
+          echo "Built payload:"
+          cat payload.json
+
+      - name: Call n8n deploy-handler
+        if: steps.detect.outputs.no_changes != 'true'
+        run: |
+          curl -X POST https://n8n.dev.windeskfm.com/webhook/dev-atomic-build \
+               -H "Content-Type: application/json" \
+               -d @payload.json

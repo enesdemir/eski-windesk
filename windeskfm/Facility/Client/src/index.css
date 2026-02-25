@@ -1,0 +1,812 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
+    "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+ 
+
+.bottom {
+  transition: none !important;
+  animation: none !important;
+}
+
+.structureChips ul {
+  width: 100%;
+}
+
+.p-menuitem-icon {
+  font-size: 1.3em;
+}
+
+/* .p-dialog .p-dialog-header {
+  background-color: #fafafa;
+}
+
+.p-dialog .p-dialog-content {
+  background-color: #fafafa;
+}
+
+.p-dialog .p-dialog-footer {
+  background-color: #fafafa;
+} */
+
+.p-dialog .p-dialog-header .p-dialog-title {
+  /* color: var(--bluegray-900-282E38, #282e38); */
+  font-family: Inter;
+  font-size: 1.28571rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.02571rem;
+}
+
+/* .required:after {
+  content: " *";
+  color: red;
+} */
+
+.form-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .treeicons{
+  position: absolute;
+  right: 0px;
+  width: 60%;
+} */
+
+.p-password-input {
+  width: 100%;
+}
+
+/* Picklist */
+
+.p-picklist .p-picklist-buttons {
+  padding: 1.25rem;
+}
+.p-picklist .p-picklist-buttons .p-button {
+  margin-bottom: 0.5rem;
+}
+
+.p-picklist .p-picklist-filter-container {
+  padding: 1.25rem;
+  /* background: #ffffff; */
+  border: 1px solid #dee2e6;
+  border-bottom: 0 none;
+}
+.p-picklist .p-picklist-filter-container .p-picklist-filter-input {
+  padding-right: 1.75rem;
+}
+.p-picklist .p-picklist-filter-container .p-picklist-filter-icon {
+  right: 0.75rem;
+  color: #6c757d;
+}
+
+.p-picklist .p-picklist-list .p-picklist-item:focus {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 0.15rem #c7d2fe;
+}
+
+
+@media screen and (max-width: 769px) {
+  .p-picklist {
+    flex-direction: column;
+  }
+  .p-picklist .p-picklist-buttons {
+    padding: 1.25rem;
+    flex-direction: row;
+  }
+  .p-picklist .p-picklist-buttons .p-button {
+    margin-right: 0.5rem;
+    margin-bottom: 0;
+  }
+  .p-picklist .p-picklist-buttons .p-button:last-child {
+    margin-right: 0;
+  }
+  .p-picklist .p-picklist-transfer-buttons .pi-angle-right:before {
+    content: "\e930";
+  }
+  .p-picklist .p-picklist-transfer-buttons .pi-angle-double-right:before {
+    content: "\e92c";
+  }
+  .p-picklist .p-picklist-transfer-buttons .pi-angle-left:before {
+    content: "\e933";
+  }
+  .p-picklist .p-picklist-transfer-buttons .pi-angle-double-left:before {
+    content: "\e92f";
+  }
+}
+
+.p-picklist-transfer-buttons .p-button:nth-child(2),
+.p-picklist-transfer-buttons .p-button:nth-child(4) {
+  display: none;
+}
+
+/* FormTree */
+
+.formTreeType {
+  background-color: rgb(227, 241, 243); /* hasForm backgorund color */
+}
+
+/* Winform Toolbox */
+
+.toolbox {
+  background-color: #5f6d81;
+}
+
+.toolbox .p-card-title {
+  margin-left: 1rem !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+}
+.input-disabled {
+  background-color: rgb(238, 234, 234) !important;
+  color: #a0a0a0 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+.toolbox-field .p-inputtext.p-component.p-disabled {
+  opacity: 1 !important;
+}
+
+.toolbox-field .p-radiobutton-box.p-disabled {
+  opacity: 1 !important;
+}
+.toolbox-field .p-checkbox-box.p-disabled {
+  opacity: 1 !important;
+}
+
+/* .p-disabled, .p-component:disabled{
+  opacity: 0.6 !important; 
+} */
+
+/* fix app top bar responsive height */
+@media screen and (max-width: 1091px) {
+  .layout-wrapper .layout-topbar {
+    height: 8rem;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
+  }
+}
+
+/* .dialogContent .p-dialog-content {
+  overflow: inherit !important;
+} */
+
+input.p-inputtext.p-component{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+input.p-inputtext.p-component.integrated-input{
+  border-radius: 0.42857rem 0 0 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-dropdown.p-component.p-inputwrapper.p-dropdown-clearable{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-dropdown.p-component.p-inputwrapper{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-treeselect.p-component.p-inputwrapper{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+ul.p-inputtext.p-chips-multiple-container{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 1px solid var(--bluegrey_300, #9fa9b7);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+input.p-inputtext.p-component.required {
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+textarea.p-inputtextarea.p-inputtext.p-component.required {
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-dropdown.p-component.p-inputwrapper.required {
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-treeselect.p-component.p-inputwrapper.required {
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+input.p-inputtext.p-component.integrated-input.required{
+  border-radius: 0.42857rem 0 0 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+span.p-inputnumber.p-component.p-inputwrapper.required input{
+  border-radius: 0.42857rem 0 0 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+div.p-inputtext.p-component.p-password-input.p-password-input.required{
+  border-radius: 0.42857rem 0 0 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+}
+
+div.p-multiselect.p-component.p-inputwrapper.required{
+  border-radius: 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+span.p-autocomplete.p-component.p-inputwrapper.p-autocomplete-dd.required input{
+  border-radius: 0.42857rem 0 0 0.42857rem;
+  border-top: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-right: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-bottom: 1px solid var(--bluegrey_300, #9fa9b7);
+  border-left: 4px solid var(--bluegrey_300, #e9828c);
+  /* background: var(--white-FFFFFF, #fff); */
+}
+
+.p-dropdown {
+  border-radius: 0.42857rem;  
+}
+
+.p-carousel .p-carousel-item{
+  flex: 1 0 25%;
+}
+
+.custom-tooltip {
+  background-color: #2196F3;
+  color: white;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  max-width: 250px;
+}
+
+/* Space Report Table specific filter styling */
+.space-report-table .p-datatable-thead > tr > th .p-column-filter input {
+  width: 100%;
+  min-width: 150px;
+}
+
+/* Export dropdown menu styling - increased left spacing */
+.export-dropdown-menu .p-menuitem-link {
+  padding-left: 1.5rem !important;
+}
+
+.tree-select-multiline .p-treeselect-label {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  height: auto !important;
+  line-height: 1.3 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* ReportTable Export Progress Animations */
+/* Download icon animation - bounces up and down */
+.download-icon-animated {
+  animation: downloadBounce 1s ease-in-out infinite;
+}
+@keyframes downloadBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Progress bar container */
+.export-progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.export-progress-bar .p-progressbar-value {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer effect - light sweep */
+.export-progress-bar .p-progressbar-value::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+/* Data flow particles - download effect */
+.export-progress-bar .p-progressbar-value::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-image: 
+    radial-gradient(circle at 10% 50%, rgba(255, 255, 255, 0.4) 3px, transparent 3px),
+    radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 3px, transparent 3px),
+    radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 90% 50%, rgba(255, 255, 255, 0.4) 3px, transparent 3px);
+  background-size: 200% 100%;
+  animation: dataFlow 1.5s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes dataFlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Progress bar pulse effect */
+.export-progress-bar .p-progressbar-value {
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.1);
+  }
+}
+
+/* SLA Monitoring Status Card Styles */
+/* Keyframe Animations */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sla-status-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.sla-status-card-container {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sla-status-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 calc(25% - 12px);
+  min-width: 200px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.sla-status-row:nth-child(1) { 
+  animation-delay: 0.1s; 
+}
+
+.sla-status-row:nth-child(2) { 
+  animation-delay: 0.2s; 
+}
+
+.sla-status-row:nth-child(3) { 
+  animation-delay: 0.3s; 
+}
+
+.sla-status-row:nth-child(4) { 
+  animation-delay: 0.4s; 
+}
+
+.sla-status-badge {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.sla-status-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sla-status-bar {
+  width: 100%;
+  height: 50px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #e9ecef;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sla-status-bar-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 8px 0 0 8px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sla-status-bar-count {
+  position: relative;
+  z-index: 1;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.sla-status-bar-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6c757d;
+}
+
+/* SLA Badge Styles (for table cells) */
+.sla-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  animation: fadeInScale 0.4s ease-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.sla-badge:hover {
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-width: 2px !important;
+}
+
+.sla-badge-critical {
+  animation: fadeInScale 0.4s ease-out, pulse 2.5s ease-in-out infinite;
+}
+
+.sla-badge-critical:hover {
+  animation: fadeInScale 0.4s ease-out;
+  transform: scale(1.1) translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* SLA Date and Time Display */
+.sla-datetime-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sla-datetime-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sla-datetime-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary-color, #2196F3);
+  box-shadow: 0 0 8px rgba(33, 150, 243, 0.4);
+}
+
+.sla-datetime-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #495057;
+  letter-spacing: 0.3px;
+  font-family: var(--font-family);
+}
+
+/* ============================================
+   SLA Filter Components - Senior Frontend Architecture
+   ============================================ */
+
+/* Filter Group Container */
+.sla-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Filter MultiSelect Base Styles */
+.sla-filter-multiselect {
+  position: relative;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.sla-filter-multiselect .p-multiselect {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Label Container - Prevents overflow */
+.sla-filter-multiselect .p-multiselect-label-container {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Label - Single line with ellipsis */
+.sla-filter-multiselect .p-multiselect-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: nowrap;
+}
+
+/* Chip Tokens - Truncated with ellipsis */
+.sla-filter-multiselect .p-multiselect-token {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sla-filter-multiselect .p-multiselect-token-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Dropdown Panel - Responsive and scrollable */
+/* Using higher specificity instead of !important */
+.sla-filter-multiselect .p-multiselect-panel.sla-filter-multiselect-panel,
+.sla-filter-multiselect-panel.p-multiselect-panel {
+  /* Use CSS custom property with fallback */
+  max-width: min(90vw, var(--panel-max-width, 500px));
+  max-height: 400px;
+  overflow-y: auto;
+  /* z-index is set inline via PassThrough for proper layering */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.sla-filter-multiselect .p-multiselect-items-wrapper {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+/* Dropdown Items - Multi-line support for long text */
+.sla-filter-multiselect-item {
+  white-space: normal;
+  word-break: break-word;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.5;
+  transition: background-color 0.2s ease;
+}
+
+.sla-filter-multiselect-item:hover {
+  background-color: var(--surface-hover, #f8f9fa);
+}
+
+/* Responsive Design - Mobile First Approach */
+@media (max-width: 768px) {
+  .sla-filter-group {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  /* Using higher specificity for responsive styles */
+  .sla-filter-multiselect.sla-filter-multiselect,
+  .sla-filter-multiselect {
+    min-width: 150px;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  
+  /* Higher specificity for panel in mobile view */
+  .sla-filter-multiselect .p-multiselect-panel.sla-filter-multiselect-panel,
+  .sla-filter-multiselect-panel.p-multiselect-panel {
+    max-width: 95vw;
+    /* Override CSS custom property for mobile */
+    --panel-max-width: 95vw;
+  }
+  
+  .sla-filter-multiselect .p-multiselect-token {
+    max-width: 120px;
+  }
+}
+
+/* Tablet View */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sla-filter-multiselect .p-multiselect-token {
+    max-width: 130px;
+  }
+}
+
+/* Accessibility Improvements */
+.sla-filter-multiselect .p-multiselect:focus {
+  outline: 2px solid var(--primary-color, #2196F3);
+  outline-offset: 2px;
+}
+
+.sla-filter-multiselect .p-multiselect.p-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+

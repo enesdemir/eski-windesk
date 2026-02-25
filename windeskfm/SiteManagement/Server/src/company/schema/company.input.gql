@@ -1,0 +1,17 @@
+input CreateCompanyInput {
+  VKN_TCKN: String
+  commercialTitle: String
+  businessAddress: String
+  taxOffice: String
+  mersisNumber: String
+  chamberRegistrationNumber: String
+  tradeRegistryNumber: String
+  companyType: String
+  phone: String
+  email: String
+  document: [DocumentInput]
+}
+input DocumentInput {
+  name: String
+  url: String
+}

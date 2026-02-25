@@ -1,0 +1,1 @@
+export { MobileNotificationTemplateTable } from "./MobileNotificationTemplateTable";

@@ -1,0 +1,19 @@
+overwrite: true
+schema: './codegen_config/schemas/announcement.general.graphql'
+documents: 'src/graphql/**/announcement/!(*.d).general.{ts,tsx}'
+generates:
+  src/graphql/types/announcement.generalTypes.d.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+  src/graphql:
+    preset: near-operation-file
+    presetConfig:
+      extension: .hooks.tsx
+      baseTypesPath: types/announcement.generalTypes.d.ts
+    plugins:
+      - typescript-react-apollo
+    config:
+      importOperationTypesFrom: Types
+
+

@@ -1,0 +1,5 @@
+/* styles.css or your component's CSS file */
+.textarea-custom-style {
+  overflow-y: auto !important;
+  /* Add any other styles you need */
+}

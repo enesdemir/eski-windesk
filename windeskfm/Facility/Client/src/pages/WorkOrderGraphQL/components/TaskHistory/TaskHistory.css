@@ -1,0 +1,147 @@
+/* TaskHistory.css */
+
+.task-history-container {
+  /* Eğer bu container'ın padding'i varsa ve tarihi engelliyorsa,
+       sol padding'i sıfırlayın veya sadece Timeline için ayarlayın */
+  /* padding-left: 0; */ /* İhtiyaca göre */
+}
+
+.task-history-container .p-timeline.customized-timeline {
+  padding-left: 0;
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 700px; /* Veya istediğiniz genişlik */
+}
+
+/* Sol hizalı modda ('align="left"') */
+.customized-timeline.p-timeline-left .p-timeline-event {
+  /* Ana olay satırının iç düzenini flex yapalım (genellikle zaten öyledir ama garantiye alalım) */
+  /* display: flex; */ /* Genellikle gerekmez, PrimeReact halleder */
+  /* align-items: flex-start; */ /* İçerikleri dikeyde yukarı hizala */
+}
+
+/* --- GENİŞLİK AYARLARI --- */
+
+/* Tarih Alanı (Opposite) */
+.customized-timeline.p-timeline-left .p-timeline-event .p-timeline-event-opposite {
+  /* Küçültmek için: */
+  flex-basis: 8rem; /* Tarih için başlangıç genişliği (örn: 100px). Ayarlayın. */
+  flex-grow: 0; /* Genişlemesini engelle */
+  flex-shrink: 0; /* Daralmasını da engelle (veya 1 yapıp daralmasına izin ver) */
+  /* max-width: 120px; */ /* Alternatif olarak max-width kullanabilirsiniz */
+
+  /* Metin sola yaslı kalsın */
+  text-align: left;
+  padding-left: 0; /* En sola yaslama için (önceki adımdan) */
+
+  /* Tarih ile çizgi arasındaki boşluk */
+  margin-right: 1.5rem; /* Ayarlayın */
+
+  /* Çok uzun tarihlerde taşmayı engellemek için (Opsiyonel) */
+  /* overflow: hidden; */
+  /* text-overflow: ellipsis; */
+  /* white-space: nowrap; */
+}
+
+/* İçerik Alanı (Content) */
+.customized-timeline.p-timeline-left .p-timeline-event .p-timeline-event-content {
+  /* Büyütmek için: */
+  flex-grow: 1; /* Kalan tüm boş alanı kaplamasına izin ver */
+  flex-basis: 0; /* Başlangıç genişliğini 0'a yakın tutarak grow'un etkisini artırır */
+  /* Veya flex: 1; kısayolunu kullanabilirsiniz (grow: 1, shrink: 1, basis: 0%) */
+  /* flex: 1; */
+
+  /* Çizgiden sonraki boşluk */
+  margin-left: 1rem; /* Ayarlayın */
+  padding-bottom: 0.5rem; /* Dikey boşluk */
+
+  /* İçeriğin minimum genişliği olmasını sağlayabilirsiniz (Opsiyonel) */
+  /* min-width: 150px; */
+}
+
+/* Ayırıcı/Marker Alanı (Separator) - Genellikle dokunmaya gerek yok */
+.customized-timeline.p-timeline-left .p-timeline-event .p-timeline-event-separator {
+  /* flex-grow: 0; */
+  /* flex-shrink: 0; */
+  /* Gerekirse pozisyonunu ayarlamak için margin kullanılabilir */
+}
+
+/* Ortadaki özel işaretçi stilleri */
+.custom-marker {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border-radius: 50%;
+  z-index: 1; /* Çizginin üzerinde kalması için */
+}
+
+/* Zaman çizgisinin çizgisini ve olaylar arası boşluğu ayarlama */
+.customized-timeline .p-timeline-event-separator {
+  /* background-color: #dee2e6; */ /* Çizgi rengi */
+}
+
+.customized-timeline .p-timeline-event {
+  min-height: 3rem; /* Olaylar arası minimum yükseklik */
+}
+
+/* Tarih metninin stili */
+.p-text-secondary {
+  color: #6c757d !important; /* PrimeReact'in ikincil rengi */
+}
+
+.custom-marker {
+  /* display: flex; */ /* Zaten vardı */
+  width: 1.8rem; /* Biraz küçültebilirsiniz */
+  height: 1.8rem; /* Biraz küçültebilirsiniz */
+  /* align-items: center; */ /* Zaten vardı */
+  /* justify-content: center; */ /* Zaten vardı */
+  /* ... diğer marker stilleri ... */
+}
+
+/* İkonların boyutu */
+.custom-marker i {
+  font-size: 0.9rem;
+}
+
+/* --- Timeline İÇİNDEKİ Card Stillerini Sıfırlama --- */
+
+/* Timeline content alanı içindeki p-card elementini hedefle */
+.customized-timeline .p-timeline-event-content .p-card {
+  border: none !important; /* Card kenarlığını kaldır */
+  box-shadow: none !important; /* Card gölgesini kaldır */
+
+  /* Card'ın kendi iç padding'ini de sıfırlamak isteyebilirsiniz,
+       böylece içerik doğrudan content alanına yerleşir */
+  padding: 0 !important;
+
+  /* Card'ın arkaplanını transparan yapabilirsiniz,
+       böylece Timeline'ın arkaplanı görünür */
+  background-color: transparent !important;
+
+  /* Card'ın content alanının tamamını kapladığından emin ol */
+  width: 100%;
+}
+
+/* Card'ın body kısmındaki varsayılan padding'i de kaldırın */
+.customized-timeline .p-timeline-event-content .p-card .p-card-body {
+  padding: 0 !important;
+}
+
+/* Card'ın content kısmındaki padding'i kaldırın (genellikle body yeterlidir) */
+.customized-timeline .p-timeline-event-content .p-card .p-card-content {
+  padding: 0 !important;
+  /* Sadece metin için hafif bir üst/alt padding isterseniz buraya ekleyebilirsiniz */
+  /* padding-top: 0.25rem; */
+  /* padding-bottom: 0.25rem; */
+}
+
+/* İsteğe bağlı: Card başlığının stilini ayarlayabilirsiniz */
+.customized-timeline .p-timeline-event-content .p-card .p-card-title {
+  /* padding: 0; */ /* Başlık padding'ini sıfırla */
+  margin-bottom: 0.25rem; /* Başlık altındaki boşluğu ayarla (veya 0 yap) */
+  font-size: 1rem; /* Başlık font boyutunu ayarla */
+  /* font-weight: normal; */ /* Daha az vurgulu bir başlık için */
+}

@@ -1,0 +1,129 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+input AddIntegrationToAnnouncementInput {
+  id: String!
+  integrationIDs: [String]!
+}
+
+type Announcement {
+  id: Int
+  labels: [String!]
+  title: String
+  description: String
+  startDate: String
+  endDate: String
+  announcementMain: [AnnouncementMain!]!
+  announcementIntegration: [AnnouncementIntegration!]!
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: String
+  isDeleted: Boolean
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  updatedAt: String
+  canDisplay: Boolean
+  announcementStatus: String
+  transactionId: String
+}
+
+type AnnouncementIntegration {
+  id: Int
+  isDeleted: Boolean!
+  labels: [String!]
+  isActive: Boolean
+  description: String
+  trId: String
+  createdAt: String
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  type: String
+  updatedAt: String
+  canDisplay: Boolean
+  createAnnouncementWintegrationUrl: String!
+  updateAnnouncementWintegrationUrl: String!
+  announcementIntegrationMain: [AnnouncementIntegrationMain!]!
+  announcement: [Announcement!]!
+  transactionId: String
+}
+
+type AnnouncementIntegrationMain {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]
+  announcementIntegration: [AnnouncementIntegration!]!
+}
+
+type AnnouncementMain {
+  id: Int
+  isDeleted: Boolean!
+  realm: String!
+  labels: [String!]!
+  announcement: [Announcement!]!
+}
+
+input CreateAnnouncementInput {
+  title: String!
+  description: String!
+  startDate: String!
+  endDate: String!
+  announcementStatus: String
+}
+
+input CreateAnnouncementIntegrationInput {
+  type: String
+  createAnnouncementWintegrationUrl: String
+  updateAnnouncementWintegrationUrl: String
+  description: String
+}
+
+type Mutation {
+  createAnnouncement(createAnnouncementInput: CreateAnnouncementInput!): [Announcement!]!
+  updateAnnouncement(updateAnnouncementInput: UpdateAnnouncementInput!): [Announcement!]!
+  createAnnouncementIntegration(createAnnouncementIntegrationInput: CreateAnnouncementIntegrationInput!): [AnnouncementIntegration!]!
+  updateAnnouncementIntegration(updateAnnouncementIntegrationInput: UpdateAnnouncementIntegrationInput!): [AnnouncementIntegration!]!
+  addIntegrationToAnnouncement(addIntegrationToAnnouncementInput: AddIntegrationToAnnouncementInput!): [Announcement!]!
+}
+
+type Query {
+  test: [AnnouncementMain!]
+}
+
+input UpdateAnnouncementInput {
+  id: String
+  payload: UpdateAnnouncementPayload
+}
+
+input UpdateAnnouncementIntegrationDto {
+  type: String
+  createAnnouncementWintegrationUrl: String
+  updateAnnouncementWintegrationUrl: String
+  description: String
+}
+
+input UpdateAnnouncementIntegrationInput {
+  id: String
+  payload: UpdateAnnouncementIntegrationDto
+}
+
+input UpdateAnnouncementPayload {
+  title: String
+  description: String
+  startDate: String
+  endDate: String
+  announcementStatus: String
+  updateAnnouncementTypeEnum: UpdateAnnouncementTypeEnum!
+}
+
+enum UpdateAnnouncementTypeEnum {
+  UPDATE
+  DELETE
+}
+

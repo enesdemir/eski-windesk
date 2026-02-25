@@ -1,0 +1,21 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNumber, IsOptional, Max, Min } from 'class-validator';
+import { i18nValidationMessageEnum, IsStringWithI18nMessage, LengthWithI18nMessage } from '@signumtte/ifmcommon';
+import { IsNotEmptyWithI18nMessage } from '@signumtte/ifmcommon';
+
+export class SystemComponentRelationDto {
+  @ApiProperty()
+  @IsNotEmptyWithI18nMessage(i18nValidationMessageEnum.NOT_FOUND)
+  @IsStringWithI18nMessage(i18nValidationMessageEnum.IS_STRING)
+  system_key: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNotEmptyWithI18nMessage(i18nValidationMessageEnum.NOT_FOUND)
+  component_keys?: string[];
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNotEmptyWithI18nMessage(i18nValidationMessageEnum.NOT_FOUND)
+  type_keys?: string[];
+}

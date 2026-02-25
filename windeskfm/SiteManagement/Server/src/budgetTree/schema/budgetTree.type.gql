@@ -1,0 +1,11 @@
+type CreateBudgetTreeResponse {
+  data: CreateBudgetTreeInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreateBudgetTreeInputResponse {
+  name: String
+  autoCode: String
+}

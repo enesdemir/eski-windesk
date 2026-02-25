@@ -1,0 +1,1 @@
+export { SpareTable } from "./SpareTable";

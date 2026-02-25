@@ -1,0 +1,56 @@
+/*import React, { Suspense } from 'react';
+import { render, screen } from '@testing-library/react';
+import App from '../App';
+import { Provider } from 'react-redux';
+import configureStore from 'redux-mock-store';
+import { HelmetProvider } from "react-helmet-async";
+import ScrollToTop from '../components/ScrollToTop';
+import { GQLProvider } from '../graphql';
+import Router from '../routes';
+import { BrowserRouter } from 'react-router-dom';
+
+const initialState = {
+  auth: {
+    auth: {
+      id: 'id'
+    }
+  }
+  ,
+  language: {
+    languages: 'en'
+  },
+  pinnedWorkSpaces: {
+    items: []
+  }, workSpaceTreeData: {
+    items: 
+      {
+        _id: {
+          low: ''
+        }
+      }
+    
+  }
+};
+const mockStore = configureStore();
+let store;
+
+test('renders learn react link', () => {
+  store = mockStore(initialState);
+
+  const view = render(
+    <HelmetProvider>
+      <Provider store={store}>
+        <BrowserRouter>
+          <GQLProvider>
+            <ScrollToTop />
+            <Suspense fallback={null}>
+              <Router />
+            </Suspense>
+          </GQLProvider>
+        </BrowserRouter>
+      </Provider>
+    </HelmetProvider>
+  );
+  expect(view).toBeDefined();
+});
+*/

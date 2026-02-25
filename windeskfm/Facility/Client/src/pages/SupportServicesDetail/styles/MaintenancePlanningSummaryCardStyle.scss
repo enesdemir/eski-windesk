@@ -1,0 +1,97 @@
+@import "../../../values/colors.scss";
+
+.label {
+  font-family:
+    "Nunito",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+  font-size: 1rem;
+  // color: #495057;
+  // background: #ffffff;
+  padding: 0.5rem 0.5rem;
+  border: 1px solid #ced4da;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 4px;
+}
+
+.header {
+  // color: var(--bluegray_800-37404C, #37404c);
+  font-family: Inter;
+  font-size: 1.28571rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.42857rem; /* 111.111% */
+}
+
+.label-header {
+  // color: var(--bluegray_800-37404C, #37404c);
+  font-family: Inter;
+  font-size: 0.78571rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.01571rem;
+}
+
+.status-container-active {
+  display: flex;
+  width: 5.23579rem;
+  height: 2.71429rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 1.25rem;
+
+  border-radius: 0.42857rem;
+  // background: $successDark;
+}
+
+.status-container-passive {
+  display: flex;
+  width: 5.23579rem;
+  height: 2.71429rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  // width: 5.23579rem;
+  // height: 2.71429rem;
+  // flex-shrink: 0;
+
+  border-radius: 0.42857rem;
+  border: 1px solid #9fa9b7;
+  background: $secondaryLight;
+}
+
+.active {
+  // color: $white;
+  font-family: Inter;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5rem; /* 150% */
+}
+
+.passive {
+  // color: $white;
+  font-family: Inter;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5rem; /* 150% */
+}

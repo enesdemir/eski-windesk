@@ -1,0 +1,6 @@
+.my-prperties-divider{
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, rgba(33, 150, 243, 0) 50%);
+
+
+}

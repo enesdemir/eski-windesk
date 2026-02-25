@@ -1,0 +1,18 @@
+scalar JSON
+
+# input EmployeeInput {
+
+#   employeePropsInput: EmployeePropsInput
+# }
+
+# input EmployeePropsInput {
+  
+#   name:String
+#   description:String
+#   tag: [String]
+#   pid: String
+#   pidOrder: Float
+#   employeeCategoryStr: String!
+ 
+
+# }

@@ -1,0 +1,5 @@
+
+  type Query {
+  getUserAssigneeTaskStates (taskType: String, userId: String): Ids
+  getUserGroupTaskStates    (taskType: String): Ids
+}

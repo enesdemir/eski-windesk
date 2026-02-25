@@ -1,0 +1,36 @@
+{
+  "name": "ifm",
+  "version": "1.0.0",
+  "scripts": {
+    "get-env": "gulp",
+    "set-env": "gulp write",
+    "prepare": "husky install",
+    "migration:generate": "node generate-migration.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winnext/IFM.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/winnext/IFM/issues"
+  },
+  "homepage": "https://github.com/winnext/IFM#readme",
+  "dependencies": {
+    "@superset-ui/embedded-sdk": "^0.1.0-alpha.10",
+    "bull": "^4.11.4",
+    "concurrently": "^8.2.0",
+    "lodash.debounce": "^4.0.8",
+    "node-fetch": "^3.3.2",
+    "react-lottie": "^1.2.4"
+  },
+  "devDependencies": {
+    "axios": "^1.7.4",
+    "gulp": "^5.0.0",
+    "gulp-shell": "^0.8.0",
+    "husky": "^9.1.6",
+    "inquirer": "^10.1.8",
+    "sass": "^1.49.9"
+  }
+}

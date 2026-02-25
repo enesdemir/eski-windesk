@@ -1,0 +1,648 @@
+scalar JSON
+
+type JWT {
+  roles: [String]
+}
+
+scalar JSON
+
+type Site {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  managementTitle: String
+  taxOffice: String
+  taxNumber: String
+  ownerShipStartDate: String
+  transferDate: String
+  country: String
+  city: String
+  cityCode: String
+  district: String
+  districtCode: String
+  neighborhood: String
+  avenue: String
+  street: String
+  postalCode: String
+  doorNumber: String
+  emails: [String]
+  phoneNumbers: [String]
+  contractorCompany: String
+  siteBankNumber: Int
+  Address: [Address]
+  BankAccount: [BankAccount]
+  workSpace: [VirtualWorkSpace]
+  space: [VirtualSpace]
+  SiteSubscription: [SiteSubscription]
+  FinanceSetting: [FinanceSetting]
+  HumanResourcesSetting: [HumanResourcesSetting]
+  Transaction: [Transaction]
+  SiteBusinessInformation: [SiteBusinessInformation]
+  Document: [Document]
+  SigningAuthorities: SigningAuthorities
+  CentralPersonnelAuthorities: CentralPersonnelAuthorities
+  BoardMembers: BoardMembers
+  SitePersonnel: SitePersonnel
+  BudgetTree: [BudgetTree]
+  Budget: [Budget]
+  Announcement: [Announcement]
+  LimeSurvey: [LimeSurvey]
+}
+
+type Address {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  country: String
+  city: String
+  district: String
+  neighborhood: String
+  avenue: String
+  street: String
+  postalCode: String
+  doorNumber: String
+  adaParsel: [String]
+  Site: [Site]
+}
+
+type BankAccount {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  accountName: String
+  accountNumber: String
+  iban: String
+  bankName: String
+  branchCity: String
+  branchName: String
+  branchCode: String
+  openingDate: String
+  closingDate: String
+  faxAddress: String
+  posType: String
+  transactionFee: String
+  blockedDays: String
+  merchantNumber: String
+  BankAccountType: [BankAccountType]
+  Site: [Site]
+  Company: [Company]
+}
+
+type BankAccountType {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  description: String
+  BankAccount: [BankAccount]
+}
+
+type SubscriptionFile {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  fileName: String
+  fileSize: Int
+  fileType: String
+  fileUrl: String
+  uploadDate: LocalDateTime
+  SiteSubscription: SiteSubscription
+}
+
+type SiteSubscription {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  type: String
+  institution: String
+  subscriptionOwner: String
+  block: String
+  description: String
+  operationNumber: String
+  customerNumber: String
+  contractNumber: String
+  installationNumber: String
+  invoiceNumber: String
+  subscriberNumber: String
+  subscriptionStartDate: LocalDateTime
+  subscriptionEndDate: LocalDateTime
+  automaticPaymentBankAccount: String
+  files: [SubscriptionFile]
+  VirtualBuilding: VirtualBuilding
+  Site: [Site]
+  Document: [Document]
+}
+
+type VirtualBuilding {
+  referenceId: String
+  SiteSubscription: [SiteSubscription]
+}
+
+type VirtualSpace {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  code: String
+  name: String
+  description: String
+  key: String
+  category: String
+  netArea: Float
+  architecturalCode: String
+  architecturalName: String
+  referenceId: String
+  Site: Site
+  Period: [Period]
+  Debt: [Debt]
+}
+
+type VirtualWorkSpace {
+  uid: ID
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  Site: Site
+}
+
+type FinanceSetting {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  contractStartDate: String
+  contractEndDate: String
+  onlineTaxUserName: String
+  onlineTaxPassword: String
+  withholdingTaxStatus: String
+  eyLogoServiceCustomerCode: String
+  eyLogoDebtCustomerCode: String
+  cizgiSiteId: String
+  Site: [Site]
+}
+
+type HumanResourcesSetting {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  sgkUserName: String
+  sgkPassword: String
+  ssgmRegistrationNo: String
+  bordroPlusCompanyCode: String
+  Site: [Site]
+}
+
+type Transaction {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  advanceClosingDuration: Int
+  transferDate: String
+  logoId: String
+  sitePersonnelTransactionLimit: Int
+  siteBankNumber: String
+  cashRegister: Boolean
+  paymentManagement: Boolean
+  dailyBankDebtData: Boolean
+  expenseApprovalProcess: Boolean
+  defaultSalaryBankAccount: BankAccount
+  paymentBankAccount: BankAccount
+  Site: Site
+}
+
+enum ManagementTypeEnum {
+  TOKI
+  EMLAK_KONUT
+  OZEL_SITE
+  BOGAZICI_DEVIR
+  LOCAL_ADMINISTRATION
+  MINISTRY_OF_ENVIRONMENT
+  EMLAK_PLANLAMA
+  AFAD
+}
+
+enum ManagementRegionEnum {
+  MEDITERRANEAN
+  EASTERN_ANATOLIA
+  AEGEAN
+  SOUTHEASTERN_ANATOLIA
+  CENTRAL_ANATOLIA
+  BLACK_SEA
+  MARMARA
+}
+
+enum HeatingMethodEnum {
+  NATURAL_GAS
+  COAL_HEATING
+  INDIVIDUAL_COMBI_BOILER
+}
+
+type SiteBusinessInformation {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  managementType: ManagementTypeEnum
+  managementRegion: ManagementRegionEnum
+  heatingMethod: HeatingMethodEnum
+  managerId: String
+  responsiblePersonnelId: String
+  meterReadingCompany: String
+  securityCompany: String
+  elevatorMaintenanceCompany: String
+  legalOffice: String
+  besCompany: String
+  responsiblePersonnel: String
+  siteManager: String
+  firstKeyDeliveryDate: LocalDateTime
+  landscapeArea: Float
+  Site: Site
+  VirtualEmployeeManager: [VirtualEmployeeUser]
+  VirtualEmployeeResponsible: [VirtualEmployeeUser]
+}
+
+type SigningAuthorities {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  authorities: [String]
+  VirtualEmployeeUsers: [VirtualEmployeeUser]
+  Site: Site
+}
+
+type CentralPersonnelAuthorities {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  VirtualEmployeeUsers: [VirtualEmployeeUser]
+  Site: Site
+}
+
+type BoardMembers {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  VirtualEmployeeUsers: [VirtualEmployeeUser]
+  Site: Site
+}
+
+type SitePersonnel {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  VirtualEmployeeUsers: [VirtualEmployeeUser]
+  Site: Site
+}
+
+type VirtualEmployeeUser {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  referenceId: String
+  name: String
+  firstName: String
+  lastName: String
+  email: String
+  tag: String
+  phone: String
+  SigningAuthorities: [SigningAuthorities]
+  CentralPersonnelAuthorities: [CentralPersonnelAuthorities]
+  BoardMembers: [BoardMembers]
+  SitePersonnel: [SitePersonnel]
+}
+
+type Document {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  description: String
+  type: String
+  url: String
+  fileName: String
+  uploadedBy: String
+  Site: Site
+  Budget: [Budget]
+  AccrualBudget: [Budget]
+  SiteSubscription: SiteSubscription
+  Announcement: [Announcement]
+  Company: [Company]
+}
+
+type Period {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  subNo: String
+  periodType: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  space: VirtualSpace
+  Person: [Person]
+  Debt: [Debt]
+}
+
+type Person {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  TCKN: String
+  firstName: String
+  lastName: String
+  phone: String
+  email: String
+  personType: String
+  emergencyContactFirstName: String
+  emergencyContactLastName: String
+  emergencyContactRelation: String
+  emergencyContactProfession: String
+  emergencyContactPhone: String
+  residentialAddress: String
+  notificationAddress: String
+  province: String
+  district: String
+  gender: String
+  placeOfBirth: String
+  dateOfBirth: LocalDateTime
+  bloodType: String
+  IBAN: String
+  education: String
+  profession: String
+  passportNo: String
+  period: Period
+  user: VirtualUser
+}
+
+type VirtualUser {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  userUid: String
+  userReferenceId: String
+  TCKN: String
+  firstName: String
+  lastName: String
+  phone: String
+  email: String
+  person: Person
+}
+
+type Debt {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  amount: Float
+  dueDate: LocalDateTime
+  term: String
+  Space: [VirtualSpace]
+  Period: [Period]
+}
+
+type BudgetTree {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  autoCode: String
+  typeNo: String
+  typeName: String
+  Site: Site
+  BudgetMain: [BudgetMain]
+}
+
+type BudgetMain {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  autoCode: String
+  category: String
+  BudgetSub: [BudgetSub]
+  BudgetTree: [BudgetTree]
+}
+
+type BudgetSub {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  autoCode: String
+  formCode: String
+  category: String
+  BudgetMain: [BudgetMain]
+}
+
+type Budget {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  type: String
+  name: String
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  Document: [Document]
+  AccrualDocument: [Document]
+  buildingUid: String
+  accrualType: String
+  coalBurningStartDate: LocalDateTime
+  coalBurningEndDate: LocalDateTime
+  excludedResidentialGroups: [String]
+  Site: [Site]
+  Expense: [Expense]
+  revolvingBudget: Boolean
+  totalBreakdownRepairCost: Float
+  status: String
+}
+
+type LimeSurvey {
+  gsid: String
+  sid: String
+  active: String
+  startDate: LocalDateTime
+  expires: LocalDateTime
+  surveyls_title: String
+  url: String
+  Site: [Site]
+}
+
+type Expense {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  mainCategory: String
+  category: String
+  budgetSubUid: String
+  totalCost: Float
+  amount: Float
+  unitPrice: Float
+  dueDate: LocalDateTime
+  priceIncreaseRate: Float
+  commonAreaTotalPower: Float
+  dailyPowerConsumption: Float
+  description: String
+  numberOfCaretakerApartments: Int
+  vacantCaretakerApartments: Int
+  vacantCaretakerApartmentConsumptionPercentage: Float
+  monthsForFuelUsage: [String]
+  estimatedFuelCost: Float
+  scheduledDay: Int
+  totalLandscapeArea: Float
+  estimatedFuelConsumption: Float
+  numberofApartments: Int
+  pestControlAndLandscapingMaintenance: Float
+  waterRequirementforLandscapeArea: Float
+  calculationRate: Float
+  numberofBlocks: Int
+  estimatedWaterConsumptionLimit: Float
+  costType: String
+  amountIncludingVAT: Float
+  usageLimit: Float
+  Budget: [Budget]
+}
+
+type Announcement {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  type: String
+  title: String
+  content: String
+  link: String
+  Document: [Document]
+  Site: [Site]
+}
+
+type Company {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  VKN_TCKN: String
+  commercialTitle: String
+  businessAddress: String
+  taxOffice: String
+  mersisNumber: String
+  chamberRegistrationNumber: String
+  tradeRegistryNumber: String
+  companyType: String
+  phone: String
+  email: String
+  Document: [Document]
+  BankAccount: [BankAccount]
+  CompanyContactPerson: [CompanyContactPerson]
+}
+
+type CompanyContactPerson {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  jobTitle: String
+  firstName: String
+  lastName: String
+  email: String
+  phone: String
+  Company: [Company]
+}
+
+type Equation {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  name: String
+  equation: String
+  isCanceled: Boolean
+  isActive: Boolean
+  minMaxMap: String
+  tanent: String
+  formulaType: String
+}

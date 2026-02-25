@@ -1,0 +1,17 @@
+input CreateDebtInput {
+  amount: Float
+  dueDate: LocalDateTime
+  term: String
+  spaceUid: String
+}
+
+input AccrualInput {
+  operationMethod: String
+  totalAmount: Float
+  siteUid: String
+  dueDate: LocalDateTime
+  budgetUid: String
+}
+input AccrualPDFInput {
+  data: [AccrualInput]
+}

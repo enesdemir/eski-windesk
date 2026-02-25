@@ -1,0 +1,14 @@
+{
+    "url": "http://localhost:5173/my-work-list",
+    "taskType": "Fault",
+    "taskDescription": "Fault Task Create xxasbdxjas ",
+    "assignee": "atameruser1",
+    "component":"Access Point1",
+    "category": "BMS",
+    "priority": "Medium",
+    "requestedType": 3,
+    "appointmentDate": "08/08/24",
+    "additionalDescription": "Fault Task Create Cypress Test Description for other user",
+    "postUrl": "http://localhost:3015/task"
+  }
+  

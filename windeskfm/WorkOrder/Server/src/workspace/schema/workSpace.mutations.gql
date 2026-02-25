@@ -1,0 +1,11 @@
+scalar JSON
+
+input SetDefaultLocationInput {
+    isDefaultLocation: Boolean!
+    spaceId: String
+}
+
+type Mutation {
+    deleteSubSlaApproverRelations(id: String!): String
+    setDefaultLocation(setDefaultLocationInput: SetDefaultLocationInput!): Boolean
+}

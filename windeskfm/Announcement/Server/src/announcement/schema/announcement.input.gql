@@ -1,0 +1,50 @@
+input CreateAnnouncementInput {
+  title: String!
+  description: String!
+  startDate: String!
+  endDate: String!
+  announcementStatus:String
+}
+
+input AddIntegrationToAnnouncementInput {
+  id: String!
+  integrationIDs:[String]!
+}
+
+input CreateAnnouncementIntegrationInput {
+type:String
+createAnnouncementWintegrationUrl:String
+updateAnnouncementWintegrationUrl:String
+description:String
+}
+
+input UpdateAnnouncementIntegrationDto{
+type:String
+createAnnouncementWintegrationUrl:String
+updateAnnouncementWintegrationUrl:String
+description:String
+}
+
+
+input UpdateAnnouncementIntegrationInput {
+id:String
+payload: UpdateAnnouncementIntegrationDto
+}
+
+
+input UpdateAnnouncementPayload {
+  title: String
+  description: String
+  startDate: String
+  endDate: String
+  announcementStatus:String
+  updateAnnouncementTypeEnum:UpdateAnnouncementTypeEnum!
+}
+
+
+input UpdateAnnouncementInput {
+  id: String
+  payload: UpdateAnnouncementPayload
+}
+
+

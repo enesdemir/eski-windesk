@@ -1,0 +1,333 @@
+type ApplicationGroup {
+  
+  labels: [String] 
+  applicationGroupsParentOf: [ApplicationGroups!]!
+    @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  hasMemberUsers: [User!]! @relationship(type: "HAS_MEMBER", direction: OUT, properties: "HasMemberProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+}
+
+type ApplicationGroups {
+  
+  labels: [String] 
+  canCopied: Boolean!
+  canDelete: Boolean!
+  groupsParentOf: [Groups!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  parentOfApplicationGroups: [ApplicationGroup!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+}
+
+type CronJobs {
+  
+  labels: [String] 
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  infrasParentOf: [Infra!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  realm: String!
+  rootsParentOf: [Root!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type FolderGroup {
+  
+  labels: [String] 
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  folderGroupsParentOf: [FolderGroups!]!
+    @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+}
+
+type FolderGroups {
+  
+  labels: [String] 
+  canCopied: Boolean!
+  canDelete: Boolean!
+  groupsParentOf: [Groups!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  name: String!
+  parentOfFolderGroups: [FolderGroup!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+}
+
+type Groups {
+  
+  labels: [String] 
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  infrasParentOf: [Infra!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  parentOfApplicationGroups: [ApplicationGroups!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfFolderGroups: [FolderGroups!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfProjectGroups: [ProjectGroups!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfWorkSpaceGroups: [WorkSpaceGroups!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+  rootsParentOf: [Root!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  tag: [String]
+  updatedAt: DateTime
+}
+
+interface HasMemberProperties @relationshipProperties {
+  isDeleted: Boolean!
+}
+
+interface HasVirtualRelationProperties @relationshipProperties {
+  isDeleted: Boolean!
+}
+
+type Infra {
+  
+  labels: [String] 
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  name: String!
+  parentOfCronJobs: [CronJobs!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfGroups: [Groups!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfUsers: [Users!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+}
+
+type Inventory {
+  
+  labels: [String] 
+  hasVirtualRelationSpares: [Spare!]!
+    @relationship(type: "HAS_VIRTUAL_RELATION", direction: OUT, properties: "HasVirtualRelationProperties")
+  hasVirtualRelationResources: [Resource!]! @relationship(type: "HAS_VIRTUAL_RELATION", direction: OUT, properties: "HasVirtualRelationProperties")
+  isDeleted: Boolean!
+  name: String!
+  storedInSpares: [Spare!]! @relationship(type: "STORED_IN", direction: OUT, properties: "StoredInProperties")
+  storedInResources: [Resource!]! @relationship(type: "STORED_IN", direction: OUT, properties: "StoredInProperties")
+	storedInMaterials: [Material!]! @relationship(type: "STORED_IN", direction: OUT, properties: "StoredInProperties")
+}
+
+interface ParentOfProperties @relationshipProperties {
+  isDeleted: Boolean
+}
+
+type ProjectGroups {
+  
+  labels: [String] 
+  canCopied: Boolean!
+  canDelete: Boolean!
+  groupsParentOf: [Groups!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  realm: String!
+}
+
+type Root {
+  
+  labels: [String] 
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  owner: String!
+  parentOfCronJobs: [CronJobs!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfGroups: [Groups!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  parentOfUsers: [Users!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Spare @node(additionalLabels: ["Virtual"]) {
+  
+  labels: [String] 
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  category: String!
+  className: String!
+  count: Float!
+  createdAt: DateTime!
+  creatorId: String!
+  deletorId: String!
+  description: String!
+  externalNode: Boolean!
+  inventoriesHasVirtualRelation: [Inventory!]!
+    @relationship(type: "HAS_VIRTUAL_RELATION", direction: IN, properties: "HasVirtualRelationProperties")
+  inventoriesStoredIn: [Inventory!]! @relationship(type: "STORED_IN", direction: IN, properties: "StoredInProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  measurementUnit: String!
+  name: String!
+  partNumber: String!
+  referenceId: Float!
+  referenceLabel: [String]!
+  setNumber: String!
+  structureName: String!
+  supplier: String!
+  tag: [String]
+  tagNumber: String!
+  trId: String!
+  type: Float!
+  updatedAt: DateTime
+}
+
+interface StoredInProperties @relationshipProperties {
+  isDeleted: Boolean!
+  updatedAt: DateTime
+  amount: Float
+}
+
+type User {
+  
+  labels: [String] 
+  applicationGroupsHasMember: [ApplicationGroup!]!
+    @relationship(type: "HAS_MEMBER", direction: IN, properties: "HasMemberProperties")
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  dateFormat: String!
+  email: String!
+  firstName: String!
+  hasVirtualRelationVirtuals: [Virtual!]!
+    @relationship(type: "HAS_VIRTUAL_RELATION", direction: OUT, properties: "HasVirtualRelationProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  language: String!
+  lastName: String!
+  referenceId: String!
+  timeZone: String!
+  username: String!
+  usersParentOf: [Users!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  inventory: [Inventory!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  warehouseOfficerVirtuals: [Virtual!]!
+    @relationship(type: "WAREHOUSE_OFFICER", direction: OUT, properties: "WarehouseOfficerProperties")
+  workSpaceGroupsHasMember: [WorkSpaceGroup!]!
+    @relationship(type: "HAS_MEMBER", direction: IN, properties: "HasMemberProperties")
+
+  requestTypes: [VirtualRequestType!]! @relationship(type: "REQUEST_TYPE_BY", direction: OUT, properties: "ParentOfProperties")
+  workSpaces: [VirtualWorkSpace!]! @relationship(type: "ASSIGNED_WORKSPACE", direction: OUT, properties: "ParentOfProperties")  
+}
+
+type Users {
+  
+  labels: [String] 
+  canCopied: Boolean
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  infrasParentOf: [Infra!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean
+  key: String
+  name: String!
+  owner: String
+  parentOfUsers: [User!]! @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+  rootsParentOf: [Root!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type Virtual @node(additionalLabels: ["WareHouse"]) {
+  
+  labels: [String] 
+  canDelete: Boolean!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: Float!
+  referenceLabel: [String]!
+  trId: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  usersHasVirtualRelation: [User!]!
+    @relationship(type: "HAS_VIRTUAL_RELATION", direction: IN, properties: "HasVirtualRelationProperties")
+  usersWarehouseOfficer: [User!]!
+    @relationship(type: "WAREHOUSE_OFFICER", direction: IN, properties: "WarehouseOfficerProperties")
+  virtualNodeLabels: [String]!
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+interface WarehouseOfficerProperties @relationshipProperties {
+  isDeleted: Boolean!
+}
+
+type WorkSpaceGroup {
+  
+  labels: [String] 
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  hasMemberUsers: [User!]! @relationship(type: "HAS_MEMBER", direction: OUT, properties: "HasMemberProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  workSpaceGroupsParentOf: [WorkSpaceGroups!]!
+    @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+}
+
+type WorkSpaceGroups {
+  
+  labels: [String] 
+  canCopied: Boolean!
+  canDelete: Boolean!
+  groupsParentOf: [Groups!]! @relationship(type: "PARENT_OF", direction: IN, properties: "ParentOfProperties")
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  parentOfWorkSpaceGroups: [WorkSpaceGroup!]!
+    @relationship(type: "PARENT_OF", direction: OUT, properties: "ParentOfProperties")
+  realm: String!
+}

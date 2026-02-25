@@ -1,0 +1,7 @@
+scalar JSON
+
+type Mutation {
+
+    addRequestTypeToWorkSpaceResources(idCodeArrayInput: IdCodeArrayInput!): WorkSpaceEnvironment
+    deleteRequestTypeFromWorkSpaceResources(idCodeArrayInput: IdCodeArrayInput!): WorkSpaceEnvironment    
+}

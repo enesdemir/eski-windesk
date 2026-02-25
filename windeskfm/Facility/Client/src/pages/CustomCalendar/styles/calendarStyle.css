@@ -1,0 +1,124 @@
+.calendar-toolbar-month-btn{
+    border-bottom-right-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+    border: none !important;
+}
+.calendar-toolbar-month-btn:focus{
+    background-color: #1a252f !important;
+    color: #fff !important;
+    border-color: #1a252f !important;
+}
+
+.calendar-toolbar-month-btn:hover{
+    background-color: #1e2b37 !important;
+    color: #fff !important;
+    border: none !important;
+}
+.calendar-toolbar-week-btn{
+    border-radius: 0px !important;
+    border: none !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+}
+.calendar-toolbar-week-btn:focus{
+    background-color: #1a252f !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.calendar-toolbar-week-btn:hover{
+    background-color: #1e2b37 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.calendar-toolbar-day-btn{
+    border-radius: 0px !important;    border: none !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+
+}
+
+.calendar-toolbar-agenda-btn{
+    border-bottom-left-radius: 0px !important;
+    border-top-left-radius: 0px !important;
+    border: none !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+
+}
+
+.calendar-toolbar-agenda-btn:focus{
+    background-color: #1a252f !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.calendar-toolbar-agenda-btn:hover{
+    background-color: #1e2b37 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.rbc-off-range-bg {
+    background: transparent;
+}
+
+.rbc-today {
+    background: transparent;
+}
+
+.calendar-toolbar-prev-btn{
+    border-bottom-right-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 0.375rem 1rem !important;
+}
+.calendar-toolbar-next-btn{
+    border-bottom-left-radius: 0px !important;
+    border-top-left-radius: 0px !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 0.375rem 1rem !important;
+}
+.calendar-toolbar-today-btn{
+    border-radius: 0px !important;
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.rbc-agenda-view table {
+  border-collapse: collapse !important;
+  border: 1px solid #ddd !important; /* Daha belirgin bir border */
+}
+
+/* Ajanda görünümündeki her hücrenin altına border ekleme */
+.rbc-agenda-view table td,
+.rbc-agenda-view table th {
+  border: 1px solid #ddd !important; /* Dark mode'a uygun gri border */
+  padding: 8px;
+}
+
+/* Ajanda başlıklarının borderını belirginleştirme */
+
+
+/* Ajanda içindeki her satırın borderını belirginleştirme */
+.rbc-agenda-view table tbody tr {
+  border-bottom: 1px solid #ddd !important;
+}
+
+.rbc-show-more {
+    color: gray; 
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .rbc-agenda-event-cell{
+    cursor: pointer;
+  }

@@ -1,0 +1,350 @@
+scalar JSON
+
+input TaskOptionProperties {
+  page: String!
+  limit: String!
+  orderBy: OrderBy
+  orderByColumn: String
+}
+
+enum OrderBy {
+  ASC
+  DESC
+}
+
+input AddNodeToTaskInput {
+  identifier: String
+  variableName: String
+  value: [NodeValue]
+  label: [String]
+}
+
+input NodeValue {
+  id: String
+  amount: Float
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  effortDuration: String
+  effortType: String
+  description: String
+}
+
+input DeleteNodeFromTaskInput {
+  rootId: String
+  rootLabel: [String]
+  variableName: String
+  childId: String
+  childLabel: [String]
+  childOfChildId: String
+  childOfChildLabel: [String]
+  
+  detailId: String
+  
+}
+
+        
+input AddNodeToSubTaskInput {
+  subTaskLabels: [String]
+  subTaskId: Int
+  taskId: Int
+  taskLabel: [String]
+  variableName: String
+  value: [JSON]
+}
+
+input SubTaskMaterialRequestInputIdLabelInput {
+  identifier: String
+  label: [String]
+}
+
+input SubTaskMaterialRequestInputOriginatedByInput {
+  id: String
+  labels: [String]
+}
+
+
+input RequestedSpareOfMaterialIdInput {
+  id: String
+  properties: RequestedSpareOfMaterialIdPropertiesInput
+}
+
+input RequestedSpareOfMaterialIdPropertiesInput {
+  count: Int
+}
+
+input SubTaskMaterialRequestInput {
+  idLabel: SubTaskMaterialRequestInputIdLabelInput!
+  tag: [String]
+  name: String
+  description: String
+  originiatedBy: SubTaskMaterialRequestInputOriginatedByInput
+  templatedBy: [String]
+  requestedSpareOf: [RequestedSpareOfInput]
+}
+
+input SubTaskMaterialRequestInputForResource {
+  idLabel: SubTaskMaterialRequestInputIdLabelInput!
+  tag: [String]
+  name: String
+  description: String
+  originiatedBy: SubTaskMaterialRequestInputOriginatedByInput
+  templatedBy: [String]
+  requestedResourcesOf: [RequestedResourcesOfInput]
+}
+input RequestedResourcesOfInput {
+  id: String
+  label: [String]
+  #amount: String
+  amount: Float
+  materialId: [RequestedResourcesOfMaterialIdInput]
+}
+input RequestedSpareOfInput {
+  id: String
+  label: [String]
+  #amount: String
+  amount: Float
+  materialId: [RequestedSpareOfMaterialIdInput]
+}
+
+input RequestedResourcesOfMaterialIdInput {
+  id: String
+  properties: RequestedResourcesOfMaterialIdPropertiesInput
+}
+
+input RequestedResourcesOfMaterialIdPropertiesInput {
+  count: Int
+}
+
+################################################### REFACTOR  OGM ##########################################################################################################
+input UpdateTaskInput {
+  taskId: String!
+  stateId: String!
+  deliveredTime: String
+  time: String
+
+}
+
+
+
+input CreateTaskInput {
+  auto: Boolean
+  
+  taskPropsInput: TaskPropsInput!
+  createTaskRelationsInCodeInput: CreateTaskRelationsInCodeInput
+  createTaskRelationsInIdInput: CreateTaskRelationsInIdInput
+  createTaskRelationsOutInput: CreateTaskRelationsOutInput
+  createTaskParamsInput: CreateTaskParamsInput
+}
+
+input TaskPropsInput {
+  appointmentDate: LocalDateTime
+  dueDate: LocalDateTime
+  name:String
+  description:String
+  rootCauseDescription: String
+  tag: [String]
+  timeZone: String!
+  isHelpDesk: Boolean
+
+  fromIntegration: Boolean
+  integrationSource: String
+  integrationCode: String
+  integrationTransactionId: String
+  url: String
+  urlType: String
+
+  taskNo: Float
+  taskCode: String
+
+  slaType: SlaTypeEnum
+
+  canceled: Boolean
+  isIdentityCardTask: Boolean
+  
+ 
+}
+input CreateTaskRelationsInCodeInput {
+
+  priority: [String]
+  requestType: [String]
+  woCategory: [String]
+  supportWoCategory: [String]
+  supportType: [String]
+  issueRequestType: [String]
+  additionalSupportRequestType: [String]
+  rootCause: [String]
+  templatedBy: String!
+
+} 
+
+input CreateTaskRelationsInIdInput {
+  originiatedBy: String
+  note: [NoteInput]
+  effort: [EffortInput]
+  depended_on: String
+  sla: String
+  userGroup: String
+
+  callId: String
+  otherCallId: [String]
+  createdBy: [IdLabelInput]
+
+} 
+
+input UserInput {
+  userId  : String
+}
+
+input NoteInput {
+  note: String!
+  noteDate: LocalDateTime!
+  noteUserInput : UserInput
+}
+
+input EffortInput {
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  effortDuration: Float
+  effortType: String 
+  description: String
+  effortUserInput: UserInput 
+}
+
+input CreateTaskRelationsOutInput {
+  createdBy: [IdLabelInput]
+  requestedBy: [IdLabelInput]
+  requestedComponents: [IdLabelInput]
+  requestedSpaces: [IdLabelInput]
+  documents: [IdLabelInput]
+
+  # usedSpareOf: [UsedSpareOfInput]
+  # usedResourcesOf: [UsedResourcesOfInput]
+  requestedSpareOf: [RequestedSpareOfInput]
+  requestedResourcesOf: [RequestedResourcesOfInput]
+  # deliveredSpareOf: [DeliveredSpareOfInput]
+  # deliveredResourcesOf: [DeliveredResourcesOfInput]
+
+  referenceId: [IdLabelInput]
+
+      canceledBy: [IdLabelInput]
+
+  
+}
+
+
+
+input RequestedSpareOfInput {
+  id: String
+  label: [String]
+  amount: Float
+  materialInput: MaterialInput
+
+  userInput: UserInput
+}
+input RequestedResourcesOfInput {
+  id: String
+  label: [String]
+  amount: Float
+  materialInput: MaterialInput
+
+  userInput: UserInput
+
+}
+
+input MaterialInput {
+  id: String
+  label: [String]
+}
+
+
+
+# input DeliveredSpareOfInput {
+#   id: String
+#   label: [String]
+
+#   amount: Float
+#   hasApproved: Boolean
+#   wareHouseId: String
+
+#   userInput: UserInput
+# }
+# input DeliveredResourcesOfInput {
+#   id: String
+#   label: [String]
+
+#   amount: Float
+#   hasApproved: Boolean
+#   wareHouseId: String
+
+#   userInput: UserInput
+# }
+
+
+
+# input UsedSpareOfInput {
+#   id: String
+#   label: [String]
+
+#   amount: Float
+#   hasApproved: Boolean
+
+#   userInput: UserInput
+# }
+
+
+# input UsedResourcesOfInput {
+#    id: String
+#   label: [String]
+
+#   amount: Float
+#   hasApproved: Boolean
+
+#   userInput: UserInput
+# }
+
+
+
+
+ input CreateTaskParamsInput {
+
+  isMyWork: Boolean
+  container: ContainerInput
+  isHelpDesk: Boolean
+}
+
+input ContainerInput {
+  containerId: String
+  containerLabel: [String]
+  workSpace: String
+}
+
+input IdLabelInput {
+  id: String
+  label: [String]
+}
+
+
+input RelOutInput {
+   createTaskRelationsOutInput: CreateTaskRelationsOutInput
+   taskTypeRelationOuts: JSON
+}
+#######################################################################################################
+
+############################ DİĞER INPUT lar ##########################################################
+
+
+input ChangeJobInput {
+  jobId: String
+  processType: ProcessTypeEnum
+  date: LocalDateTime
+
+  taskCode: String
+  callId: String
+  processSource: String
+}
+
+enum ProcessTypeEnum {
+  DELETE
+  CHANGE_DATE
+  IMMEDIATELY
+}

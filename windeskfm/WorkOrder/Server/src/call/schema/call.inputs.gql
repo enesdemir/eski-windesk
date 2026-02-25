@@ -1,0 +1,121 @@
+scalar JSON
+
+enum OrderBy {
+  ASC
+  DESC
+}
+
+input IdLabelInput {
+  id: String
+  label: [String]
+}
+
+input AppointmentTaskInput {
+  taskCode: String
+  timeZone: String
+  slaTime: String
+  categoryProtocolCode: String
+  performanceParameter: String
+  issueRequestType: String
+  requestedSpaceFrom: String
+  requestedSpaceTo: String
+  requestedComponent: String
+  appointmentDate: LocalDateTime
+  description: String
+  requestedBy: String
+  jobId: String
+}
+
+enum CallResultCode {
+  WRONG_CALL
+  REDIRECTED
+  SOLVED
+  MISSING_CALL
+  LINE_CUT
+  GIVEN_INFO
+  PHONE_NOT_ANSWERED
+  CALLER_NOT_REACHED
+}
+
+enum CallStatus {
+  OPEN
+  WORK_IN_PROGRESS
+  CLOSED
+}
+
+enum CallDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum CallChannel {
+  PHONE
+  WEB
+  MOBILE
+  EMAIL
+  OFFICIAL_LETTER
+  AUDIT
+  ALARM
+  MANUAL
+  DISPUTE
+  COMPLAINT
+}
+
+input CreateCallInput {
+  requestedBy: [IdLabelInput]
+  createdBy: [IdLabelInput]
+  description: String
+  issueRequestType: [String]
+  requestedSpaceTo: [IdLabelInput]
+  requestedSpaceFrom: [IdLabelInput]
+  requestedComponent: [IdLabelInput]
+  appointmentDate: LocalDateTime
+  patientFullName: String
+  patientProtocolNumber: String
+  callCode: String
+  voiceRecordId: String
+  DNIS: String
+  ANI: String
+  resultCode: CallResultCode
+  status: CallStatus
+  direction: CallDirection
+  channel: CallChannel
+  taskId: String
+  contactNumber: String
+  IVRDigits: String
+  assignee: [IdLabelInput]
+  slaType: String
+  disputeTaskId: String
+  appointmentTask: AppointmentTaskInput
+  isRepeatCall: Boolean
+}
+
+input UpdateCallInput {
+  uid: String!
+  requestedBy: [IdLabelInput]
+  description: String
+  issueRequestType: [String]
+  requestedSpaceTo: [IdLabelInput]
+  requestedSpaceFrom: [IdLabelInput]
+  requestedComponent: [IdLabelInput]
+  appointmentDate: LocalDateTime
+  patientFullName: String
+  patientProtocolNumber: String
+  callCode: String
+  voiceRecordId: String
+  DNIS: String
+  ANI: String
+  resultCode: CallResultCode
+  status: CallStatus
+  direction: CallDirection
+  channel: CallChannel
+  taskId: String
+  contactNumber: String
+  IVRDigits: String
+  assignee: [IdLabelInput]
+  slaType: String
+  disputeTaskId: String
+  taskCode: String
+  appointmentTask: AppointmentTaskInput
+  isRepeatCall: Boolean
+}

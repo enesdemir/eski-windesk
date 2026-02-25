@@ -1,0 +1,12 @@
+type CreateAnnouncementResponse {
+  data: CreateAnnouncementInputResponse
+  success: Boolean
+  message: String
+}
+
+type CreateAnnouncementInputResponse {
+  type: String
+  title: String
+  content: String
+  link: String
+}

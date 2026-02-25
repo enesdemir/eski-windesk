@@ -1,0 +1,28 @@
+input CreateWareHouseInput {
+  description: String
+  name: String
+  authorizedGroupId: [String]
+  wareHouseCode: String
+  startHour: String
+  endHour: String
+  fifoLifo: FifoLifo
+  tag: [String]
+  wareHouseId: Int
+  height: Int
+  width: Int
+  length: Int
+  area: Int
+  volume: Int
+  type: WareHouseEnum
+  Location: LocationInputType
+}
+
+input LocationInputType {
+  label: [String]
+  id: String
+}
+
+input UpdateWareHouseInput {
+  id: ID
+  payload: CreateWareHouseInput
+}

@@ -1,0 +1,53 @@
+import { HttpException, HttpStatus } from '@nestjs/common';
+import { I18NEnums } from '../const/i18n.enum';
+
+export function FacilityNotFountException(id) {
+  throw new HttpException({ key: I18NEnums.FACILITY_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function FacilityStructureNotFountException(id) {
+  throw new HttpException({ key: I18NEnums.FACILITY_STRUCTURE_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function ClassificationNotFountException(id) {
+  throw new HttpException({ key: I18NEnums.CLASSIFICATION_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+/**
+ * Throw Room Not Found Exception
+ */
+export function RoomNotFoundException(id) {
+  throw new HttpException({ key: I18NEnums.ROOM_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function RelationNotFountException(id) {
+  throw new HttpException({ key: I18NEnums.RELATION_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+export function ContactNotFoundException(id) {
+  throw new HttpException({ key: I18NEnums.CONTACT_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function hasRelationException(id) {
+  throw new HttpException({ key: I18NEnums.HAS_RELATION, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function AssetNotFoundException(id) {
+  throw new HttpException({ key: I18NEnums.ASSET_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function RelationNotFoundException(id) {
+  throw new HttpException({ key: I18NEnums.ASSET_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+export function ParentFacilityStructureNotFountException(id) {
+  throw new HttpException({ key: I18NEnums.PARENT_FACILITY_STRUCTURE_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function FindWithChildrenByRealmAsTreeException(realm, label) {
+  throw new HttpException({ key: I18NEnums.FIND_WITH_CHILDREN_BY_REALM_AS_TREE_ERROR, args: {realm:realm, label:label } }, HttpStatus.NOT_FOUND);
+}
+export function WorkspaceNotFoundException(id) {
+  throw new HttpException({ key: I18NEnums.WORKSPACE_NOT_FOUND, args: { id: id } }, HttpStatus.NOT_FOUND);
+}
+
+export function WorkspaceNotFoundOrHasNoRelationWithWorkFlowException(id) {
+  throw new HttpException({ key: I18NEnums.WORKSPACE_NOT_FOUND_OR_HAS_NO_RELATION_WITH_WORKFLOW, args: { id: id } }, HttpStatus.NOT_FOUND);
+}

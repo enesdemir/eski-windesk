@@ -1,0 +1,4 @@
+type Query {
+  wareHouses: [WareHouse!]
+  wareHouse(id: Int!): WareHouse
+}

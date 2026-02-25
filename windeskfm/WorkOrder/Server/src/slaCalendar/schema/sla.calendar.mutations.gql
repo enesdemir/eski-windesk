@@ -1,0 +1,8 @@
+scalar JSON
+
+type Mutation {
+    createSlaCalendar(createSlaCalendarInput: CreateSlaCalendarInput!): SlaCalendar!
+    deleteSlaCalendar(deleteSlaCalendarInput: CreateSlaCalendarInput!): SlaCalendar!
+    updateSlaCalendar(updateSlaCalendar: CreateSlaCalendarInput!): SlaCalendar!
+    addWorkingHours(addWorkingHoursInput: WorkingHoursInput!): Day
+}

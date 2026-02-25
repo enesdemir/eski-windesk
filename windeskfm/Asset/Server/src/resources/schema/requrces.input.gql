@@ -1,0 +1,9 @@
+input ResourceAddToWareHouseInput {
+  id: Int 
+  labels: [String!]
+  structure: StructureTypeInput
+  count: Int
+  supplier: String
+  externalNode: Boolean
+}
+        

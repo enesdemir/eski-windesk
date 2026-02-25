@@ -1,0 +1,505 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start All Services",
+      "dependsOn": [
+        "client",
+        "facility",
+        "asset",
+        "users",
+        "workorder",
+        "notification"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Install Dependencies for All Services",
+      "dependsOn": [
+        "client:install",
+        "facility:install",
+        "asset:install",
+        "users:install",
+        "workorder:install",
+        "notification:install",
+        "announcement:install",
+        "wintegration:install",
+        "minio:install",
+        "employee:install",
+        "site-management:install",
+        "warehouse:install"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "get-env",
+      "type": "shell",
+      "command": "npm run get-env",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+    },
+    {
+      "label": "set-env",
+      "type": "shell",
+      "command": "npm run set-env",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+    },
+    {
+      "label": "client",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Client"
+      }
+    },
+    {
+      "label": "client:codegen",
+      "type": "shell",
+      "command": "npm run codegen",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Client"
+      }
+    },
+    {
+      "label": "client:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Client"
+      }
+    },
+    {
+      "label": "facility",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Server"
+      }
+    },
+    {
+      "label": "facility:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Server"
+      }
+    },
+    {
+      "label": "facility:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Facility/Server"
+      }
+    },
+    {
+      "label": "asset",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Asset/Server"
+      }
+    },
+    {
+      "label": "asset:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Asset/Server"
+      }
+    },
+    {
+      "label": "asset:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Asset/Server"
+      }
+    },
+    {
+      "label": "users",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Users/Server"
+      }
+    },
+    {
+      "label": "users:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Users/Server"
+      }
+    },
+    {
+      "label": "users:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Users/Server"
+      }
+    },
+    {
+      "label": "workorder",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/WorkOrder/Server"
+      }
+    },
+    {
+      "label": "workorder:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/WorkOrder/Server"
+      }
+    },
+    {
+      "label": "workorder:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/WorkOrder/Server"
+      }
+    },
+    {
+      "label": "notification",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/NotificationService/Server"
+      }
+    },
+    {
+      "label": "notification:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/NotificationService/Server"
+      }
+    },
+    {
+      "label": "notification:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/NotificationService/Server"
+      }
+    },
+    {
+      "label": "announcement",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Announcement/Server"
+      }
+    },
+    {
+      "label": "announcement:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Announcement/Server"
+      }
+    },
+    {
+      "label": "announcement:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Announcement/Server"
+      }
+    },
+    {
+      "label": "wintegration",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/wintegration/Server"
+      }
+    },
+    {
+      "label": "wintegration:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/wintegration/Server"
+      }
+    },
+    {
+      "label": "wintegration:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/wintegration/Server"
+      }
+    },
+    {
+      "label": "minio",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Minio/Server"
+      }
+    },
+    {
+      "label": "minio:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Minio/Server"
+      }
+    },
+    {
+      "label": "minio:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Minio/Server"
+      }
+    },
+    {
+      "label": "employee",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Employee/Server"
+      }
+    },
+    {
+      "label": "employee:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Employee/Server"
+      }
+    },
+    {
+      "label": "employee:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Employee/Server"
+      }
+    },
+    {
+      "label": "site-management",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/SiteManagement/Server"
+      }
+    },
+    {
+      "label": "site-management:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/SiteManagement/Server"
+      }
+    },
+    {
+      "label": "site-management:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/SiteManagement/Server"
+      }
+    },
+    {
+      "label": "warehouse",
+      "type": "shell",
+      "command": "npm start",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Warehouse/Server"
+      }
+    },
+    {
+      "label": "warehouse:dev",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Warehouse/Server"
+      }
+    },
+    {
+      "label": "warehouse:install",
+      "type": "shell",
+      "command": "npm install -f",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Warehouse/Server"
+      }
+    },
+    {
+      "label": "kafka",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/compose/kafka"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+type Query {
+  getPid(employeeCategory:String) : String
+}

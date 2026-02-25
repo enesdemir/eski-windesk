@@ -1,0 +1,236 @@
+.floating-button {
+  position: fixed;
+  z-index: 9999;
+  cursor: grab;
+  /* transition: transform 0.2s ease, box-shadow 0.2s ease; */
+  user-select: none;
+  touch-action: none; /* Prevent scrolling on touch devices */
+  outline: none;
+  background: transparent;
+}
+
+.floating-button:focus {
+  outline: none;
+}
+
+.floating-button:active {
+  outline: none;
+}
+
+.floating-button:hover:not(.dragging) {
+  transform: scale(1.05);
+}
+
+.floating-button.dragging {
+  cursor: grabbing;
+  transform: scale(1.1);
+  /* box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); */
+  transition: none; /* Remove transition during drag for smooth movement */
+}
+
+.floating-button.dragging .floating-btn {
+  animation: none; /* Pause heartbeat during drag */
+}
+
+.floating-button.open:not(.dragging) {
+  transform: scale(1.1);
+}
+
+.floating-button.open .floating-btn {
+  animation: none; /* Pause heartbeat when overlay is open */
+}
+
+.floating-btn {
+  width: 70px !important;
+  height: 70px !important;
+  font-size: 1.5rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* İkon boyutu için özel stil */
+.floating-btn .p-button-icon {
+  font-size: 2rem !important;
+}
+
+.floating-btn:hover {
+  /* box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important; */
+  transform: translateY(-2px) !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.floating-btn:active {
+  transform: translateY(0) !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  outline: none !important;
+}
+
+.floating-btn:focus {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  outline: none !important;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important; */
+}
+
+/* PrimeReact Button specific overrides */
+.floating-btn.p-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.floating-btn.p-button:enabled:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+}
+
+.floating-btn.p-button:enabled:active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.floating-btn.p-button:focus {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.floating-overlay {
+  position: fixed;
+  z-index: 9998;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.3s ease-out;
+  overflow: hidden;
+  min-width: 300px;
+  min-height: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.floating-overlay-content {
+  padding: 20px;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-overlay-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.floating-overlay-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.floating-overlay-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.floating-overlay-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.default-overlay-content h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.default-overlay-content p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-overlay {
+    width: calc(100vw - 40px);
+    max-width: 300px;
+  }
+  
+  .floating-btn {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* Prevent text selection during drag */
+.floating-button.dragging * {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Animation for button rotation when open */
+.floating-button.open .floating-btn .pi::before {
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.floating-btn .pi::before {
+  transition: transform 0.3s ease;
+}
+
+/* Iframe container styles */
+.floating-overlay-iframe-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-overlay-iframe-container iframe {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  14% {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+  28% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  42% {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}

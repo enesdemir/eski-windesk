@@ -1,0 +1,55 @@
+type CreateActivationResponse {
+  data: ActivationKeyResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type VerifyActivationResponse {
+  data: VerificationResult
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type InvalidateActivationResponse {
+  data: ActivationKeyResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type ActivationKeyResponse {
+  uid: String
+  hash: String
+  customer: String
+  customerStage: String
+  expiresAt: DateTime
+  isUsed: Boolean
+  phoneNumber: String
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+}
+
+type VerificationResult {
+  key: ActivationKeyResponse
+  user: UserResponse
+  environmentConfig: EnvironmentConfig
+}
+
+type UserResponse {
+  uid: String
+  username: String
+  firstName: String
+  lastName: String
+  email: String
+}
+
+type EnvironmentConfig {
+  name: String
+  apiUrl: String
+  settings: JSON
+}
+
+scalar JSON

@@ -1,0 +1,22 @@
+type Mutation {
+  createCheckList(createCheckListInput: CreateCheckListInput!): CheckList!
+  updateCheckList(updateCheckListInput: UpdateCheckListInput!): CheckList
+  deleteCheckList(deleteCheckListInput: DeleteCheckListInput!): CheckList
+  copyChecklist(copyChecklistInput: CopyChecklistInput): CheckList
+}
+
+type Mutation {
+  createCheckListCheckItemRelation(createCheckItemRelationInput: CheckItemRelationInput!): CheckList!
+  updateCheckListCheckItemRelation(updateCheckItemRelationInput: CheckItemRelationInput!): CheckList!
+  deleteCheckListCheckItemRelation(deleteCheckItemRelationInput: DeleteCheckItemRelationInput!): CheckList!
+  createCheckListRegulationRelation(createRegulationRelationInput: CreateRegulationRelationInput!): CheckList!
+  deleteCheckListRegulationRelation(deleteRegulationRelationInput: DeleteRegulationRelationInput!): CheckList!
+}
+
+type Mutation {
+  startCheckListValue(startCheckListValueInput: StartCheckListValueInput!): CheckList!
+  startCheckListValueForSupport(startCheckListValueInput: StartCheckListValueInput!): CheckList!
+  updateCheckListValueStatus(updateCheckListValueStatusInput: UpdateCheckListValueStatusInput!): CheckList!
+  acceptRegulationMessage(acceptRegulationMessageInput: AcceptRegulationMessageInput!): CheckList!
+  submitChecklistValueEffort(submitChecklistValueEffortInput: [SubmitChecklistValueEffortInput!]!): CheckList!
+}

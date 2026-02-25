@@ -1,0 +1,104 @@
+@import "../../../values/colors.scss";
+
+.grid .taskName {
+    display: flex;
+    justify-content: left;
+    padding: 0.65625rem 0.875rem;
+    align-items: center;
+    gap: 0.65625rem;
+    background: var(--lara-input-field-input-bg, #fff);
+    width: 28.33rem;
+    height: 2.312rem;
+    margin-bottom: 50px;
+}
+// .card.flex.gap-3.time-options {
+//     border-radius: 0.5625rem;
+//     border: 1px solid $bluegrey-300 !important;
+//     background: $white !important;
+//     width: 28.375rem;
+//     height: 3.9375rem;
+//     flex-shrink: 0;
+// }
+.label-container {
+    text-align: center; /* You can adjust alignment as needed */
+    justify-content: first baseline !important;
+    margin-bottom: 5px; /* Adjust spacing between label and input */
+}
+.datePicker .p-inputtext.p-component {
+    border-left: 3px solid #9fa9b7;
+}
+.col-7.border-solid {
+    border-radius: 0.5625rem;
+    border: 1px solid var(--bluegrey-300, #9fa9b7);
+    // background: var(--white-FFFFFF, #fff);
+    width: 35.5rem;
+    height: 3.9375rem;
+    flex-shrink: 0;
+    align-items: center !important;
+}
+// .col-5 .timePicker {
+//     align-self: center;
+// }
+#border-occurNumber {
+    height: 6rem;
+    flex-shrink: 0;
+    border-radius: 0.5625rem;
+    border: 0px solid white;
+    // background: var(--white-FFFFFF, #fff);
+    align-items: center !important;
+    place-content: start !important;
+}
+#border-occurMonth {
+    height: 6rem;
+    flex-shrink: 0;
+    border-radius: 0.5625rem;
+    border: 0px solid white;
+    // background: var(--white-FFFFFF, #fff);
+    align-items: center !important;
+    place-content: start !important;
+}
+.selectrButton-sch .flex .justify-content-center {
+    background-color: aqua;
+}
+.right-side-flat input.p-inputtext.p-component.required {
+    border-radius: 0.375rem 0 0 0.375rem !important;
+}
+input.p-inputtext.p-component.required.right-side-flat {
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.signum-select-button {
+    .p-button {
+        background-color: $primaryLight;
+        color: #fff;
+        border-radius: 0;
+        border-color: $bluegrey_300;
+        border-top-right-radius: 0.375rem;
+        border-bottom-right-radius: 0.375rem;
+
+        &:focus {
+            box-shadow: none;
+        }
+
+        &:not(.p-disabled):not(.p-highlight):hover {
+            background-color: $primaryLight;
+            color: #fff;
+            border-color: $bluegrey_300;
+        }
+
+        &.p-highlight {
+            background-color: $successLigth;
+            color: #fff;
+            border-radius: 0;
+            border-color: $bluegrey_300;
+            border-top-right-radius: 0.375rem;
+            border-bottom-right-radius: 0.375rem;
+
+            &:hover {
+                background-color: $successLigth;
+                color: #fff;
+                border-color: $bluegrey_300;
+            }
+        }
+    }
+}

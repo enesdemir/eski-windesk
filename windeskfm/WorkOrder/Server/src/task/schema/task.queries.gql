@@ -1,0 +1,15 @@
+
+type Query {
+  getTasksAndStatesWhichAssignedToUserPagination(options: TaskOptionProperties, workSpaceId: String): [TaskMainType]
+  getTasksAndStatesCanBeApproveByCurrentUserPagination(options: TaskOptionProperties, workSpaceId: String): [TaskMainType]
+  getTasksByRequestType(options: TaskOptionProperties, requestTypeId:String, workSpaceId: String): [TaskMainType]
+  getEffortsByTaskId(taskId: String): [EffortMainType]
+  getSparesByTaskId(taskId: String): [SpareMainType]
+  getTaskTypeProperties(typeCode: String!): TaskTypeMain
+  getTaskFull(taskId: String!): TaskGeneral
+  getTasksAndStateHistories(taskId: String!): TaskGeneral
+
+
+  getSubSlaExpectedTimeDurationAndCountFlag(taskId: String, stateId: String): ExceptedTimeRemainingDurationStatFlag
+
+}

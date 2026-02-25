@@ -1,0 +1,16 @@
+type CreatePeriodResponse {
+  data: CreatePeriodInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreatePeriodInputResponse {
+  isDeleted: Boolean
+  name: String
+  subNo: String
+  periodType: String
+  startDate: String
+  endDate: String
+  spaceKey: String
+}

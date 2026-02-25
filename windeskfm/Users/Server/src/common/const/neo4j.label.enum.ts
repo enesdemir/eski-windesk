@@ -1,0 +1,61 @@
+/**
+ * Neo4j Label Enum
+ */
+export enum Neo4jLabelEnum {
+  FACILITY_STRUCTURE = 'FacilityStructure',
+  CONTACTS = 'Contacts',
+  CONTACT = 'Contact',
+  CLASSIFICATION = 'Classification',
+  TYPES = 'Types',
+  ROOT = 'Root',
+  ASSET = 'Asset',
+  USERS = 'Users',
+  USER_MAIN = 'UsersMain',
+  SPARE = 'Spare',
+  USER = 'User',
+  VIRTUAL = 'Virtual',
+  WINFORM = 'Winform',
+  WINFORM_DATA = 'WinformData',
+  SYSTEM_CONFIG = 'System_Config',
+  JOINT_SPACE = 'JointSpace',
+  ZONE = 'Zone',
+  BUILDING = 'Building',
+  GROUPS = 'Groups',
+  GROUP = 'Group',
+  INVENTORY = 'Inventory',
+  APPLICATION_GROUPS = 'ApplicationGroups',
+  APPLICATION_GROUP = 'ApplicationGroup',
+  WORKSPACE_GROUPS = 'WorkSpaceGroups',
+  WORKSPACE_GROUP = 'WorkSpaceGroup',
+  FOLDER_GROUPS = 'FolderGroups',
+  FOLDER_GROUP = 'FolderGroup',
+  PROJECT_GROUPS = 'ProjectGroups',
+  PROJECT_GROUP = 'ProjectGroup',
+  IMAGE = 'Image',
+  ROLE = "Role",
+  ROLES = "Roles",
+  MAIN_ROLES_NODE = "MainRolesNode",
+  COMPOSITE_ROLES_NODE = "CompositeRolesNode",
+  MAIN_ROLE = "MainRole",
+  COMPOSITE_ROLE = "CompositeRole",
+  COMPOSIT_ROLE = "CompositRole",
+  TYPE = 'Type',
+  RESOURCE = "Resource",
+  
+  LANGUAGES = 'LanguageMain',
+  LANGUAGE_MAIN = 'LanguageMain',
+  EMPLOYEE_MAIN = 'EmployeeMain',
+  EMPLOYEE = 'Employee',
+
+
+  EMPLOYEE_CATEGORY_MAIN = 'EmployeeCategoryMain',
+  EMPLOYEE_CATEGORY_TR = 'EmployeeCategoryTr',
+  EMPLOYEE_CATEGORY_EN = 'EmployeeCategoryEn',
+  EMPLOYEE_CATEGORY = 'EmployeeCategory',
+
+
+  WORKSPACE_MAIN = 'WorkSpaceMain',
+  REQUEST_TYPE_MAIN = 'RequestTypeMain',
+  WORKSPACE_VIRTUAL= 'VirtualWorkSpace',
+  REQUEST_TYPE_VIRTUAL= 'VirtualRequestType'
+}

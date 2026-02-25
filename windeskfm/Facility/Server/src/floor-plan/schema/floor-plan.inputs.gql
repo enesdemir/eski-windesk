@@ -1,0 +1,10 @@
+input CreateMappedSpaceInput {
+  planSpaceId: String!
+  spaceId: String!
+  coordinates: String!
+  sqft: Float!
+}
+
+input DeleteMappedSpaceInput {
+  id: String!
+}

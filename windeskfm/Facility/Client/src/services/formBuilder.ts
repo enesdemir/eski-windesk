@@ -1,0 +1,22 @@
+import env from "@env";
+import axios, { AxiosRequestConfig } from "axios";
+
+const url = env.VITE_API_WINFORM + "type/properties/";
+
+const getActivePropertiesWithKey = async (key: string) => {
+  return axios.get(url + "active/" + "nodes/" + key);
+};
+
+let conf: AxiosRequestConfig = {};
+
+conf.validateStatus = (status: number) => {
+  return (status >= 200 && status < 300) || status == 404;
+};
+
+const getPassivePropertiesWithKey = async (key: string) => {
+  return axios.get(url + "passive/" + "nodes/" + key, conf);
+};
+
+const service = { getActivePropertiesWithKey, getPassivePropertiesWithKey };
+
+export default service;

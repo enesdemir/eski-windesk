@@ -1,0 +1,62 @@
+Feature: Create New User
+
+  Background:
+    Given Home Navigate to IFM
+    And Home Enter WebElement Multy
+      | username | teknisyencemresu |
+      | password | 1234 |
+
+    And Home Click WebElement
+      | signIn |
+    Then Home positive Successfully
+
+
+  @SmokeTest @Regression
+  Scenario Outline: User shouldn't be creating new user when didn't enter user name in required area with Data Table
+
+    Given Home Click WebElement
+      | systemManagement |
+
+    And Home Click WebElement
+      | user |
+
+    And UserList Click WebElement
+      | userListPage |
+      | addButton    |
+
+    And UserList Enter WebElement Multy
+      | nameInput       | <nameInput>       |
+      | surnameInput    | <surnameInput>    |
+      | emailInput      | <emailInput>      |
+      | companyInput    | <companyInput>    |
+      | departmentInput | <departmentInput> |
+      | jobTitleInput   | <jobTitleInput>   |
+      | tagInput        | <tagInput>        |
+
+
+    And UserList Click WebElement
+      | timeZoneDropdown    |
+      | timeZoneOption      |
+      | languageDropdown    |
+      | languageOption      |
+      | landingPageDropdown |
+      | landingPageOption   |
+      | accessTypeDropdown  |
+      | accessTypeOption    |
+      | passwordSection     |
+
+
+    And UserList Enter WebElement Multy
+      | passwordInput        | <passwordInput>        |
+      | confirmPasswordInput | <confirmPasswordInput> |
+
+    And UserList Click WebElement
+      | generalSection |
+      | submitButton   |
+
+    Then UserList positive Successfully
+      | requiredMessage |
+
+    Examples:
+      | nameInput | surnameInput | emailInput                  | companyInput | departmentInput | jobTitleInput | tagInput | passwordInput | confirmPasswordInput |
+      | tester    | tester       | tester_FM_Project@gmail.com | signumtte    | test_team       | tester        | QA       | 123456        | 123456               |

@@ -1,0 +1,3 @@
+type MapFloorPlanResult {
+  name: String
+}

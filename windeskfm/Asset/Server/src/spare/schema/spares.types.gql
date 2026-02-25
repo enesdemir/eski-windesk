@@ -1,0 +1,39 @@
+scalar IntOrString 
+scalar DateTime
+
+type Spare {
+  id: Int
+  labels: [String!]
+  nodeMainProperties: NodeMainProperties
+  spareProperties: SpareProperties  
+}
+
+type NodeMainProperties {
+   key: String
+   createdAt: DateTime
+   updatedAt: DateTime
+   description: String
+   isActive: Boolean
+   canDisplay: Boolean
+   isDeleted: Boolean
+   canDelete: Boolean
+   tag: [String]
+   name: String
+}
+type SpareProperties {
+  count: Int
+  type: String
+  category: String
+  supplier: String
+  setNumber: String
+  partNumber: String
+  tagNumber: String
+  documents: String 
+  images: String 
+  externalNode: Boolean
+  parentId: String
+  structureTypeId: String
+  structureTypeLabel: [String]
+  key: String
+}
+

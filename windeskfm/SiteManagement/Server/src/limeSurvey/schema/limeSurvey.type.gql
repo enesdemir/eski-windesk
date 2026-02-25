@@ -1,0 +1,37 @@
+scalar JSON
+type getLimeSurveyResponse {
+  data: getLimeSurveyInputResponse
+}
+
+type getLimeSurveyInputResponse {
+  surveys: [JSON]
+}
+type getLimeSurveysDetailResponse {
+  surveys: [JSON]
+}
+type getLimeSurveyURLResponse {
+  data: getLimeSurveyURLInputResponse
+}
+type getLimeSurveyURLInputResponse {
+  url: String
+}
+type getLimeSurveyAnswersAsExcelResponse {
+  data: getLimeSurveyAnswersAsExcelInputResponse
+}
+type getLimeSurveyAnswersAsExcelInputResponse {
+  excelBase64: String
+}
+type createLimeSurveyResponse {
+  gsid: String
+  sid: String
+  active: String
+  startDate: LocalDateTime
+  expires: LocalDateTime
+  surveyls_title: String
+  url: String
+  Site: [siteResponse]
+}
+type siteResponse {
+  name: String
+  referenceUid: String
+}

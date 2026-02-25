@@ -1,0 +1,12 @@
+scalar JSON
+
+type Mutation {
+  employeeCreate(employeeInput: EmployeeInput): [Employee]
+  employeeDelete(employeeDeletingInput:EmployeeDeletingInput): [Employee]
+  employeeUpdate(employeeUpdatingInput:EmployeeUpdatingInput): [Employee]
+
+  updateUserVirtual(userInput:UserInput): [User]
+  createUserVirtual(pid:String): [User]
+  createCard(cardInput:CardInput): [EmployeeCard]
+  updateCard(updateCardInput: UpdateCardInput): [EmployeeCard]
+}

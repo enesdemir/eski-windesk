@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  vault:
+    image: vault:1.13.3
+    container_name: vault
+    ports:
+      - "8200:8200"
+    environment:
+      VAULT_LOCAL_CONFIG: |
+        {
+          "backend": {
+            "file": {
+              "path": "/vault/file"
+            }
+          },
+          "listener": {
+            "tcp": {
+              "address": "0.0.0.0:8200",
+              "tls_disable": 1
+            }
+          },
+          "ui": true
+        }
+    volumes:
+      - ./vault_data:/vault/file  # Verilerin kalıcı olarak saklanacağı volume
+    cap_add:
+      - IPC_LOCK  # Vault'un yüksek hassasiyetli anahtarları koruması için eklenen bir izin
+    command: vault server -config=/vault/config/local.json  # Vault'u üretim modunda çalıştırmak için config dosyasını kullanın
+
+volumes:
+  vault_data:
+    driver: local  # Verilerin yerel olarak saklanması için volume tanımı

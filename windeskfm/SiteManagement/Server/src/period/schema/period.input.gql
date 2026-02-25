@@ -1,0 +1,6 @@
+input CreatePeriodInput {
+  endDate: String
+  periodType: String
+  startDate: String
+  spaceKey: String
+}

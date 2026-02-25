@@ -1,0 +1,86 @@
+scalar DateTime
+
+type WareHouseLocation {
+  id: Int
+  labels: [String!]
+  key: String
+  name: String
+  description: String
+}
+
+type WareHouseProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  endHour: String
+  startHour: String
+  createdBy: String
+  fifoLifo: String
+  structureType: String
+  location: WareHouseLocation
+  className: String
+  trId: String
+  tag: [String!]
+  area: Int
+  volume: Int
+  width: Int
+  length: Int
+  height: Int
+  updatedAt: DateTime
+  createdAt: DateTime
+  type: String
+  userReferenceId: String
+  wareHouseCode: String
+  id: Int
+  key: String
+}
+
+enum WareHouseEnum {
+  Virtual_Warehouse
+  Vehicle_Warehouse
+  Physical_Warehouse
+}
+
+enum FifoLifo {
+  FIFO
+  LIFO
+}
+
+type WareHouse {
+  id: Int
+  labels: [String!]
+  properties: WareHouseProperties
+  materials: [Material]
+  location: WareHouseLocation
+}
+
+type Material {
+  id: ID
+  labels: [String!]
+  properties: MaterialProperties
+}
+
+
+
+type MaterialProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  trId: String
+  tag: [String]
+  count: Int
+  updatedAt: DateTime
+  createdAt: DateTime
+  type: String
+  measurementUnit: String
+  referenceId: String
+}
+
+type Message {
+  status: Int
+  message: String
+}

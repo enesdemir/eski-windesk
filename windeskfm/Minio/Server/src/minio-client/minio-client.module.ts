@@ -1,0 +1,32 @@
+import { Module } from '@nestjs/common';
+import { MinioClientService } from './minio-client.service';
+import { MinioModule } from 'nestjs-minio-client';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+@Module({
+  imports: [
+    MinioModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => {
+        if (config.get('MINIO_USE_SSL') === 'true'){
+          return {
+            endPoint: config.get('MINIO_ENDPOINT'),
+            useSSL: true,
+            accessKey: config.get('MINIO_ACCESS_KEY'),
+            secretKey: config.get('MINIO_SECRET_KEY'),
+          }
+        }
+        return {
+          endPoint: config.get('MINIO_ENDPOINT'),
+          port: parseInt(config.get('MINIO_PORT')),
+          useSSL: false,
+          accessKey: config.get('MINIO_ACCESS_KEY'),
+          secretKey: config.get('MINIO_SECRET_KEY'),
+        };
+      },
+    }),
+  ],
+  providers: [MinioClientService],
+  exports: [MinioClientService],
+})
+export class MinioClientModule {}

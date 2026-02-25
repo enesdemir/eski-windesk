@@ -1,0 +1,3 @@
+type Mutation {
+  sendSms(input: SendSmsInput!): SendSmsResponse
+}

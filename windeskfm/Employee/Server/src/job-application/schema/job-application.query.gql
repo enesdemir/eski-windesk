@@ -1,0 +1,14 @@
+type Query {
+  # StageFlow Queries
+  getStageFlows: [StageFlow!]!
+  getStageFlow(stageFlowId: ID!): StageFlow
+  getDefaultStageFlow: StageFlow
+
+  # Stage Template Queries
+  getStageFlowStages(stageFlowId: ID!): [ApprovalStage!]!
+
+  # Application Queries
+  getApplicationStages(applicationId: ID!): [ApprovalStage]
+  getMyPendingStages(reviewerId: ID!): [ApprovalStage]
+  getApplicationStageHistory(applicationId: ID!): [ApprovalStage]
+}

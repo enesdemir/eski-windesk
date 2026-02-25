@@ -1,0 +1,6 @@
+type Mutation {
+  createCheckItem(createCheckItemInput: CreateCheckItemInput!): CheckItem
+  updateCheckItem(updateCheckItemInput: UpdateCheckItemInput!): CheckItem
+  deleteCheckItem(deleteCheckItemInput: DeleteCheckItemInput!): CheckItem
+  createCheckItemValue(createCheckItemValueInput: CreateCheckItemValueInput!): CheckValue
+}

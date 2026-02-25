@@ -1,0 +1,6 @@
+type RequestType {
+  id: Int!
+  name: String!
+  taskCount: Int!
+  children: [RequestType]
+}

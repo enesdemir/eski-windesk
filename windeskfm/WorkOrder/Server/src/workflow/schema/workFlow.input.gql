@@ -1,0 +1,24 @@
+input CreateWorkFlowInput {
+   description: String
+   tag: [String]
+   name: String
+   default: Boolean
+   workSpaceId: String
+   taskTypeCode: String
+   referenceId: Float
+   code: String
+}
+
+input UpdateWorkFlowInput {
+   id: Int
+   labels: [String!]
+   workSpaceId: Int
+   description: String
+   isActive: Boolean
+   tag: [String]
+   name: String
+   default: Boolean
+}
+
+
+

@@ -1,0 +1,283 @@
+name: BugBug.io E2E Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to test against'
+        required: true
+        default: 'test'
+        type: choice
+        options:
+          - development
+          - test
+
+      test_suite:
+        description: 'Test suite to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - smoke
+          - regression
+          - critical
+      browser:
+        description: 'Browser to run tests on'
+        required: true
+        default: 'chrome'
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - safari
+
+env:
+  BUGBUG_API_KEY: ${{ secrets.BUGBUG_API_KEY }}
+
+jobs:
+  bugbugio-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          
+      - name: Install BugBug.io CLI
+        run: |
+          npm install -g @testrevolution/bugbug-cli
+          bugbug help
+          
+      - name: Verify BugBug.io credentials
+        run: |
+          if [ -z "$BUGBUG_API_KEY" ]; then
+            echo "Error: BUGBUG_API_KEY secret is not set"
+            exit 1
+          fi
+          echo "BugBug.io credentials verified"
+          
+      - name: Authenticate with BugBug.io
+        run: |
+          bugbug config set-token $BUGBUG_API_KEY
+          
+      - name: Run BugBug.io Tests
+        run: |
+          echo "Running BugBug.io tests..."
+          echo "Environment: ${{ github.event.inputs.environment }}"
+          echo "Test Suite: ${{ github.event.inputs.test_suite }}"
+          echo "Browser: ${{ github.event.inputs.browser }}"
+          
+          # Get all available suites
+          echo "Fetching all available test suites..."
+          ALL_SUITES=$(bugbug remote list suite)
+          echo "Available test suites:"
+          echo "$ALL_SUITES"
+          
+          # Extract suite IDs from the table format (UUIDs in first column)
+          # Skip header lines and extract UUIDs using grep pattern for UUID format
+          SUITE_IDS=$(echo "$ALL_SUITES" \
+          | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' \
+          | tr -d '\r')   # only strip CR if any
+
+          if [ -z "$SUITE_IDS" ]; then
+            echo "Error: No test suites found"
+            echo "Debug: Full output was:"
+            echo "$ALL_SUITES"
+            exit 1
+          fi
+          
+          echo "Extracted Suite IDs:"
+          echo "$SUITE_IDS"
+          
+          # Initialize results tracking
+          TOTAL_SUITES=0
+          PASSED_SUITES=0
+          FAILED_SUITES=0
+          RESULTS_ARRAY="["
+          # Run each suite one by one
+          for SUITE_ID in $SUITE_IDS; do
+            if [ -z "$SUITE_ID" ]; then
+              continue
+            fi
+            
+            echo ""
+            echo "=========================================="
+            echo "Running test suite: $SUITE_ID"
+            echo "=========================================="
+            
+            TOTAL_SUITES=$((TOTAL_SUITES + 1))
+            
+            # Run the suite and capture the result
+            if bugbug remote run suite $SUITE_ID; then
+              echo "✅ Suite $SUITE_ID completed successfully"
+              SUITE_STATUS="passed"
+              PASSED_SUITES=$((PASSED_SUITES + 1))
+            else
+              echo "❌ Suite $SUITE_ID failed"
+              SUITE_STATUS="failed"
+              FAILED_SUITES=$((FAILED_SUITES + 1))
+            fi
+            
+            # Add to results array
+            if [ "$TOTAL_SUITES" -gt 1 ]; then
+              RESULTS_ARRAY="$RESULTS_ARRAY,"
+            fi
+            RESULTS_ARRAY="$RESULTS_ARRAY{\"suite_id\":\"$SUITE_ID\",\"status\":\"$SUITE_STATUS\"}"
+            
+            echo "Suite $SUITE_ID result: $SUITE_STATUS"
+          done
+          
+          RESULTS_ARRAY="$RESULTS_ARRAY]"
+          
+          # Determine overall status
+          if [ "$FAILED_SUITES" -gt 0 ]; then
+            OVERALL_STATUS="failed"
+          else
+            OVERALL_STATUS="passed"
+          fi
+          
+          # Create comprehensive results file
+          cat > test-results.json << EOF
+          {
+            "overall_status": "$OVERALL_STATUS",
+            "environment": "${{ github.event.inputs.environment }}",
+            "test_suite": "${{ github.event.inputs.test_suite }}",
+            "browser": "${{ github.event.inputs.browser }}",
+            "summary": {
+              "total_suites": $TOTAL_SUITES,
+              "passed_suites": $PASSED_SUITES,
+              "failed_suites": $FAILED_SUITES
+            },
+            "suite_results": $RESULTS_ARRAY
+          }
+          EOF
+          
+          # Display final summary
+          echo ""
+          echo "=========================================="
+          echo "FINAL SUMMARY"
+          echo "=========================================="
+          echo "Total Suites: $TOTAL_SUITES"
+          echo "Passed: $PASSED_SUITES"
+          echo "Failed: $FAILED_SUITES"
+          echo "Overall Status: $OVERALL_STATUS"
+          echo ""
+          echo "Detailed Results:"
+          cat test-results.json
+          
+          # Exit with error if any suite failed
+          if [ "$FAILED_SUITES" -gt 0 ]; then
+            echo ""
+            echo "❌ Some test suites failed!"
+            exit 1
+          else
+            echo ""
+            echo "✅ All test suites passed!"
+          fi
+          
+      - name: Generate test report
+        if: always()
+        run: |
+          # Generate JUnit XML report if test results are available
+          if [ -f "test-results.json" ]; then
+            SUITE_ID=$(cat test-results.json | jq -r '.suite_id // ""')
+            if [ ! -z "$SUITE_ID" ]; then
+              echo "Generating JUnit report for suite: $SUITE_ID"
+              # Get the latest run ID for this suite
+              # Note: You may need to implement logic to get the specific run ID
+              # bugbug remote status suite $SUITE_ID --reporter junit
+            fi
+          fi
+          
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bugbugio-results
+          path: |
+            test-results.json
+            *.xml
+          retention-days: 30
+          
+      - name: Generate test summary
+        if: always()
+        run: |
+          echo "# BugBug.io Test Results - All Suites" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Environment:** ${{ github.event.inputs.environment }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Test Suite:** ${{ github.event.inputs.test_suite }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Browser:** ${{ github.event.inputs.browser }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          # Add test results if available
+          if [ -f "test-results.json" ]; then
+            echo "**Overall Summary:**" >> $GITHUB_STEP_SUMMARY
+            
+            # Extract summary information
+            OVERALL_STATUS=$(cat test-results.json | jq -r '.overall_status // "unknown"')
+            TOTAL_SUITES=$(cat test-results.json | jq -r '.summary.total_suites // 0')
+            PASSED_SUITES=$(cat test-results.json | jq -r '.summary.passed_suites // 0')
+            FAILED_SUITES=$(cat test-results.json | jq -r '.summary.failed_suites // 0')
+            
+            echo "- **Overall Status:** $OVERALL_STATUS" >> $GITHUB_STEP_SUMMARY
+            echo "- **Total Suites:** $TOTAL_SUITES" >> $GITHUB_STEP_SUMMARY
+            echo "- **✅ Passed:** $PASSED_SUITES" >> $GITHUB_STEP_SUMMARY
+            echo "- **❌ Failed:** $FAILED_SUITES" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            
+            # Add individual suite results
+            echo "**Individual Suite Results:**" >> $GITHUB_STEP_SUMMARY
+            
+            # Extract and display each suite result
+            cat test-results.json | jq -r '.suite_results[]? | "- **Suite ID:** \(.suite_id) - **Status:** \(.status)"' >> $GITHUB_STEP_SUMMARY
+            
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "**Raw Results:**" >> $GITHUB_STEP_SUMMARY
+            echo '```json' >> $GITHUB_STEP_SUMMARY
+            cat test-results.json >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          fi
+          
+      - name: Comment on PR (if applicable)
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let comment = `## 🐛 BugBug.io Test Results - All Suites\n\n`;
+            comment += `**Environment:** ${{ github.event.inputs.environment }}\n`;
+            comment += `**Test Suite:** ${{ github.event.inputs.test_suite }}\n`;
+            comment += `**Browser:** ${{ github.event.inputs.browser }}\n`;
+            comment += `**Status:** ${{ job.status }}\n\n`;
+            
+            if (fs.existsSync('test-results.json')) {
+              const results = JSON.parse(fs.readFileSync('test-results.json', 'utf8'));
+              comment += `**Overall Summary:**\n`;
+              comment += `- 📊 Overall Status: ${results.overall_status || 'unknown'}\n`;
+              comment += `- 📈 Total Suites: ${results.summary?.total_suites || 0}\n`;
+              comment += `- ✅ Passed: ${results.summary?.passed_suites || 0}\n`;
+              comment += `- ❌ Failed: ${results.summary?.failed_suites || 0}\n`;
+              comment += `- 🌍 Environment: ${results.environment || 'N/A'}\n\n`;
+              
+              if (results.suite_results && results.suite_results.length > 0) {
+                comment += `**Individual Suite Results:**\n`;
+                results.suite_results.forEach(suite => {
+                  const statusIcon = suite.status === 'passed' ? '✅' : '❌';
+                  comment += `- ${statusIcon} **${suite.suite_id}**: ${suite.status}\n`;
+                });
+              }
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+

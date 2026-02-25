@@ -1,0 +1,54 @@
+scalar IntOrString
+scalar JSON
+
+type CheckItem {
+  id: Int
+  labels: [String]
+  properties: CheckItemProperties
+}
+
+enum InputTypeEnum {
+  BOOLSUCCESS
+  BOOLYES
+  TEXT
+  DATE
+  NUMBER
+}
+
+type CheckItemProperties {
+  id: Int
+  key: String
+  labels: [String]
+  name: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  className: String
+  createdAt: LocalDateTime
+  description: String
+  documentRequired: Boolean
+  isRequired: Boolean
+  inputType: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  photoRequired: Boolean
+  tag: [String]
+  updatedAt: LocalDateTime
+  externalNode: Boolean
+  trId: String
+}
+
+type CheckValue {
+  id: Int
+  name: String
+  isActive: Boolean
+  trId: String
+  createdAt: LocalDateTime
+  isDeleted: Boolean  isCanceled: Boolean
+  canDelete: Boolean
+  tag: [String]
+  key: String
+  updatedAt: LocalDateTime
+  canDisplay: Boolean
+  inputValue: JSON
+  labels: [String]
+}

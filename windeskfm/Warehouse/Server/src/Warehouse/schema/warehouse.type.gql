@@ -1,0 +1,47 @@
+type CreateWarehouseResponse {
+  data: GeneralWarehouseInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type UpdateWarehouseResponse {
+  data: GeneralWarehouseInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+type DeleteWarehouseResponse {
+  data: GeneralWarehouseInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type GeneralWarehouseInputResponse {
+  code: String
+  name: String
+  description: String
+  type: String
+  status: Boolean
+  area: Float
+  volume: Float
+  openingTime: String
+  closingTime: String
+  requestType: String
+  spaceKey: String
+}
+type StockThresholdResponse {
+  data: StockThresholdInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+type StockThresholdInputResponse {
+  min: Int
+  max: Int
+  critic: Int
+  alarm: Boolean
+  WarehouseUid: String
+  AssetUid: String
+}

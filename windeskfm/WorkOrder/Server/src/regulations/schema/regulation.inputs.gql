@@ -1,0 +1,34 @@
+input RegulationInput {
+  name: String
+  description: String
+}
+
+input CreateRegulationInput {
+  checkListId: String!
+  labels: [String]
+  regulations: [RegulationInput!]!
+}
+
+input UpdateRegulationInput {
+  id: String
+  payload: RegulationInput
+}
+
+input DeleteRegulationInput {
+  id: String
+}
+
+input IdLabel {
+  id: Int
+  labels: [String]
+}
+
+input DocumentInput {
+  name: String
+  url: String
+}
+
+input ImageInput {
+  name: String
+  url: String
+}

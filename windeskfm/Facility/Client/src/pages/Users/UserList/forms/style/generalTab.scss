@@ -1,0 +1,20 @@
+.container .image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.container .file-upload-button {
+    position: absolute;
+    top: 16rem;
+    //transform: translate(-50%, -50%); /* Center the button both horizontally and vertically */
+    width: 125px; /* Set the width to match the image width */
+    height: 125px; /* Set the height to match the image height */
+    //background: rgba(255, 255, 255, 0.5);
+    //border-radius: 50% !important; /* Make the background completely round */
+    text-align: center;
+    //line-height: 125px; /* Vertically center the content (assuming it's text) */
+}
+
+// .container:hover .file-upload-button {
+//     display: block;
+// }

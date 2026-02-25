@@ -1,0 +1,20 @@
+input CreateMobileNotificationTemplateInput {
+    name:String
+    title:String
+    description:String
+}
+
+input UpdateMobileNotificationTemplateInput {
+    title:String
+    description:String
+    key:String
+}
+
+
+input DeleteMobileNotificationTemplateInput {
+    key:String
+}
+
+input GetMobileNotificationTemplateInput {
+    id:Int
+}

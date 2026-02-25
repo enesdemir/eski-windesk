@@ -1,0 +1,113 @@
+@import "../../../values/colors.scss";
+
+h5.field-title {
+  font-family: Inter;
+  font-size: 0.78571rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.01571rem;
+}
+
+button.active-button {
+  display: flex;
+  width: 5.21429rem;
+  height: 2.71429rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0.42857rem 0rem 0rem 0.42857rem;
+  border: 1px solid var(--bluegrey_300, #9fa9b7);
+  background: var(--dangerDark-EF4444, #ef4444);
+}
+
+button.active-button:hover {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+
+button.passive-button {
+  display: flex;
+  width: 5.21429rem;
+  height: 2.71429rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0rem 0.42857rem 0.42857rem 0rem;
+  border: 1px solid var(--bluegrey_300, #9fa9b7);
+  background: var(--secondarydark-64748B, #64748b);
+}
+
+.signum-select-button {
+  .p-button {
+    // background-color: $primaryLight;
+    // color: #fff;
+    border-color: $bluegrey_300;
+    border-top-right-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+    width: 2.92857rem;
+height: 2.71429rem;
+    text-align: left !important;
+    justify-content: center;
+
+    &:focus {
+      box-shadow: none;
+    }
+
+    &:not(.p-disabled):not(.p-highlight):hover {
+      // background-color: $primaryLight;
+      // color: #fff;
+      border-color: $bluegrey_300;
+    }
+
+    &.p-highlight {
+      background-color: $successLigth;
+      color: #fff;
+      border-radius: 0;
+      border-color: $bluegrey_300;
+      border-top-right-radius: 0.375rem;
+      border-bottom-right-radius: 0.375rem;
+
+      &:hover {
+        background-color: $successLigth;
+        color: #fff;
+        border-color: $bluegrey_300;
+      }
+    }
+  }
+}
+
+.signum-select-button-status {
+  .p-button {
+    background-color: $secondaryDark;
+    color: #fff;
+    border-color: $bluegrey_300;
+    border-radius: 0.42857rem;
+    width: 5.21429rem;
+    height: 2.71429rem;
+
+    &:focus {
+      box-shadow: none;
+    }
+
+    &:not(.p-disabled):not(.p-highlight):hover {
+      background-color: $secondaryDark;
+      color: #fff;
+      border-color: $bluegrey_300;
+    }
+
+    &.p-highlight {
+      background-color: $dangerDark;
+      color: #fff;
+      border-radius: 0;
+      border-color: $bluegrey_300;
+      border-radius: 0.42857rem;
+
+      &:hover {
+        background-color: $dangerDark;
+        color: #fff;
+        border-color: $bluegrey_300;
+      }
+    }
+  }
+}

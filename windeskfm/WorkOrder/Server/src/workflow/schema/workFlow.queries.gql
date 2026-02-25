@@ -1,0 +1,6 @@
+
+type Query {
+  workFlows : [WorkFlow]
+  statesOfWorkFlow(id : Int!): WorkflowState
+  statesOfWorkSpace(id : Int!): WorkSpaceState
+}

@@ -1,0 +1,243 @@
+name: Encode Project and Deploy to Encoded Branch and Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to create release from'
+        required: true
+        default: 'master'
+      version:
+        description: 'Version string for release (e.g. 1.0.0)'
+        required: true
+
+jobs:
+  encode-services:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        service: ["Facility", "Asset", "Users", "WorkOrder", "Minio", "Employee", "Warehouse"]
+    steps:
+      - name: Checkout ${{ github.event.inputs.branch }} branch
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '20.14.0'
+
+      - name: NPM Authenticate
+        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
+
+      - name: Install and encode ${{ matrix.service }}
+        run: |
+          if [ -d "${{ matrix.service }}/Server" ]; then
+            echo "📦 Installing ${{ matrix.service }}..."
+            cd "${{ matrix.service }}/Server"
+            npm install -f
+            
+            echo "🔒 Encoding ${{ matrix.service }}..."
+            # Run service-specific encoding if encode script exists
+            if [ -f "encode-build.js" ]; then
+              node encode-build.js
+            fi
+            
+            echo "🧹 Cleaning up..."
+            rm -rf node_modules
+            
+            cd ../..
+            echo "✅ ${{ matrix.service }} encoded"
+          fi
+
+      - name: Upload ${{ matrix.service }} artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: encoded-${{ matrix.service }}
+          path: ${{ matrix.service }}/
+          retention-days: 1
+
+  encode-client:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout ${{ github.event.inputs.branch }} branch
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '20.14.0'
+
+      - name: NPM Authenticate
+        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
+
+      - name: Encode Client
+        run: |
+          if [ -d "Facility/Client" ]; then
+            echo "📦 Processing Client..."
+            cd Facility/Client
+            npm install -f
+            
+            echo "🔒 Encoding Client..."
+            if [ -f "encode-build.js" ]; then
+              node encode-build.js
+            fi
+            
+            echo "🧹 Cleaning up..."
+            rm -rf node_modules
+            
+            cd ../..
+            echo "✅ Client encoded"
+          fi
+
+      - name: Upload Client artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: encoded-Client
+          path: Facility/Client/
+          retention-days: 1
+
+  merge-encoded:
+    needs: [encode-services, encode-client]
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout ${{ github.event.inputs.branch }} branch
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Download all encoded artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: encoded-parts/
+
+      - name: Merge encoded services
+        run: |
+          echo "🔄 Merging encoded services..."
+          
+          # Copy each encoded service back to its location
+          for service in Facility Asset Users WorkOrder Minio Employee Warehouse; do
+            if [ -d "encoded-parts/encoded-$service" ]; then
+              echo "Copying $service..."
+              rm -rf "$service"
+              cp -r "encoded-parts/encoded-$service" "$service"
+            fi
+          done
+          
+          # Copy encoded client
+          if [ -d "encoded-parts/encoded-Client" ]; then
+            echo "Copying Client..."
+            rm -rf "Facility/Client"
+            cp -r "encoded-parts/encoded-Client" "Facility/Client"
+          fi
+          
+          # Clean up encoded-parts directory
+          rm -rf encoded-parts
+          
+          echo "✅ All services merged"
+
+      - name: Upload complete encoded artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: encoded-application
+          path: |
+            .
+            !.git
+          retention-days: 1
+
+  create-release:
+    needs: merge-encoded
+    runs-on: ubuntu-22.04
+    outputs:
+      upload_url: ${{ steps.create_release.outputs.upload_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Create Release
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          tag_name: "${{ github.event.inputs.version }}"
+          release_name: "${{ github.event.inputs.version }}"
+          draft: false
+          prerelease: false
+          commitish: ${{ github.event.inputs.branch }}
+
+
+  upload-application:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download encoded artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: encoded-application
+
+      - name: Create and upload application.zip
+        run: zip -r application.zip . -x ".git/*"
+
+      - name: Upload application.zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ needs.create-release.outputs.upload_url }}
+          asset_path: ./application.zip
+          asset_name: application.zip
+          asset_content_type: application/zip
+
+  upload-services:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        service:
+          - { name: "Client", path: "Facility/Client" }
+          - { name: "Facility", path: "Facility/Server" }
+          - { name: "Asset", path: "Asset/Server" }
+          - { name: "Users", path: "Users/Server" }
+          - { name: "WorkOrder", path: "WorkOrder/Server" }
+          - { name: "Minio", path: "Minio/Server" }
+          - { name: "Employee", path: "Employee/Server" }
+          - { name: "Warehouse", path: "Warehouse/Server" }
+          - { name: "Announcement", path: "Announcement/Server" }
+          - { name: "NotificationService", path: "NotificationService/Server" }
+          - { name: "wintegration", path: "wintegration/Server" }
+    steps:
+      - name: Download encoded artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: encoded-application
+
+      - name: Create ${{ matrix.service.name }}.zip
+        run: |
+          if [ -d "${{ matrix.service.path }}" ]; then
+            echo "📦 Creating ${{ matrix.service.name }}.zip..."
+            zip -r ${{ matrix.service.name }}.zip ${{ matrix.service.path }}
+          else
+            echo "⚠️ Directory ${{ matrix.service.path }} not found, skipping"
+            exit 0
+          fi
+
+      - name: Upload ${{ matrix.service.name }}.zip
+        if: hashFiles(matrix.service.path) != ''
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        with:
+          upload_url: ${{ needs.create-release.outputs.upload_url }}
+          asset_path: ./${{ matrix.service.name }}.zip
+          asset_name: ${{ matrix.service.name }}.zip
+          asset_content_type: application/zip

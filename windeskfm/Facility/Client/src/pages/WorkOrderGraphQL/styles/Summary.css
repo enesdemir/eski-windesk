@@ -1,0 +1,61 @@
+.summary-card .p-inputtext {
+  width: 100%;
+}
+
+.summary-card .p-calendar {
+  width: 100%;
+}
+
+.component-box {
+  padding-right: 0 !important;
+}
+
+.component-box .component-input {
+  width: 100%;
+}
+
+.component-box .component-input .p-inputtext {
+  border-radius: 0;
+}
+
+.status-box {
+  padding-left: 0 !important;
+}
+
+.status-box button {
+  color: white;
+}
+
+.status-box button {
+  width: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.component-title {
+  padding-bottom: 0 !important;
+}
+
+.status-title {
+  padding-bottom: 0 !important;
+}
+
+.maintenance-progress-bar {
+  padding-top: 3.64rem;
+  text-align: -webkit-center
+}
+
+.maintenance-progress-bar .p-progressbar {
+  height: 2.5rem !important;
+  border-radius: 0.42857rem !important;
+  border: 1px solid var(--bluegrey-300, #9FA9B7);
+  background: white !important;
+  width: 17.71429rem !important;
+}
+
+.maintenance-progress-bar .p-progressbar-value {
+  background: #bd84f7;
+}
+
+.maintenance-progress-bar .p-progressbar-label {
+  color: white;
+}

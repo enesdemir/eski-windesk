@@ -1,0 +1,39 @@
+//Main colors for the app
+
+//You can import from a scss (generalDialog.scss and etc.) file like this: i@import "../../../values/colors.scss";
+
+//And use it in related scss file (generalDialog.scss and etc.) like this:
+// .example-usage{
+//     background-color: $helpDark;
+// }
+
+//And for using this .example-usage inside compoennt you need to import the scss file and write a class name to the div that you want to change the style
+//example:
+//<div className="example-usage"> <p>Hello Beauty<p> <div>
+
+$bluegray_900: #282e38;
+$bluegray_800: #37404c;
+$bluegray_700: #465161;
+$bluegrey_300: #9fa9b7; 
+$blue_grey_001: #f4f4f4;
+$gang_grey: #F8F9FA;
+$blue_grey_002: #e0e2e3;
+$blue_grey_004: #bcbfc2;
+$white: #ffffff;
+$cyan_200: #94e0ed;
+$primaryLight: #5897f0;
+$primaryDark: #2563eb;
+$successDark: #29c76f;
+$successLigth: #60d38d;
+$secondaryDark: #64748b;
+$secondaryLight: #8e9aac;
+$dangerLight: #ef787a;
+$dangerDark: #ef4444;
+$warningDark: #f59e0b;
+$warningLight: #f2bf6a;
+$helpDark: #a855f7;
+$helpLight: #bd84f7;
+$babyBlue: #8eb6f8;
+
+$yellow_400: #f9cc55;
+$yellow_300:#fbd87d;

@@ -1,0 +1,360 @@
+{
+    "TRANSACTION_ID": "a6203e79-326f-4bd3-9842-86b4467a2ad1", // Her request için oluşturulmuş unique number, response'da da gelmesini bekliyoruz
+    "TRANSACTION_TYPE": "1", //1 Create, 2 Update, 3 Block, 4 Unblock
+    "MASTER_DATA": {
+        "MAHAL": {
+            "ACC_FIRM": {},
+            "ARCH_REL": {},
+            "ARCH_RELMS": {},
+            "CHARACT": {},
+            "CONDITION": {},
+            "COND_CALC": {},
+            "COSETTLE_PARAM": {
+                "OBJECT_TYPE": "",
+                "OBJECT_ID": "",
+                "SETTLEMENT_PROFILE": "",
+                "STRATEGY_SEQUENCE": "",
+                "ALLOCATION_STRUCTURE": "",
+                "SETTLEMENT_COST_ELEMENT": "",
+                "SOURCE_STRUCTURE": "",
+                "ASVAL_DATE": "0000-00-00",
+                "PA_TRANSFER_STRUCTURE": "",
+                "ENTERED_BY": "",
+                "CREATED_ON": "0000-00-00",
+                "LAST_CHANGED_BY": "",
+                "CHANGED_ON": "0000-00-00",
+                "INCORRECT_UPDATE": "",
+                "YEAR_LAST_USED": "0000",
+                "PERIOD_LAST_USED": "000",
+                "TIME_CREATED": 0,
+                "SETTLEMENT_RULE_TEXT": ""
+            },
+            "COSETTLE_RULE": {},
+            "EXTENSION_OUT": [
+                {
+                    "STRUCTURE": "ZZMHLKD", //(sap deki field adı)
+                    "VALUEPART1": "1-14-28-001-10062", //Mahal Unique ID(Bölge ID-BlokGrup ID- Blok Id- Kat ID- Sap Code)
+                    "VALUEPART2": "",
+                    "VALUEPART3": "",
+                    "VALUEPART4": ""
+                }
+            ],
+            "INFRASTRUCTURE": {},
+            "MEASPT": {},
+            "MEASPT_REL": {},
+            "MEASUREMENT": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "MEASUREMENT": "A001", // Brüt m2'yi ifade ediyor. Listesi ayrıca yollanacak
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "VALUE_AVAIL": 100, //Değeri
+                    "UNIT": "M2", // Ölçüm birimi
+                    "UNIT_ISO": "MTK",
+                    "VALUE_SET_MANUALLY": "",
+                    "VALUE_IS_HIERARCHICAL": "",
+                    "TOTAL_MEASUREMENT": ""
+                }
+            ],
+            "OBJECT_ADDRESS": [],
+           
+            "OCCUPANCY": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "OCCUPANCY_FROM": "2024-07-31",
+                    "OCCUPANCY_TO": "2046-10-25",
+                    "VACANCY_REASON": "",
+                    "IS_VACANT": "X",
+                    "INFLUENCE_FOR_RENTAL": "0",
+                    "INFLUENCE_FOR_RENEWAL": "0",
+                    "TERM_NO": "",
+                    "OCCUPANCY_OBJECT_TYPE": "",
+                    "OCCUPANCY_OBJECT_ID": "",
+                    "RESERVING_OBJECT_TYPE": "",
+                    "RESERVING_OBJECT_ID": "",
+                    "NOTIFICATION_DATE": "0000-00-00",
+                    "LATEST_CONTRACT_END_DATE": "0000-00-00",
+                    "CN_OFFER_ID": ""
+                }
+            ],
+            "OPTION_RATE": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "OPTION_METHOD": "Y",
+                    "OPTION_RATE": 0,
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "OPTION_RATE_DELETE": ""
+                }
+            ],
+            "PARTNER": {},
+            "RENTAL_OBJECT": {
+                "COMP_CODE": "1000",
+                "BUSINESS_ENTITY": "00001000",
+                "RENTAL_OBJECT": "00010062", //SAP Code (Baştaki 0'ları silebilirsiniz) 
+                "RENTAL_OBJECT_TYPE": "RU",
+                "USAGE_TYPE": "0002", //İhtiyaç olursa Liste olarak verebiliriz
+                "POOL_SPACE": "",
+                "IDENT_OBJECT_TYPE": "IM",
+                "IDENT_KEY": "1000/1000/10062",
+                "CREATION_USER": "WEB-USER",
+                "CREATION_DATE": "2024-09-17",
+                "CREATION_TIME": "16:09:28",
+                "LASTCHANGE_USER": "ESANCAK",
+                "LASTCHANGE_DATE": "2024-10-23",
+                "LASTCHANGE_TIME": "11:14:14",
+                "RENTAL_OBJECT_TEXT": "AVM TVF K2 261", //Mahal Display Name
+                "PROPERTY": "",
+                "BUILDING": "10000005",
+                "RENTAL_UNIT_OLD_SYSTEM": "TVF-K2K3-1K-04", //Eski Mahal Kodu(Dokümanda geçen)
+                "INITIAL_USAGE_DATE": "0000-00-00",
+                "SUBSEQUENT_RENTAL_DATE": "0000-00-00",
+                "RESERVED_FROM": "0000-00-00",
+                "RESERVED_TO": "0000-00-00",
+                "BUILDING_PART": "",
+                "REPR_LIST_OF_RENTS": "",
+                "FIXTURES_FITTINGS_CATEGORY": "",
+                "LOCATION_CLASS": "",
+                "INCR_OR_REDUCT_TO_REP_RENT": 0,
+                "BASE_VAL_FOR_GROUPING_IN_RLR": "",
+                "PERC_VAL_FOR_GROUPING_IN_RLR": 0,
+                "PERCENTAGE_RATE_INCREASE": 0,
+                "RSN_FOR_VARIANCE_IN_PERC_INC": "",
+                "PARKING_SPACE_NO": "",
+                "IS_SEPARATE_OWNERSHIP": "",
+                "FLOOR": "001", //Kat ID
+                "FLOOR_TEXT": "1. ARA KAT", //Kat Display Name
+                "LOCATION_ON_FLOOR": "",
+                "TOP_FLOOR": "000",
+                "MODERNIZATION_DATE": "0000-00-00",
+                "IS_COMMON_USAGE_POSSIBLE": "",
+                "FIRST_POSTING_DATE": "0000-00-00",
+                "AUTHORIZATION_GROUP": "",
+                "HAS_CURR_OCC_PRINC": "",
+                "BUILDING_AGE_CATEGORY": "",
+                "SIZE_CLASS": "",
+                "REPR_LIST_OF_RENTS_LABEL": "",
+                "OBJECT_VALID_FROM": "2024-07-31",
+                "OBJECT_VALID_TO": "2046-10-25",
+                "REAL_VALID_FROM": "2024-07-31",
+                "REAL_VALID_TO": "2046-10-25",
+                "RESPONSIBLE": "WEB-USER",
+                "STAT_PROF": "IS_RE_04",
+                "CASH_FLOW_LOCKED_TO_DATE": "0000-00-00",
+                "NOT_CONSIDER_RE_SEARCH": "",
+                "NEIGHBORHOOD_01": "",
+                "NEIGHBORHOOD_02": "",
+                "NEIGHBORHOOD_03": "",
+                "IS_COMMON_PROPERTY": "",
+                "MANDATE_OBJECT_ID": "",
+                "MANDATE_MNG_OBJECT_ID": "",
+                "MANDATE_CR_OBJECT_ID": "",
+                "USES_REPR_LIST_OF_RENTS": "",
+                "CASH_FLOW_START_DATE": "2024-07-31",
+                "POSTING_START_DATE": "0000-00-00",
+                "OFFERED_OBJECT_ID": "00000000000000000042",
+                "OFFERED_OBJECT_EXT_ID": ""
+            },
+            "RENT_OBJ_REL": {},
+            "RESUBM_DATE": {},
+            "RESUBM_RULE": {},
+            "RETURN": {},
+            "STATUS": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "STAT_PROF": "",
+                    "STATUS_TEXT": "ONAY",
+                    "STATUS_DSCR": "Onaylandı",
+                    "LANGU": "T",
+                    "LANGU_ISO": "TR",
+                    "INACTIVE": "",
+                    "IS_SYSTEM_STATUS": "X"
+                },
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "STAT_PROF": "",
+                    "STATUS_TEXT": "YRTL",
+                    "STATUS_DSCR": "Yaratıldı",
+                    "LANGU": "T",
+                    "LANGU_ISO": "TR",
+                    "INACTIVE": "",
+                    "IS_SYSTEM_STATUS": "X"
+                }
+            ],
+            "TERM_ADJUSTMENT": {},
+            "TERM_ORG_ASSIGNMENT": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "TERM_NO": "",
+                    "TERM_TEXT": "<Standart>",
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "BUS_AREA": "",
+                    "PROFIT_CTR": "",
+                    "TAXJURCODE": "",
+                    "FUND": "",
+                    "FUNDS_CTR": "",
+                    "CMMT_ITEM": "",
+                    "FUNC_AREA": "",
+                    "GRANT_NBR": "",
+                    "MEASURE": "",
+                    "BUDGETPERIOD": ""
+                }
+            ],
+            "TERM_PAYMENT": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "TERM_NO": "",
+                    "TERM_TEXT": "<Standart>",
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "PYMT_METH": "",
+                    "PMNT_BLOCK": "",
+                    "PMNTTRMS": "",
+                    "HOUSEBANKID": "",
+                    "BANKDETAILID": "",
+                    "NOTETOPAYEE": "",
+                    "DUNN_AREA": "",
+                    "DUNN_BLOCK": "",
+                    "ACC_DET_KEY": "",
+                    "TAX_TYPE": "",
+                    "TAX_GROUP": "",
+                    "IS_GROSS": "",
+                    "PARTNER": "",
+                    "COST_OBJECT_TYPE": "",
+                    "COST_OBJECT_ID": "",
+                    "HOUSEBANK_ACCOUNT": "",
+                    "PYMT_METH_CRMO": "",
+                    "DUNN_KEY": "",
+                    "TAXJURCODE": "",
+                    "CURRENCY_TRANSLATION_RULE": "",
+                    "ISPARTNERBLOCKED": "",
+                    "SEPA_MANDATE_ID": "",
+                    "SEPA_CREDITOR_ID": "",
+                    "TAX_COUNTRY": ""
+                }
+            ],
+            "TERM_RHYTHM": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "TERM_NO": "",
+                    "TERM_TEXT": "<Standart>",
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "FREQUENCY": "001",
+                    "FREQUENCY_UNIT": "0",
+                    "STARTING_WEEK": "7",
+                    "STARTING_MONTH": "14",
+                    "CONDITION_AMOUNT_REF": "3",
+                    "CONDITION_AMOUNT_DIFF": "0",
+                    "PRO_RATA_METHOD": "0",
+                    "PRO_RATA_METHOD_CALCULATION": "0",
+                    "PAYMENT_FORM": "0",
+                    "FREQUENCY_START": "0000-00-00",
+                    "DUE_DATE_CORR_RULE": "",
+                    "DUE_DATE_CORR_DAY": 0,
+                    "DUE_DATE_CORR_MONTH": 0,
+                    "DUE_DATE_CORR_YEAR": 0,
+                    "DUE_DATE_CORR_CAL": 0,
+                    "DUE_DATE_CORR_UNIT": "00",
+                    "FACTORY_CALENDAR": "",
+                    "DUE_DATE_MOVE_BEGIN": "X",
+                    "DUE_DATE_MOVE_END": "X",
+                    "FIXED_PERIOD": ""
+                }
+            ],
+            "TERM_VACANCY": [
+                {
+                    "OBJECT_TYPE": "IM",
+                    "OBJECT_ID": "1000/1000/10062",
+                    "TERM_NO": "",
+                    "TERM_TEXT": "<Standart>",
+                    "VALID_FROM": "0000-00-00",
+                    "VALID_TO": "9999-12-31",
+                    "COST_OBJECT_TYPE": "",
+                    "COST_OBJECT_ID": ""
+                }
+            ]
+        },
+        "BLOKGRUP": {
+            "COMP_CODE": "1000",
+
+
+            "BUSINESS_ENTITY": "00000001", //Bölge ID (Baştaki 0'lar silinecek)
+            "BUSINESS_ENTITY_TEXT": "TVF", // Bölge Display Name
+
+            
+            "BUILDING": "10000005",
+            "IDENT_OBJECT_TYPE": "IB",
+            "IDENT_KEY": "1000/1000/10000005",
+            "CREATION_USER": "EESIRGEN",
+            "CREATION_DATE": "2024-07-17",
+            "CREATION_TIME": "16:09:09",
+            "LASTCHANGE_USER": "ESANCAK",
+            "LASTCHANGE_DATE": "2024-10-18",
+            "LASTCHANGE_TIME": "08:05:55",
+            "BUILDING_TEXT": "K2K3 BLOKLAR", //Blok Display Name
+            "BUILDING_TYPE": "14", //Blokgrup ID
+            "BUILDING_TYPE_TEXT": "S BLOKLAR", //Blokgrup Display Name
+            "BUILDING_CONDITION": "00",
+            "CONSTRUCTION_YEAR": "0000-00-00",
+            "MODERNIZATION_YEAR": "0000-00-00",
+            "RECONSTRUCTION_YEAR": "0000-00-00",
+            "BEGIN_CONSTRUCTION_YEAR": "0000-00-00",
+            "READY_FOR_OCCUPANCY_DATE": "0000-00-00",
+            "COMPLETION_DATE": "0000-00-00",
+            "FINAL_INSPECTION_DATE": "0000-00-00",
+            "PLANNING_INQUIRY_DATE": "0000-00-00",
+            "PRIOR_NOTICE_DATE": "0000-00-00",
+            "BUILDING_PERMIT_APPLIC_DATE": "0000-00-00",
+            "BUILDING_PERMIT_DATE": "0000-00-00",
+            "TRANSF_USE_AND_ENCUMBR_DATE": "0000-00-00",
+            "SALE_DATE": "0000-00-00",
+            "PLANNED_SALE_DATE": "0000-00-00",
+            "USAGE_END_DATE": "0000-00-00",
+            "BUILDING_PERMIT_NOTE": "28", //Blok ID
+            "BUILDING_VALUE": 0,
+            "CURRENT_BUILDING_VALUE": 0,
+            "AMOUNT_PER_VOLUME": 0,
+            "HAS_HIST_SITE_PROTECTION": "",
+            "ASSESSMENT_VALUE": 0,
+            "ASSESSMENT_VALUE_YEAR": "0000",
+            "INSURANCE_VALUE": 0,
+            "INSURANCE_VALUE_TYPE": "0",
+            "HERITABLE_BLDG_RIGHT_IND": "",
+            "REPR_LIST_OF_RENTS": "",
+            "LOCATION_CLASS": "",
+            "MAIN_USAGE_TYPE": "",
+            "PUBLIC_FUNDING_FROM": "0000-00-00",
+            "PUBLIC_FUNDING_TO": "0000-00-00",
+            "FLOORS": 400,
+            "BASEMENTS": 0,
+            "TOP_FLOOR": "007",
+            "ELEVATOR_TO_FLOOR": "000",
+            "MUNICIPALITY_KEY": "",
+            "HAS_CURR_OCC_PRINC": "",
+            "UNIT_VOLUME": "M3",
+            "CURRENCY": "TRY",
+            "CURRENCY_ISO": "TRY",
+            "AUTHORIZATION_GROUP": "",
+            "OBJECT_VALID_FROM": "2024-01-01",
+            "OBJECT_VALID_TO": "2047-07-31",
+            "REAL_VALID_FROM": "2024-01-01",
+            "REAL_VALID_TO": "2047-07-31",
+            "RESPONSIBLE": "EESIRGEN",
+            "STAT_PROF": "IS_RE_02",
+            "MANDATE_OBJECT_ID": "",
+            "MANDATE_MNG_OBJECT_ID": "",
+            "MANDATE_CR_OBJECT_ID": "",
+            "USES_REPR_LIST_OF_RENTS": ""
+        }
+    }
+}

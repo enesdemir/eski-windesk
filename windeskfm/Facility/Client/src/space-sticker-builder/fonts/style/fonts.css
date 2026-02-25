@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'Adobe Arabic Bold';
+  src: url('./AdobeArabicBold.ttf');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham XNarrow Bold';
+  src: url('./GothamXNarrow-Bold.ttf');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham Narrow Medium';
+  src: url('./GothamNarrow-Medium.ttf');
+  font-weight: normal;
+  font-style: normal;
+}

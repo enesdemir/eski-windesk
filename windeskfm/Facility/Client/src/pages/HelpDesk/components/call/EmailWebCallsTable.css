@@ -1,0 +1,35 @@
+
+.call-row-yellow {
+  background-color: #fff3cd !important;
+}
+
+.call-row-red {
+  background-color: #f8d7da !important;
+}
+
+.call-row-danger {
+  background-color: #cc4b58 !important;
+  color: white !important;
+}
+
+.call-row-normal {
+  background-color: transparent !important;
+}
+
+/* Hover*/
+.call-row-yellow:hover {
+  background-color: #ffeaa7 !important;
+}
+
+.call-row-red:hover {
+  background-color: #fab1a0 !important;
+}
+
+.call-row-danger:hover {
+  background-color: #c82333 !important;
+  color: white !important;
+}
+
+.call-row-normal:hover {
+  background-color: #f5f5f5 !important;
+}

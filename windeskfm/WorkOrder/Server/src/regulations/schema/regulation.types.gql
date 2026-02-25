@@ -1,0 +1,24 @@
+scalar IntOrString
+
+type Regulation {
+  id: Int
+  labels: [String]
+  properties: RegulationProperties
+}
+
+type RegulationProperties {
+  description: String
+  className: String
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: LocalDateTime
+  isDeleted: Boolean  isCanceled: Boolean
+  canDelete: Boolean
+  id: String
+  tag: [String]
+  key: String
+  updatedAt: LocalDateTime
+  canDisplay: Boolean
+  name: String
+}

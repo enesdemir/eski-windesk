@@ -1,0 +1,122 @@
+.stock-threshold-alarm-icon .p-button-icon {
+  font-size: 1.35rem;
+}
+
+.tag-field ul.p-inputtext.p-chips-multiple-container {
+        width: 100% !important;
+    
+}
+.p-disabled {
+  pointer-events: none;
+  background-color: #f1f1f1;
+  color: #999;
+}
+
+.p-treetable {
+    .p-treetable-tbody > tr {
+        &.parent-node-row {
+            cursor: default !important;
+            
+            td {
+                cursor: default !important;
+            }
+            
+            &.p-highlight {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            
+            &:hover {
+                background: transparent !important;
+            }
+            
+            &:focus,
+            &:focus-within {
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            
+            td {
+                &:focus,
+                &:focus-within {
+                    outline: none !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                }
+            }
+        }
+    }
+}
+
+.invoice-header {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+}
+
+.invoice-company .company-name {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.invoice-title {
+    font-size: 2rem;
+    text-align: right;
+}
+ .invoice-details {
+    width: 15rem;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+.invoice-details .invoice-label {
+    text-align: left;
+    font-weight: 700;
+}
+ .invoice-details .invoice-value {
+    text-align: right;
+}
+
+.invoice-header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.invoice-title {
+  font-size: 1.6rem;
+  // letter-spacing: 0.18em;
+  // text-transform: uppercase;
+  color: #111827;
+  margin-bottom: 2rem
+}
+
+.invoice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+
+
+.invoice-meta-label {
+  font-weight: bold;
+  // color: #6b7280;
+  // text-transform: uppercase;
+  text-align: left;
+  
+}
+
+.invoice-meta-value {
+  color: #111827;
+  float: right;
+}
+
+/* Divider */
+.invoice-header-divider {
+  margin-bottom: 4rem !important;
+}
+

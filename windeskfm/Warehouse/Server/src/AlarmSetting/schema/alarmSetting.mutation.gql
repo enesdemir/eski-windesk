@@ -1,0 +1,10 @@
+type Mutation {
+  createAlarmSetting(input: CreateAlarmSettingInput): CreateAlarmSettingResponse
+  # test(input: TestInput): CreateAlarmSettingResponse
+}
+
+input TestInput {
+  assetReferenceId: String
+  warehouseUid: String
+  amount: String
+}

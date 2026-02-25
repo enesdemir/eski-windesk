@@ -1,0 +1,243 @@
+.call-center-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  padding: 20px;
+}
+
+.call-center-cards-wrapper {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  height: 80vh;
+  min-height: 600px;
+}
+
+.call-info-card,
+.case-record-card,
+.operations-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  min-height: 88vh; /* Changed from 100vh to accommodate all call record fields */
+  max-height: 88vh; /* Add max-height to prevent overflow */
+  display: flex;
+  flex-direction: column;
+}
+
+.call-info-card {
+  flex: 0 0 280px;
+  overflow-y: auto; /* Add vertical scroll for overflow content */
+}
+
+/* Custom scrollbar styling for call-info-card */
+.call-info-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.call-info-card::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.call-info-card::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.call-info-card::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.case-record-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.operations-card {
+  flex: 0 0 280px;
+  overflow: auto;
+}
+
+.call-status-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.call-center-container .p-card {
+  border: none;
+  box-shadow: none;
+}
+
+.call-center-container .p-card .p-card-body {
+  padding: 0;
+}
+
+.call-center-container .p-card .p-card-content {
+  padding: 0;
+}
+
+.call-center-container .p-inputtext {
+  border: 1px solid #ddd;
+  /* border-radius: 8px; */
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.call-center-container .p-inputtext:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+.call-center-container .p-inputtextarea {
+  border: 1px solid #9fa9b7;
+  /* border-radius: 8px; */
+  padding: 12px 16px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.call-center-container .p-treeselect {
+  border: 1px solid #9fa9b7;
+  font-size: 14px;
+  padding: 0.5rem !important;
+}
+
+.call-center-container .p-treeselect:not(.p-disabled).p-focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+.call-center-container .p-dropdown {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.call-center-container .p-dropdown:not(.p-disabled).p-focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+.call-center-container .p-calendar {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.call-center-container .p-calendar:not(.p-disabled).p-focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+.call-center-container .p-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* .call-center-container .p-dynamic-button {
+  background: transparent;
+  border: 2px solid #1976d2;
+  color: #1976d2;
+} */
+
+.call-center-container .p-button.p-button-outlined:hover {
+  background: #1976d2;
+  color: white;
+}
+
+.call-center-container .p-button.p-button-secondary {
+  background: #6c757d;
+  border-color: #6c757d;
+}
+
+.call-center-container .p-button.p-button-secondary.p-button-outlined {
+  background: transparent;
+  border: 2px solid #6c757d;
+  color: #6c757d;
+}
+
+.call-center-container .p-button.p-button-secondary.p-button-outlined:hover {
+  background: #6c757d;
+  color: white;
+}
+
+.call-center-container .p-avatar {
+  transition: all 0.3s ease;
+}
+
+.call-center-container .p-avatar:hover {
+  transform: scale(1.05);
+}
+
+.call-center-container h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.call-center-container .text-green-500 {
+  color: #22c55e !important;
+}
+
+.call-center-container .text-sm {
+  font-size: 12px;
+  color: #666;
+}
+
+.call-center-container .p-button-text {
+  color: #333;
+  background: transparent;
+  border: none;
+  padding: 8px;
+}
+
+.call-center-container .p-button-text:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 1024px) {
+  .call-center-container {
+    padding: 10px;
+  }
+
+  .call-center-cards-wrapper {
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+    gap: 15px;
+  }
+
+  .call-info-card,
+  .case-record-card,
+  .operations-card {
+    flex: none;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .call-info-card,
+  .operations-card {
+    flex: none;
+  }
+
+  .case-record-card {
+    flex: none;
+  }
+
+  .layout-wrapper.layout-horizontal .layout-content-wrapper .viewname {
+    padding-bottom: 0 !important;
+  }
+}
+
+.issue-request-type-search-wrapper .dropdown-no-right-radius .p-dropdown {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.issue-request-type-search-wrapper .dropdown-no-right-radius .p-dropdown .p-dropdown-clear-icon {
+  right: 3rem !important;
+}
+

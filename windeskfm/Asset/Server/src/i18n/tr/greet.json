@@ -1,0 +1,41 @@
+{
+  "HELLO_MESSAGE": "Merhaba {username}",
+  "FACILITY_NOT_FOUND": "#{id} no lu tesis bulunamadı",
+  "FACILITY_STRUCTURE_NOT_FOUND": "#{id} no lu bina bulunamadı",
+  "CLASSIFICATION_NOT_FOUND": " id #{id} no lu sınıflandırma bulunamadı ",
+  "ASSET_NOT_FOUND": " id #{id}no lu asset bulunamadı",
+  "USER_NOT_HAVE_PERMISSION": "Kullanıcı '{username}' bu işlem için izniniz yoktur. Lütfen yöneticinizle irtibata geçiniz.",
+  "OBJECTID_NOT_VALID": "girdiğiniz ıd #{id} geçerli değil",
+  "GOODBYE_MESSAGE": "İyi günler {username}",
+  "USER_ADDED_PRODUCT": "{0.username} added {1.productName} to cart",
+  "SETUP": {
+    "WELCOME": "Welcome {0.username}",
+    "GOODBYE": "Goodbye {0.username}"
+  },
+  "ARRAY": ["ONE", "TWO", "THREE"],
+  "NODE_HAS_CHILD": "{name} isimli düğüm, alt düğümlere sahip olduğundan siliinemedi.",
+  "NOT_EMPTY": "{property} boş bırakılamaz",
+  "NODE_NOT_FOUND": "node bulunamadı",
+  "IS_STRING": "{property} string bir değer olmalı",
+  "LENGTH": "{property}  en az  {constraints.0} en fazla  {constraints.1} karakterli olmalıdır",
+  "DUBLICATE_ERROR": "girilen değerler  #{errorProperties} sistemde zaten mevcut",
+  "CLASSIFICATION_ALREADY_EXIST":"Bu Classification zaten mevcut.",
+  "CLASSIFICATION_IMPORT_ERROR": "Bu dosya doğru import formatına sahip değil.",
+  "DEFAULT_ERROR":"Bir şeyler yanlış gitti.",
+  "TYPE_ALREADY_EXISTS":"{name} tipi zaten bulunuyor.  Excel satırı: {currentRow}.",
+  "COMPONENT_ALREADY_EXISTS":"{name} komponenti zaten bulunuyor. Excel satırı: {currentRow}.",
+  "COMPONENT_ALREADY_EXIST_INSIDE_A_SYSTEM":"{name} komponenti zaten bu sistemin içinde bulunuyor.",
+  "THERE_ARE_NO_SYSTEM_OR_COMPONENT_OR_BOTH":"sistem yada komponent bulunmamakta",
+  "THERE_ARE_NO_TYPE_OR_COMPONENT_OR_TYPE_ID_IS_WRONG":"tip yada komponent bulunmamakta yada tip id'si yanlış girilmiş",
+  "THERE_IS_NO_TYPE":"{name} isimli tip bulunmamakta.",
+  "COMPONENT_ALREADY_EXISTS_INSIDE_SYSTEM":"{name} isimli komponent systemde bulunmakta",
+  "TYPE_ALREADY_EXISTS_INSIDE_SYSTEM":"{name} isimli tip systemde bulunmakta",
+  "THERE_ARE_NO_SYSTEM_OR_COMPONENT_OR_TYPE_FOR_EXCEL":"Bu sistemin herhangi bir komponenti veya tipi bulunmamakta.",
+  "BLOCK_ALREADY_EXIST":"{name} zaten bu yapıda bulunmakta.",
+  "INVALID_REQUEST":"bu alan üzerinde artık işlem yapılamaz",
+  "NOT_UNIQUE":"{val} zaten mevcut.",
+  "CANNOT_PROCESS_EXTERNAL_NODE":" Entegrasyon ile yaratılan kayıtlarda işlem yapılamaz",
+  "SAP_MATERIAL":"Bu malzeme SAP tarafından oluşmamıştır."
+  
+
+}

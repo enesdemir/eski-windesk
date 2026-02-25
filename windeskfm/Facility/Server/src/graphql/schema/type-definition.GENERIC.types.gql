@@ -1,0 +1,1406 @@
+type Classification {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  createdBy: String
+  description: String
+  infrasParentOf: [Infra!]!
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  parentOfFacilityDocTypesEns: [FacilityDocTypes_en!]!
+  parentOfFacilityDocTypesTrs: [FacilityDocTypes_tr!]!
+  parentOfFacilityFloorTypesEns: [FacilityFloorTypes_en!]!
+  parentOfFacilityFloorTypesTrs: [FacilityFloorTypes_tr!]!
+  parentOfFacilityStatusEns: [FacilityStatus_en!]!
+  parentOfFacilityStatusTrs: [FacilityStatus_tr!]!
+  parentOfFacilityZoneTypesEns: [FacilityZoneTypes_en!]!
+  parentOfFacilityZoneTypesTrs: [FacilityZoneTypes_tr!]!
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type FacilityDocTypesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  facilityDocTypesEnsParentOf: [FacilityDocTypes_en!]!
+  facilityDocTypesTrsParentOf: [FacilityDocTypes_tr!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+}
+
+type FacilityDocTypes_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityDocTypes: [FacilityDocTypesNode!]!
+  realm: String!
+}
+
+type FacilityDocTypes_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityDocTypes: [FacilityDocTypesNode!]!
+  realm: String!
+}
+
+type Contact {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  company: String!
+  country: String!
+  createdAt: DateTime!
+  createdBy: String
+  department: String!
+  description: String
+  email: String!
+  externalIdentifier: String
+  externalObject: String
+  externalSystem: String
+  familyName: String!
+  formTypeId: String
+  givenName: String
+  hasVirtualRelationComponents: [FacilityComponent!]!
+  hasVirtualRelationSpares: [FacilitySpare!]!
+  hasVirtualRelationSystems: [FacilitySystem!]!
+  hasVirtualRelationTypes: [FacilityType!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  manufacturedByTypes: [FacilityType!]!
+  name: String
+  organizationCode: String!
+  phone: String!
+  postalBox: String!
+  postalCode: String!
+  spacesCreatedBy: [Space!]!
+  stateRegion: String!
+  street: String!
+  supplierOfSpares: [FacilitySpare!]!
+  tag: [String]!
+  town: String!
+  updatedAt: DateTime
+  warrantyGuarantorLaborByComponents: [FacilityComponent!]!
+  warrantyGuarantorLaborByTypes: [FacilityType!]!
+  warrantyGuarantorPartsByComponents: [FacilityComponent!]!
+  warrantyGuarantorPartsByTypes: [FacilityType!]!
+  classifiedByContact_en: [OmniClass34_en!]!
+  classifiedByContact_tr: [OmniClass34_tr!]!
+}
+
+type ContactMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  createdBy: String!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+  parentOfContacts: [Contact!]!
+}
+
+type OmniClass34 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+}
+
+type OmniClass34_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass34_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type FacilityComponent {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  contactsHasVirtualRelation: [Contact!]!
+  contactsWarrantyGuarantorLaborBy: [Contact!]!
+  contactsWarrantyGuarantorPartsBy: [Contact!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: Float!
+  referenceLabel: [String]!
+  trId: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualNodeLabels: [String]
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+type FacilitySystem {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  contactsHasVirtualRelation: [Contact!]!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: Float!
+  referenceLabel: [String]!
+  trId: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualNodeLabels: [String]!
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+type ComponentVirtual {
+  id: Int
+  isDeleted: Boolean
+  tagNumber: String
+  key: String
+  isDesigoComponent: Boolean!
+}
+
+type FacilityOperationsMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  createdBy: String!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+  parentOfFacilityOperations: [FacilityOperation!]!
+}
+
+type FacilityOperation {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  createdBy: String
+  description: String
+  formTypeId: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String
+  tag: [String]!
+  updatedAt: DateTime
+  operation_type: String!
+  isDone: Boolean!
+  facilityOperationsMain: FacilityOperationsMain!
+  alarmSuppression: AlarmSuppression!
+}
+
+type AlarmSuppression {
+  id: String!
+  kind: String!
+  cmd: Boolean!
+}
+
+type DivideOperation {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  createdBy: String
+  description: String
+  formTypeId: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String
+  tag: [String]!
+  updatedAt: DateTime
+  operation_type: String!
+  isDone: Boolean!
+  isComponentsChanged: Boolean!
+  divided_space_code: String!
+  new_space_codes: [String!]!
+  facilityOperationsMain: FacilityOperationsMain!
+  changedComponents: [ComponentVirtual!]!
+}
+
+type Building {
+  id: Int
+  labels: [String]
+  address: String!
+  areaMeasurement: Float!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String
+  contractor: String!
+  createdAt: DateTime!
+  description: String!
+  externalFacilityIdentifier: String
+  externalFacilityObject: String
+  externalIdentifier: String
+  externalObject: String
+  externalSiteIdentifier: String
+  externalSiteObject: String
+  externalSystem: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  operator: String!
+  owner: String!
+  phase: String!
+  projectDescription: String!
+  projectName: String!
+  siteDescription: String!
+  siteName: String!
+  status: String
+  tag: [String]!
+  updatedOn: String
+  documentOfDocuments: [Document!]!
+  hasVirtualRelationFaults: [FacilityFault!]!
+  hasVirtualRelationSpares: [FacilitySpare!]!
+  imageOfImages: [Image!]!
+  processedByFaults: [FacilityFault!]!
+  statusByFacilityStatuses: [FacilityStatusNode!]!
+  storedInSpares: [FacilitySpare!]!
+  blocksOfBuilding: [Block!]!
+  floorsOfBuilding: [Floor!]!
+}
+
+type Block {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  description: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  code: String!
+  nodeType: String!
+  tag: [String]
+  hasVirtualRelationFaults: [FacilityFault!]!
+  hasVirtualRelationSpares: [FacilitySpare!]!
+  processedByFaults: [FacilityFault!]!
+  storedInSpares: [FacilitySpare!]!
+  buildingOfBlock: [Building!]!
+  floorsOfBlocks: [Floor!]!
+}
+
+type FacilityStatusNode {
+  id: Int
+  labels: [String]
+  buildingsStatusBy: [Building!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  facilityStatusEnsParentOf: [FacilityStatus_en!]!
+  facilityStatusTrsParentOf: [FacilityStatus_tr!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  spacesStatusBy: [Space!]!
+}
+
+type FacilityStatus_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityStatuses: [FacilityStatusNode!]!
+  realm: String!
+}
+
+type FacilityStatus_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityStatuses: [FacilityStatusNode!]!
+  realm: String!
+}
+
+type FacilityStructure {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  createdBy: String!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type FacilityType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  facilityTypesEnsParentOf: [FacilityTypes_en!]!
+  facilityTypesTrsParentOf: [FacilityTypes_tr!]!
+  isActive: Boolean!
+  isBlocked: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String!
+  parentOfAllowedStructures: [AllowedStructure!]!
+  parentOfFacilityTypeProperties: [FacilityTypeProperty!]!
+}
+
+type FacilityTypeProperty {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  dataType: String!
+  facilityTypesParentOf: [FacilityType!]!
+  index: Float!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  label: String!
+  options: [String]!
+  placeHolder: String!
+  rules: [String]!
+  type: String!
+}
+
+type FacilityTypes_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityTypes: [FacilityType!]!
+  realm: String!
+  typesParentOf: [TypesNode!]!
+}
+
+type FacilityTypes_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityTypes: [FacilityType!]!
+  realm: String!
+  typesParentOf: [TypesNode!]!
+}
+
+type FacilityZoneTypesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  facilityZoneTypesEnsParentOf: [FacilityZoneTypes_en!]!
+  facilityZoneTypesTrsParentOf: [FacilityZoneTypes_tr!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+}
+
+type FacilityZoneTypes_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityZoneTypes: [FacilityZoneTypesNode!]!
+  realm: String!
+}
+
+type FacilityZoneTypes_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityZoneTypes: [FacilityZoneTypesNode!]!
+  realm: String!
+}
+
+type Floor {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  classifiedByFacilityFloorTypes: [FacilityFloorTypesNode!]!
+  code: String
+  createdAt: DateTime!
+  description: String!
+  elevation: String!
+  externalIdentifier: String
+  externalObject: String
+  externalSystem: String
+  hasVirtualRelationFaults: [FacilityFault!]!
+  hasVirtualRelationSpares: [FacilitySpare!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  processedByFaults: [FacilityFault!]!
+  storedInSpares: [FacilitySpare!]!
+  tag: [String]!
+  buildingOfFloor: [Building!]!
+  blockOfFloor: [Block!]!
+  spacesOfFloors: [Space!]!
+}
+
+type OmniClass11 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+}
+
+type OmniClass11_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass11_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type Space {
+  id: Int
+  labels: [String]
+  architecturalCode: String!
+  architecturalName: String!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  createdAt: String
+  createdByContacts: [Contact!]!
+  description: String!
+  documents: String
+  externalIdentifier: String
+  externalObject: String
+  externalSystem: String
+  grossArea: Float
+  hasVirtualRelationFaults: [FacilityFault!]!
+  hasVirtualRelationSpares: [FacilitySpare!]!
+  imageOfImages: [Image!]!
+  images: String
+  isActive: Boolean!
+  isBlocked: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  netArea: Float
+  nodeType: String!
+  processedByFaults: [FacilityFault!]!
+  roomTag: [String]!
+  blocked: Boolean
+  canRent: Boolean
+  updatedOn: String
+  dividedSpaceInto: [Space!]!
+  mergedSpace: [Space!]!
+  storedInSpares: [FacilitySpare!]!
+  tag: [String]!
+  usableHeight: Float!
+  floorOfSpace: [Floor!]!
+  statusByFacilityStatuses: [FacilityStatusNode!]!
+  usageBySpaceUsageTypes: [SpaceUsageType!]!
+  category: [OmniClass13!]!
+  measurement_brut: [SpaceMeasurmentUnit!]!
+  measurement_net: [SpaceMeasurmentUnit!]!
+  phoneNumbers: [String]
+}
+
+type SpaceMeasurmentUnit {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+}
+
+type SpaceUsageType {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  jointSpacesUsageBy: [JointSpace!]!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+  spacesUsageBy: [Space!]!
+}
+
+type SpaceUsageType_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type SpaceUsageType_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type TypesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  createdBy: String
+  description: String
+  infrasParentOf: [Infra!]!
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  parentOfFacilityTypesEns: [FacilityTypes_en!]!
+  parentOfFacilityTypesTrs: [FacilityTypes_tr!]!
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type OmniClass13 {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentCode: String!
+  realm: String!
+}
+
+type OmniClass13_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type OmniClass13_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  realm: String!
+}
+
+type Image {
+  id: Int
+  labels: [String]
+  buildingsImageOf: [Building!]!
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  createdBy: String
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  main: Boolean
+  name: String
+  spacesImageOf: [Space!]!
+  structureKey: String
+  url: String
+}
+
+type FacilityFault {
+  id: Int
+  labels: [String]
+  blocksHasVirtualRelation: [Block!]!
+  blocksProcessedBy: [Block!]!
+  buildingsHasVirtualRelation: [Building!]!
+  buildingsProcessedBy: [Building!]!
+  canDelete: Boolean!
+  createdAt: DateTime!
+  floorsHasVirtualRelation: [Floor!]!
+  floorsProcessedBy: [Floor!]!
+  isDeleted: Boolean!
+  jointSpacesProcessedBy: [JointSpace!]!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  spacesHasVirtualRelation: [Space!]!
+  spacesProcessedBy: [Space!]!
+  trId: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyFieldForTargetDatabase: String!
+}
+
+type FacilityFloorTypesNode {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  facilityFloorTypesEnsParentOf: [FacilityFloorTypes_en!]!
+  facilityFloorTypesTrsParentOf: [FacilityFloorTypes_tr!]!
+  floorsClassifiedBy: [Floor!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  language: String!
+  name: String!
+}
+
+type FacilityFloorTypes_en {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityFloorTypes: [FacilityFloorTypesNode!]!
+  realm: String!
+}
+
+type FacilityFloorTypes_tr {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  classificationsParentOf: [Classification!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  language: String!
+  name: String!
+  parentOfFacilityFloorTypes: [FacilityFloorTypesNode!]!
+  realm: String!
+}
+
+type Document {
+  id: Int
+  labels: [String]
+  buildingsDocumentOf: [Building!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  createdBy: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  structureKey: String!
+  type: String!
+  url: String!
+}
+
+type AllowedStructure {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  facilityTypesParentOf: [FacilityType!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  name: String!
+}
+
+type FacilitySpare {
+  id: Int
+  labels: [String]
+  blocksHasVirtualRelation: [Block!]!
+  blocksStoredIn: [Block!]!
+  buildingsHasVirtualRelation: [Building!]!
+  buildingsStoredIn: [Building!]!
+  canDelete: Boolean!
+  canDisplay: Boolean
+  category: String
+  className: String
+  contactsHasVirtualRelation: [Contact!]!
+  contactsSupplierOf: [Contact!]!
+  count: Float
+  createdAt: DateTime!
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  floorsHasVirtualRelation: [Floor!]!
+  floorsStoredIn: [Floor!]!
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String!
+  measurementUnit: String
+  name: String!
+  partNumber: String
+  referenceId: String!
+  referenceLabel: [String]!
+  setNumber: String
+  spacesHasVirtualRelation: [Space!]!
+  spacesStoredIn: [Space!]!
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String!
+  type: Float
+  updatedAt: DateTime
+  url: String
+  urlType: String
+  virtualNodeLabels: [String]
+  virtualPropertyFieldForTargetDatabase: String
+  wareHousesHasVirtualRelation: [WareHouse!]!
+  wareHousesStoredIn: [WareHouse!]!
+  spareOriginal: JSON
+}
+
+type FacilityWorkSpace {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+}
+
+type StickerTemplate {
+  uid: ID
+  name: String
+  templateSchema: String
+  BackgroundImage: Image
+  isDeleted: Boolean
+  Images: [Image!]!
+}
+
+type FloorPlan {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime
+  planSpaceId: String!
+  mappedSpaces: [MappedSpace!]!
+}
+
+type MappedSpace {
+  id: Int
+  labels: [String]
+  isDeleted: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime
+  coordinates: String!
+  sqft: Float!
+  space: Space!
+  floorPlan: FloorPlan!
+}
+
+type JWT {
+  roles: [String!]!
+}
+
+type Root {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: DateTime!
+  createdBy: String!
+  description: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+  realm: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Infra {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  isDeleted: Boolean!
+  name: String!
+  parentOfClassifications: [Classification!]!
+  parentOfSystemConfigs: [System_Config!]!
+  parentOfTypes: [TypesNode!]!
+  parentOfWareHouses: [WareHouseMain!]!
+  realm: String!
+}
+
+type System_Config {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  createdBy: String
+  description: String
+  infrasParentOf: [Infra!]!
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  parentOfCalendars: [CalendarsMain!]!
+  parentOfJointSpaceConfigs: [JointSpace_Config!]!
+  parentOfLanguageConfigs: [Language_Config!]!
+  parentOfTimeZones: [TimeZonesMain!]!
+  parentOfZoneConfigs: [Zone_Config!]!
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type Language_Config {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  realm: String!
+  systemConfigsParentOf: [System_Config!]!
+}
+
+type JointSpace_Config {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  realm: String!
+  systemConfigsParentOf: [System_Config!]!
+}
+
+type TimeZone {
+  id: Int
+  labels: [String]
+  calendarsCalendartimezoneis: [Calendar!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  default: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  offSet: String!
+  timeZone: String!
+  timeZonesParentOf: [TimeZonesMain!]!
+}
+
+type TimeZonesMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  parentOfTimeZones: [TimeZone!]!
+  realm: String!
+  systemConfigsParentOf: [System_Config!]!
+}
+
+type Calendar {
+  id: Int
+  labels: [String]
+  calendarsParentOf: [CalendarsMain!]!
+  calendartimezoneisTimeZones: [TimeZone!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  code: String!
+  default: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  offDays: String!
+}
+
+type CalendarsMain {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  parentOfCalendars: [Calendar!]!
+  realm: String!
+  systemConfigsParentOf: [System_Config!]!
+}
+
+type JointSpacesMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+}
+
+type JointSpace {
+  id: Int
+  labels: [String]
+  architecturalCode: String!
+  architecturalName: String!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  grossArea: [String]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  jointEndDate: String!
+  jointSpaceTitle: String!
+  jointStartDate: String!
+  key: String!
+  name: String!
+  netArea: [String]!
+  nodeKeys: [String]
+  nodeType: String!
+  processedByFaults: [FacilityFault!]!
+  roomTag: [String]!
+  tag: [String]!
+  updatedAt: DateTime
+  usableHeight: [String]!
+  usageBySpaceUsageTypes: [SpaceUsageType!]!
+}
+
+type WareHouse {
+  id: Int
+  labels: [String]
+  area: Float!
+  authorizedGroupId: [String]!
+  autorizedGroupApplicationGroups: [ApplicationGroup!]!
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  className: String!
+  createdAt: DateTime!
+  createdBy: String!
+  deliveredspareofSpares: [FacilitySpare!]!
+  deliveredResourcesOf: [FacilityResource!]!
+  description: String!
+  endHour: String!
+  fifoLifo: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  startHour: String!
+  storedInSpares: [FacilitySpare!]!
+  storedInResources: [FacilityResource!]!
+  tag: [String]!
+  locationType: [String]
+  type: String!
+  updatedAt: DateTime
+  volume: Float!
+  wareHouseCode: String!
+  IsABuilding: [Building!]!
+  IsABlock: [Block!]!
+  IsASpace: [Space!]!
+  IsAFloor: [Floor!]!
+  IsAJointSpace: [JointSpace!]!
+  Images: [Image!]!
+  Documents: [Document!]!
+  Location: JSON
+}
+
+type WareHouseMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean
+  createdAt: DateTime
+  createdBy: String
+  description: String
+  parentOfWareHouses: [WareHouse!]!
+  infrasParentOf: [Infra!]!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String
+  name: String!
+  nodeType: String
+  realm: String!
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type FacilityUser {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  trId: String!
+  type: String!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  virtualPropertyField: String!
+  wareHousesHasVirtualRelation: [WareHouse!]!
+  wareHousesWarehouseOfficer: [WareHouse!]!
+}
+
+type ApplicationGroup {
+  canDelete: Boolean!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  key: String!
+  referenceId: String!
+  referenceLabel: [String]!
+  updatedAt: DateTime
+  url: String!
+  urlType: String!
+  wareHousesAutorizedGroup: [WareHouse!]!
+}
+
+type FacilityResource {
+  id: Int
+  labels: [String]
+  blocksHasVirtualRelation: [Block!]!
+  blocksStoredIn: [Block!]!
+  buildingsHasVirtualRelation: [Building!]!
+  buildingsStoredIn: [Building!]!
+  canDelete: Boolean!
+  canDisplay: Boolean
+  category: String
+  className: String
+  contactsHasVirtualRelation: [Contact!]!
+  contactsSupplierOf: [Contact!]!
+  count: Float
+  createdAt: DateTime!
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  floorsHasVirtualRelation: [Floor!]!
+  floorsStoredIn: [Floor!]!
+  isActive: Boolean
+  isDeleted: Boolean!
+  key: String!
+  measurementUnit: String
+  name: String!
+  partNumber: String
+  referenceId: String!
+  referenceLabel: [String]!
+  setNumber: String
+  spacesHasVirtualRelation: [Space!]!
+  spacesStoredIn: [Space!]!
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String!
+  type: Float
+  updatedAt: DateTime
+  url: String
+  urlType: String
+  virtualNodeLabels: [String]
+  virtualPropertyFieldForTargetDatabase: String
+  wareHousesHasVirtualRelation: [WareHouse!]!
+  wareHousesStoredIn: [WareHouse!]!
+  resourceOriginal: JSON
+}
+
+type Zone {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  category: String
+  className: String!
+  code: String!
+  createdAt: DateTime!
+  description: String!
+  documents: String
+  images: String
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeKeys: [String]
+  nodeType: String!
+  spaceNames: String!
+  tag: [String]!
+  updatedAt: DateTime
+}
+
+type Zone_Config {
+  id: Int
+  labels: [String]
+  canCopied: Boolean!
+  canDelete: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  isRoot: Boolean!
+  key: String
+  name: String!
+  nodesCanDelete: Boolean!
+  realm: String!
+  systemConfigsParentOf: [System_Config!]!
+}
+
+type ZonesMain {
+  id: Int
+  labels: [String]
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  nodeType: String!
+}

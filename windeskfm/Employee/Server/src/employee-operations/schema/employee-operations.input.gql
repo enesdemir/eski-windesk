@@ -1,0 +1,105 @@
+scalar JSON
+
+input EmployeeInput {
+  employeePropsInput: EmployeePropsInput
+  employeeStatu: String
+}
+
+input EmployeePropsInput {
+  firstName: String!
+  firstName_ar: String
+  lastName: String!
+  lastName_ar: String
+  email: String
+  company: String
+  department: String
+  jobTitle: String!
+  jobTitle_ar: String
+  tag: [String]
+  phone: String!
+  tckn: String
+  gender: String
+  image: String
+  employeeCategoryStr: String
+
+  pidOrder: Float
+  pid: String
+
+  workSpaces: [WorkSpace]
+}
+
+input WorkSpace {
+  workSpaceId: String
+  requestTypes: [RequestType]
+}
+
+input RequestType {
+  id: [String]
+  code: String
+  language: String
+}
+
+input EmployeeDeletingInput {
+  uid: String
+}
+
+input EmployeeUpdatingInput {
+  uid: String
+  employeeProps: EmployeeUpdateProps
+  employeeStatu: String
+  workSpaces: [WorkSpace]
+}
+
+input EmployeeUpdateProps {
+  firstName: String
+  firstName_ar: String
+  lastName: String
+  lastName_ar: String
+  email: String
+  company: String
+  department: String
+  jobTitle: String
+  jobTitle_ar: String
+  tag: [String]
+  phone: String
+  tckn: String
+  gender: String
+  image: String
+  employeeCategoryStr: String
+
+  pidOrder: Float
+  pid: String
+
+  workSpaces: [WorkSpace]
+}
+
+input UserInput {
+  referenceId: String
+  referenceLabel: [String!]
+  url: String
+  urlType: String
+  pid: String
+}
+
+input ImageInput {
+  canDelete: Boolean!
+  canDisplay: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime
+  isActive: Boolean!
+  isDeleted: Boolean!
+  key: String!
+  name: String!
+  url: String!
+}
+
+input CardInput {
+  uid: String!
+  cardNumber: String!
+}
+
+input UpdateCardInput {
+  uid: String!
+  isActive: Boolean
+  deactivationReason: String
+}

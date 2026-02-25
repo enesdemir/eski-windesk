@@ -1,0 +1,22 @@
+input SendSmsInput {
+  phone: String!
+  content: String!
+  person: String!
+  periodUid: String
+  personUid: String
+}
+
+type SendSmsResponse {
+  result: SmsSendResult
+  success: Boolean!
+  message: String!
+  statusCode: Int!
+}
+
+type SmsSendResult {
+  status: String!
+  message: String!
+  person: String!
+  periodUid: String
+  personUid: String
+}

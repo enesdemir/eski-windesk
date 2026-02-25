@@ -1,0 +1,71 @@
+# compiled output
+dist/
+/dist
+/node_modules
+/documentation
+/devops
+/application
+zip/
+*.zip
+
+# Logs
+logs
+*.log
+npm-debug.log*e
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# env
+ .env
+# .env.production
+# .env.development
+.env.signumdemo
+# .env.test
+.env.bak
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+compose/kafka/Kafka
+compose/vault/vault_data
+compose/kafka/JENKINS
+<<<<<<< Updated upstream
+=======
+
+# Database files
+compose/redis-mongo/data/
+*.mdb
+*.ldb
+*.log
+WiredTiger*
+
+# Test reports and generated files
+TestAutomation/**/Test Reports/
+*.pdf
+
+# Generated TypeScript definitions (if auto-generated)
+*.ogm.GENERIC.d.ts
+*Types.d.ts
+>>>>>>> Stashed changes

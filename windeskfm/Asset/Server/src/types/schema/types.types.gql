@@ -1,0 +1,140 @@
+scalar IntOrString 
+scalar DateTime
+
+type Type {
+  id: Int
+  labels: [String]
+  properties: TypeProperties
+  materials: [Material]
+  measurementUnit: MeasurmentUnit
+
+}
+
+type MeasurmentUnit {
+  id: ID
+  labels: [String]
+  properties: MeasurmentUnitProperties
+}
+
+type MeasurmentUnitProperties{
+  code: String
+  name: String
+  language: String
+}
+
+type TypeProperties {
+  nominalLength: IntOrString
+  modelReference: IntOrString
+  color: String
+  documents: String
+  expectedLife: IntOrString
+  replacementCost: IntOrString
+  description: String
+  className: Type
+  sustainabilityPerformance: String
+  externalNode: Boolean
+  accessibilityPerformance: String
+  isActive: Boolean
+  trId: String
+  features: String
+  createdAt: DateTime
+  nominalWidth: IntOrString
+  isDeleted: Boolean
+  warranty: String
+  warrantyDurationLabor: IntOrString
+  finish: String
+  canDelete: Boolean
+  id: String
+  tag: [String]
+  key: String
+  updatedAt: DateTime
+  canDisplay: Boolean
+  warrantyDurationParts: IntOrString
+  images: String
+  superSet: String
+  shape: String
+  nominalHeight: IntOrString
+  modelNo: IntOrString
+  size: String
+  material: String
+  codePerformance: String
+  name: String
+  constituents: String
+  needsWarehouseApproval: Boolean
+}
+
+type Material {
+  id: ID
+  labels: [String!]
+  properties: MaterialProperties
+  wareHouses: [WareHouse]
+}
+
+
+
+type MaterialProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  trId: String
+  tag: [String]
+  count: Float
+  updatedAt: DateTime
+  createdAt: DateTime
+  type: String
+  measurementUnit: String
+  referenceId: String
+}
+
+type WareHouseProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  endHour: String
+  startHour: String
+  createdBy: String
+  fifoLifo: String
+  structureType: String
+  className: String
+  trId: String
+  tag: [String!]
+  area: Int
+  volume: Int
+  width: Int
+  length: Int
+  height: Int
+  updatedAt: DateTime
+  createdAt: DateTime
+  type: String
+  userReferenceId: String
+  wareHouseCode: String
+}
+
+enum WareHouseEnum {
+  Virtual_Warehouse
+  Vehicle_Warehouse
+  Physical_Warehouse
+}
+
+enum FifoLifo {
+  FIFO
+  LIFO
+}
+
+type WareHouse {
+  id: Int
+  labels: [String!]
+  properties: WareHouseProperties
+  relationships: [WareHouseRelationShip]
+}
+
+type WareHouseRelationShip {
+  amount: Float
+  type: String
+  isDeleted: Boolean
+  updatedAt: DateTime
+}

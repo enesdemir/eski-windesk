@@ -1,0 +1,367 @@
+enum SlaTypeEnum {
+  serviceDeficiency
+  usageDeficiencyHalf
+  usageDeficiencyComplete
+}
+type TaskMainType {
+  user: User
+  userGroup: UserGroup
+  calendar: Calendar
+  state: State
+  task: Task
+  workspace: Workspace
+}
+
+type User {
+  createdAt: LocalDateTime
+  urlType: String
+  isDeleted: Boolean  isCanceled: Boolean
+  name: String
+  canDelete: Boolean
+  url: String
+  referenceId: String
+  key: String
+  updatedAt: LocalDateTime
+  referenceLabel: [String]
+}
+
+type UserGroup {
+  createdAt: LocalDateTime
+  urlType: String
+  isDeleted: Boolean  isCanceled: Boolean
+  name: String
+  canDelete: Boolean
+  url: String
+  referenceId: String
+  key: String
+  updatedAt: LocalDateTime
+  referenceLabel: [String]
+}
+
+type TotalCount {
+  low: Int
+  high: Int
+}
+
+type Calendar {
+  start: String
+  end: String
+  title: String
+}
+
+type NextStates {
+  canDisplay: Boolean
+  description: String
+  className: String
+  trId: String
+  createdAt: LocalDateTime
+  isActive: Boolean
+  isDefault: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  isFinalState: Boolean
+  mainStateId: String
+  name: String
+  canDelete: Boolean
+  key: String
+  updatedAt: LocalDateTime
+  id: Int
+  labels: [String]
+  tag: [String]
+}
+
+type State {
+  isDefault: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  name: String
+  canDelete: Boolean
+  isActive: Boolean
+  key: String
+  id: Int
+  nextStates: [NextStates]
+  labels: [String]
+  canDisplay: Boolean
+  description: String
+  className: String
+  trId: String
+  createdAt: LocalDateTime
+  isFinalState: Boolean
+  mainStateId: String
+  updatedAt: LocalDateTime
+  tag: [String]
+}
+
+type Priority {
+  id: Int
+  name: String
+  label: [String]
+}
+
+type TaskRequestType {
+
+  id: Int
+  name: String
+  label: [String]
+}
+
+type CreatedBy {
+  id: String
+  name: String
+  label: [String]
+}
+
+type RequestedSpaces {
+  id: String
+  name: String
+  label: [String]
+}
+
+type RequestedBy {
+  id: String
+  name: String
+  label: [String]
+}
+
+type Task {
+  owner: String
+  canDisplay: Boolean
+  dueDate: LocalDateTime
+  description: String
+  isActive: Boolean
+  trId: String
+  createdAt: LocalDateTime
+  isDeleted: Boolean  isCanceled: Boolean
+  name: String
+  canDelete: Boolean
+  appointmentDate: LocalDateTime
+  key: String
+  updatedAt: LocalDateTime
+  id: Int
+  templatedBy: String
+  user_firstName_lastName: String
+  user: String
+  userId: String
+  priority: Priority
+  requestType: TaskRequestType
+
+  createdBy: CreatedBy
+  requestedSpaces: RequestedSpaces
+  requestedBy: RequestedBy
+  labels: [String]
+}
+
+type Workspace {
+  owner: String
+  createdAt: LocalDateTime
+  canDisplay: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  isArchived: Boolean
+  name: String
+  canDelete: Boolean
+  isActive: Boolean
+  key: String
+  updatedAt: LocalDateTime
+  id: Int
+  labels: [String]
+  workflows: [Int]
+  tag: [String]
+}
+
+type EffortMainType {
+  id: Int
+  label: [String]
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  effortDuration: String
+  description: String
+  effortType: String
+  user: String
+}
+
+type SpareMainType {
+  id: String
+  name: String
+  amount: String
+  measurementUnit: String
+  totalAmount: String
+  materialUsedDate: LocalDateTime
+  user: String
+  label: [String]
+}
+
+type NoteMainType {
+   id: String
+   name: String
+   taskMainObject: TaskMainObject
+   noteDate: LocalDateTime
+   user: String
+}
+type DocumentMainType {
+   id: String
+   name: String
+   taskMainObject: TaskMainObject
+}
+type TaskMainObject {  
+  owner: String
+  key: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  canDelete:Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+}
+
+type ResponseObject{
+  success: Boolean
+}
+
+type FaultTask {
+  id: Int
+  labels: [String]
+  owner: String
+  key: String!
+  isActive: Boolean!
+  isDeleted: Boolean  isCanceled: Boolean!
+  canDisplay: Boolean!
+  canDelete: Boolean!
+  createdAt: LocalDateTime!
+  updatedAt: LocalDateTime!
+  createdAtDate: String!
+  updatedAtDate: String!
+  trId: String!
+  parent: [WorkSpace!]!
+  appointmentDate: LocalDateTime!
+  dueDate: LocalDateTime!
+  name: String!
+  description: String
+  tag: [String]
+  priority: [Priority!]!
+  requestType: [RequestType!]!
+  woCategory: [WoCategory!]!
+  templatedBy: [TaskType!]!
+  dependedOn: [WorkFlow!]!
+  currrentState: [State!]!
+  defaultState: [State!]!
+}
+
+type Priority {
+  code: String
+  name: String
+  language: String
+}
+
+type RequestType {
+  code: String
+  name: String
+  language: String
+}
+
+type WoCategory {
+  code: String
+  name: String
+  language: String
+}
+
+type TaskTypeMain {
+  labels: [String]
+  name: String
+  realm: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+}
+
+type TaskType_tr {
+  labels: [String]
+  name: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  language: String
+  childs: [TaskType!]!
+}
+
+type TaskType_en {
+  labels: [String]
+  name: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  language: String
+  childs: [TaskType!]!
+}
+
+type TaskType {
+  code: String
+  name: String
+  language: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdAtDate: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  key: String
+  owner: String
+  trId: String
+  type: String
+  updatedAt: LocalDateTime
+  updatedAtDate: String
+  childs: [TaskTypeProperty!]!
+}
+
+type TaskTypeProperty {
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: LocalDateTime
+  createdAtDate: String
+  foreignUrl: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  kafkaEvent: String
+  key: String
+  language: String
+  multiLabel: Boolean
+  name: String
+  owner: String
+  trId: String
+  type: String
+  uniqueRel: Boolean
+  updatedAt: LocalDateTime
+  updatedAtDate: String
+  urlType: String
+  variableName: String
+  nodePropArray: [String]
+  relNodeLabel: String
+  relParentNodeLabel: String
+  relatedNode: [String]
+  parent: [TaskType!]!
+}
+
+type WorkFlow {
+  code: String
+  name: String
+  language: String
+}
+
+type State {
+  id: Int
+  labels: [String!]!
+  name: String
+}
+
+type WorkSpace {
+  id: Int
+  labels: [String!]!
+  name: String!
+}
+
+type Folder {
+  id: Int
+  labels: [String!]!
+  name: String!
+}
+
+type Project {
+  id: Int
+  labels: [String!]!
+  name: String!
+}

@@ -1,0 +1,863 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+enum AccessType {
+  MOBILE
+  WEB
+  BOTH
+}
+
+type ActivationKey {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  hash: String
+  customer: String
+  customerStage: String
+  expiresAt: DateTime
+  isUsed: Boolean
+  phoneNumber: String
+  user: [User]
+}
+
+type ActivationKeyProperties {
+  isDeleted: Boolean
+  updatedAt: DateTime
+}
+
+type ActivationKeyResponse {
+  uid: String
+  hash: String
+  customer: String
+  customerStage: String
+  expiresAt: DateTime
+  isUsed: Boolean
+  phoneNumber: String
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+}
+
+input Attribute {
+  key: String
+  value: String
+}
+
+type Classification {
+  uid: String
+  canDelete: Boolean
+  isDeleted: Boolean
+  name: String
+  realm: String
+}
+
+type ClassifiedByProperties {
+  isDeleted: Boolean
+  uid: String
+}
+
+enum ContainerType {
+  WorkSpace
+  Folder
+  Project
+}
+
+input CreateActivationInput {
+  userId: String!
+  customer: String!
+  customerStage: String!
+  phoneNumber: String!
+}
+
+type CreateActivationResponse {
+  data: ActivationKeyResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+scalar Date
+
+scalar DateTime
+
+type Employee {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  pid: String
+  pidOrder: Float
+  parentOfEmployee: EmployeeMain
+  userOfEmployee: User
+}
+
+type EmployeeCategory {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  language: String
+  code: String
+  name: String
+  description: String
+  tag: [String]
+  selectable: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trParentOfEmployeeCategory: EmployeeCategoryTr
+  enParentOfEmployeeCategory: EmployeeCategoryEn
+  arParentOfEmployeeCategory: EmployeeCategoryAr
+  subEmployeeCategories: [EmployeeCategory]
+  mainEmployeeCategories: [EmployeeCategory]
+  employeeCategoryFirstLevel(code: String, language: String): [EmployeeCategory]
+}
+
+type EmployeeCategoryAr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryAr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryEn {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryEn: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryMain {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  parentOfEmployeeCategoryMain: Classification
+  employeeCategoriesTr: [EmployeeCategoryTr]
+  employeeCategoriesEn: [EmployeeCategoryEn]
+}
+
+type EmployeeCategoryTr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  parentOfEmployeeCategoryTr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+input EmployeeInput {
+  referenceId: String
+  referenceLabel: [String!]
+  url: String
+  urlType: String
+  pid: String!
+  pidOrder: Float
+}
+
+type EmployeeMain {
+  uid: ID
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  employies: [Employee]
+}
+
+type EnvironmentConfig {
+  name: String
+  apiUrl: String
+  settings: JSON
+}
+
+input GetSupersetTokenInput {
+  resources: [SupersetResourceInput]
+}
+
+type Groups {
+  id: String
+  uid: ID
+  name: String
+  path: String
+}
+
+type HasMemberProperties {
+  isDeleted: Boolean
+}
+
+type HasVirtualRelationProperties {
+  isDeleted: Boolean
+}
+
+type Image {
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  url: String
+  imageOfUser: User
+}
+
+type ImageOfProperties {
+  isDeleted: Boolean
+}
+
+type InvalidateActivationResponse {
+  data: ActivationKeyResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type Inventory {
+  uid: String
+  labels: [String]
+  hasVirtualRelationSpares: [Spare]
+  hasVirtualRelationResources: [Resource]
+  isDeleted: Boolean
+  name: String
+  storedInSpares: [Spare]
+  storedInResources: [Resource]
+  storedInMaterials: [Material]
+  id: Int
+  properties: InventoryProperties
+  materials: [Material]
+}
+
+type InventoryForResource {
+  labels: [String]
+  properties: InventoryProperties
+  materialsForResource: [MaterialForResource]
+}
+
+type InventoryForResourceStoredInRelationShip {
+  amount: Int
+  reserved: Int
+  usable: Int
+  isDeleted: Boolean
+}
+
+type InventoryProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  createdBy: String
+  trId: String
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type InventoryStoredInRelationShip {
+  amount: Int
+  reserved: Int
+  usable: Int
+  isDeleted: Boolean
+}
+
+scalar JSON
+
+enum LandingPage {
+  DASHBOARD
+  TASKLIST
+  TIMELINE
+  CALENDAR
+}
+
+scalar LocalDateTime
+
+type LoginCredentials {
+  access_token: String
+  expires_in: Int
+  refresh_expires_in: Int
+  refresh_token: String
+  token_type: String
+  session_state: String
+  scope: String
+
+  """
+  BUG: Keycloak expects this field to be in the format: not-before-policy ,
+  However due to the limitations of gql this field returns null
+  """
+  not_before_policy: String
+}
+
+input LoginInput {
+  username: String
+  password: String
+  firebaseToken: String
+}
+
+type MainObject {
+  low: Int!
+  high: Int!
+}
+
+type Material {
+  id: Int
+  uid: String
+  labels: [String]
+  properties: MaterialProperties
+  type: Type
+  inventoryStoredInRelationShip: InventoryStoredInRelationShip
+}
+
+type MaterialForResource {
+  labels: [String]
+  properties: MaterialProperties
+  typeForResource: TypeForResource
+  inventoryForResourceStoredInRelationShip: InventoryForResourceStoredInRelationShip
+}
+
+type MaterialProperties {
+  name: String
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  description: String
+  trId: String
+  tag: [String]
+  count: Int
+  updatedAt: DateTime
+  createdAt: DateTime
+  referenceId: String
+}
+
+type MeasurmentUnit {
+  labels: [String]
+  properties: MeasurmentUnitProperties
+}
+
+type MeasurmentUnitForResource {
+  labels: [String]
+  properties: MeasurmentUnitProperties
+}
+
+type MeasurmentUnitProperties {
+  code: String
+  name: String
+  language: String
+}
+
+"""KULLANMADAN SDL'LERİ GÜNCELLE"""
+type Mutation {
+  createActivation(input: CreateActivationInput!): CreateActivationResponse
+  verifyActivation(input: VerifyActivationInput!): VerifyActivationResponse
+  invalidateActivation(uid: String!): InvalidateActivationResponse
+  employeeCreate(employeeInput: EmployeeInput!): [Employee]
+  UpdateUserDetails(userId: String, updateUserInput: UserInput): User!
+  DeleteUserSession(sessionId: ID): UserSessions
+  ImpersonateUser(uid: String): Void
+  AddUser(addUserInput: UserInput): User!
+  Login(loginInput: LoginInput): LoginCredentials
+  AddEmployeeVirtual(addEmployeeInput: EmployeeInput): Employee!
+}
+
+type MutationResponse {
+  code: String!
+  success: Boolean!
+  message: String!
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+  uid: String
+}
+
+type ParentOfPropertiesWithId {
+  isDeleted: Boolean
+  userId: String
+}
+
+type Query {
+  getEmployeeCategory(code: String): [EmployeeCategory]
+  getPid(employeeCategory: String): String
+  userInventory: Inventory
+  userInventoryForResource: InventoryForResource
+  FindAll: [Role]
+  User(uid: ID): User
+  GetUserContainerGroups(userContainerGroupsInput: UserContainerGroupsInput): [Groups]
+  UserSessions(uid: ID): [UserSessions]
+  UserAttributes(uid: ID): UserAttributes
+  GetSupersetToken(getSupersetTokenInput: GetSupersetTokenInput): SupersetLoginResponse
+}
+
+input RequestType {
+  id: [String]
+  code: String
+  language: String
+}
+
+type RequestTypeMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  requestTypes: [VirtualRequestType]
+}
+
+type Resource {
+  uid: String
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  category: String
+  className: String
+  count: Float
+  createdAt: DateTime
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  inventoriesHasVirtualRelation: [Inventory]
+  inventoriesStoredIn: [Inventory]
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  measurementUnit: String
+  name: String
+  partNumber: String
+  referenceId: Float
+  referenceLabel: [String]
+  setNumber: String
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String
+  type: Float
+  updatedAt: DateTime
+}
+
+type ResourceInventoriesStoredInRelationship {
+  isDeleted: Boolean
+  updatedAt: DateTime
+  amount: Float
+}
+
+type Role {
+  identity: MainObject!
+  labels: [String]
+  properties: RoleProperties
+}
+
+type RoleProperties {
+  code: String
+  name: String
+  displayName: String
+  realm: String
+  key: String
+  isRoot: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  canCopied: Boolean
+  uid: String
+}
+
+type Spare {
+  uid: String
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  category: String
+  className: String
+  count: Float
+  createdAt: DateTime
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  inventoriesHasVirtualRelation: [Inventory]
+  inventoriesStoredIn: [Inventory]
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  measurementUnit: String
+  name: String
+  partNumber: String
+  referenceId: Float
+  referenceLabel: [String]
+  setNumber: String
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String
+  type: Float
+  updatedAt: DateTime
+}
+
+type SpareInventoriesStoredInRelationship {
+  isDeleted: Boolean
+  updatedAt: DateTime
+  amount: Float
+}
+
+type SupersetLoginResponse {
+  token: String
+}
+
+input SupersetResourceInput {
+  id: String
+  type: String
+  uid: String
+}
+
+scalar TimeStampToDate
+
+type Type {
+  id: Int
+  uid: String
+  labels: [String]
+  properties: TypeProperties
+  measurementUnit: MeasurmentUnit
+}
+
+type TypeForResource {
+  labels: [String]
+  properties: TypeProperties
+  measurementUnitForResource: MeasurmentUnitForResource
+}
+
+type TypeProperties {
+  name: String
+}
+
+"""FE KULLANMADAN SDL'LERİ GÜNCELLE"""
+type User {
+  id: Int
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  email: String
+  firstName: String
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  pid: String
+  lastName: String
+  referenceId: String
+  username: String
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  usersParentOf: [UsersMain]
+  inventory: [Inventory]
+  image: [Image]
+  employeCatergories: [EmployeeCategory]
+  employee: [Employee]
+  isSystemUser: Boolean
+  workSpaces: [VirtualWorkSpace]
+  activationKeys: [ActivationKey]
+  isGroupAdmin: Boolean
+  requestTypeCodesByWorkSpace(workSpaceId: String, referenceId: String): [String]
+  requestTypeCodesOfAllUsersByWorkSpace(workSpaceId: String): JSON
+  workStatu: String
+  properties: UserProperties
+}
+
+type UserAttribute {
+  key: String
+  value: String
+}
+
+"""For Keycloak custom attribute operations - Currently not used."""
+type UserAttributes {
+  attributes: [UserAttribute]
+}
+
+input UserContainerGroupsInput {
+  containerId: String
+  containerType: ContainerType
+  userId: String
+}
+
+type UserGroups {
+  groups: [Groups]
+}
+
+"""FE KULLANMADAN SDL'LERİ GÜNCELLE"""
+input UserInput {
+  loginAt: Date
+  logoutAt: Date
+  landingPage: LandingPage = DASHBOARD
+
+  """User Data"""
+  username: String
+  firstName: String
+  lastName: String
+  email: String
+  timeZone: String
+  language: String
+  dateFormat: String
+
+  """User Form Details"""
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  description: String
+  emailVerified: Boolean
+  isActive: Boolean
+  isExternal: Boolean
+  accessType: AccessType
+  gender: String
+  isUpdPasswordEnabled: Boolean
+  isUpdUserLocaleEnabled: Boolean
+  isUpdProfileEnabled: Boolean
+  isVerifyEmailEnabled: Boolean
+  isConfigureOTPEnabled: Boolean
+  isLogoutEnabled: Boolean
+  newAttributes: [Attribute]
+  newPassword: String
+  isTemporary: Boolean
+  pid: String
+  isDeleted: Boolean = false
+  employeeCategoryStr: String
+  imageUrl: String
+  isSystemUser: Boolean
+  workSpaces: [WorkSpace]
+  employeeType: String
+}
+
+type UserOfProperties {
+  isDeleted: Boolean
+}
+
+type UserProperties {
+  """User Data"""
+  username: String
+  firstName: String
+  lastName: String
+  email: String
+  timeZone: String
+  language: String
+  dateFormat: String
+
+  """User Form Details"""
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  description: String
+  emailVerified: Boolean
+  isActive: Boolean
+  isExternal: Boolean
+  accessType: AccessType
+  gender: String
+  createdAt: Date
+  landingPage: LandingPage
+  isUpdPasswordEnabled: Boolean
+  isUpdUserLocaleEnabled: Boolean
+  isUpdProfileEnabled: Boolean
+  isVerifyEmailEnabled: Boolean
+  isConfigureOTPEnabled: Boolean
+  isDeleted: Boolean
+
+  """
+  Notification variables. Needs to be connected to the notification service.
+  """
+  notifyUserConnection: Boolean
+  notifyTimelineVisibility: Boolean
+  notifyMessagePrivacy: Boolean
+  firebaseToken: String
+  imageUrl: String
+  referenceId: String
+}
+
+type UserResponse {
+  uid: String
+  username: String
+  firstName: String
+  lastName: String
+  email: String
+}
+
+type UserSessionClient {
+  id: ID
+  label: String
+}
+
+type UserSessions {
+  id: ID
+  uid: ID
+  username: String
+  userId: ID
+  ipAddress: String
+  start: TimeStampToDate
+  lastAccess: TimeStampToDate
+  rememberMe: Boolean
+  clients: JSON
+}
+
+type UsersMain {
+  uid: ID
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  name: String
+  owner: String
+  parentOfUsers: [User]
+  realm: String
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type UserSummary {
+  id: Int
+  uid: ID
+  email: String
+  firstName: String
+  isDeleted: Boolean
+  lastName: String
+  referenceId: String
+  username: String
+  pid: String
+  isActive: Boolean
+  phone: String
+  employeCatergories: [EmployeeCategory]
+}
+
+type VerificationResult {
+  key: ActivationKeyResponse
+  user: UserResponse
+  environmentConfig: EnvironmentConfig
+}
+
+input VerifyActivationInput {
+  hash: String!
+}
+
+type VerifyActivationResponse {
+  data: VerificationResult
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type VirtualRequestType {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  language: String
+  referenceCode: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  workSpaces: [VirtualWorkSpace]
+  requestTypeMain: RequestTypeMain
+}
+
+type VirtualWorkSpace {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  requestTypes: [VirtualRequestType]
+  workSpaceMain: WorkSpaceMain
+  filteredUsers(workSpaceId: String, referenceIds: [String], requestType: String): [User]
+}
+
+scalar Void
+
+input WorkSpace {
+  workSpaceId: String
+  requestTypes: [RequestType]
+}
+
+type WorkSpaceMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  workSpaces: [VirtualWorkSpace]
+}
+

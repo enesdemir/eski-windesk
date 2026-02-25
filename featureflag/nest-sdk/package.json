@@ -1,0 +1,23 @@
+{
+    "name": "@signumtte/flag-sdk",
+    "version": "2.0.0",
+    "description": "Feature Flag SDK for NestJS with Redis caching and GraphQL integration",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "prepublishOnly": "npm run build"
+    },
+    "dependencies": {
+        "@nestjs/common": "^11.0.9",
+        "@nestjs/core": "^11.0.9",
+        "@nestjs/schedule": "^5.0.1",
+        "axios": "^1.7.9",
+        "ioredis": "^5.5.0"
+    },
+    "devDependencies": {
+        "typescript": "^4.4.3"
+    },
+    "author": "Hadi Alizadeh",
+    "license": "MIT"
+}

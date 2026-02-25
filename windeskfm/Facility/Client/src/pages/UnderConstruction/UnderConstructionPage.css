@@ -1,0 +1,65 @@
+.info-page {
+  background-color: #fff;
+  margin: -28px;
+  min-height: 88vh;
+  height: calc(100vh - 9rem);
+  box-sizing: border-box;
+  min-width: 100%;
+  overflow: hidden;
+  position: fixed;
+}
+
+.info-page-group{
+  margin-top: 5rem;
+  margin-left: 5rem;
+}
+
+.top-text-container {
+  display: flex;
+  width: 67.21429rem;
+  height: 13.92857rem;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 15%;
+}
+
+.top-text {
+  color: var(--secondarydark-64748B, #64748b);
+  text-align: center;
+  font-family: Inter;
+  font-size: 3.42857rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.bottom-text-container {
+  display: flex;
+  width: 67.21429rem;
+  height: 6.28571rem;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bottom-text {
+  color: var(--secondarydark-64748B, #64748b);
+  text-align: center;
+  font-family: Inter;
+  font-size: 1.71429rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  margin-left: 60%;
+  margin-bottom: 20rem;
+}
+
+.info-image-container {
+  width: 102.07143rem;
+  height: 40.92857rem;
+}
+
+.info-image-container img {
+  width: 80%;
+  height: 80%;
+  margin-left: 10%;
+}

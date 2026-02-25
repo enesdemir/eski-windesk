@@ -1,0 +1,18 @@
+type CreateCompanyResponse {
+  data: CreateCompanyInputResponse
+  success: Boolean
+  message: String
+}
+
+type CreateCompanyInputResponse {
+  VKN_TCKN: String
+  commercialTitle: String
+  businessAddress: String
+  taxOffice: String
+  mersisNumber: String
+  chamberRegistrationNumber: String
+  tradeRegistryNumber: String
+  companyType: String
+  phone: String
+  email: String
+}

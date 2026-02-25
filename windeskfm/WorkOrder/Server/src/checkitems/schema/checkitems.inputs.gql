@@ -1,0 +1,47 @@
+scalar JSON
+input CheckItemInput {
+  description: String
+  name: String
+  tag: [String]
+  documentRequired: Boolean
+  isRequired: Boolean
+  photoRequired: Boolean
+  inputType: InputTypeEnum
+  sortUUID: String
+}
+
+input CreateCheckItemInput {
+  checkListId: String!
+  checkItems: [CheckItemInput!]!
+  sortUUID: String
+}
+
+input UpdateCheckItemInput {
+  id: String
+  payload: CheckItemInput
+}
+
+input DeleteCheckItemInput {
+  id: String
+}
+
+input IdLabel {
+  id: Int
+  labels: [String]
+}
+
+input DocumentInput {
+  name: String
+  url: String
+}
+
+input ImageInput {
+  name: String
+  url: String
+}
+
+input CreateCheckItemValueInput {
+  checkListValueId: Int!
+  checkItemId: Int!
+  inputValue: JSON
+}

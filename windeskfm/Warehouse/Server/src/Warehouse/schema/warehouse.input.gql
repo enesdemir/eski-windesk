@@ -1,0 +1,76 @@
+input CreateWarehouseInput {
+  code: String
+  name: String
+  description: String
+  type: String
+  status: Boolean
+  area: Float
+  volume: Float
+  openingTime: String
+  closingTime: String
+  requestType: String
+  spaceKey: String
+  usersUID: [String]
+}
+
+input UpdateWarehouseInput {
+  warehouseUid: ID
+  code: String
+  name: String
+  description: String
+  type: String
+  status: Boolean
+  area: Float
+  volume: Float
+  openingTime: String
+  closingTime: String
+  requestType: String
+  spaceKey: String
+  usersUID: [String]
+}
+input DeleteWarehouseInput {
+  warehouseUid: ID
+}
+input WarehouseOperationInput {
+  operationType: String
+  warehouseUid: String
+  assets: [AssetInput]
+  toWarehouseUid: String
+  fromWarehouseUid: String
+  operationDate: LocalDateTime
+
+  deliveryReason: String
+  documentNo: String
+  deliveryNoteNo: String
+  purchaseRequestNo: String
+  inventoryCountSlipNo: String
+  delivererReferenceId: String
+  deliveredByReferenceId: String
+  supplierCompanyUID: String
+  scrapReason: String
+  spaceKey: String
+  description: String
+  documents: [DocumentInput]
+}
+input DocumentInput {
+  documentUrl: String
+  documentName: String
+  documentType: String
+}
+input AssetInput {
+  assetKey: ID
+  quantity: Int
+  assetType: String
+  LOT: String
+  serialNumber: String
+  expireDate: LocalDateTime
+  assetName: String
+}
+input StockThresholdInput {
+  min: Int
+  max: Int
+  critic: Int
+  alarm: Boolean
+  warehouseUid: String
+  assetReferenceId: String
+}

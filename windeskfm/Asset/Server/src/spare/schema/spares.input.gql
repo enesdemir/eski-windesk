@@ -1,0 +1,47 @@
+input CreateSpareInput {
+  description: String
+  tag: [String]
+  name: String
+  count: Int
+  category: String
+  supplier: String
+  setNumber: String
+  partNumber: String
+  tagNumber: String
+  documents: String
+  images: String
+  externalNode: Boolean
+  parentId: String
+  structure: StructureTypeInput
+}
+
+input StructureTypeInput {
+  id: String
+  label: [String]
+}
+
+input UpdateSpareInput {
+  id: Int
+  labels: [String!]
+  description: String
+  isActive: Boolean
+  tag: [String]
+  name: String
+  category: String
+  setNumber: String
+  partNumber: String
+  tagNumber: String
+  documents: String
+  images: String
+  updatedAt: DateTime
+  trId: String
+}
+
+input SpareAddToWareHouseInput {
+  id: Int
+  labels: [String!]
+  structure: StructureTypeInput
+  count: Int
+  supplier: String
+  externalNode: Boolean
+}

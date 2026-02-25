@@ -1,0 +1,16 @@
+type CreateDebtResponse {
+  data: CreateDebtInputResponse
+  success: Boolean
+  message: String
+  statusCode: Int
+}
+
+type CreateDebtInputResponse {
+  amount: Float
+  spaceUid: String
+  dueDate: LocalDateTime
+  term: String
+}
+type AccrualResponse {
+  message: String
+}

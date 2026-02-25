@@ -1,0 +1,13 @@
+type Query {
+  # User(id: String!): User
+  # GetUserContainerGroups(userContainerGroupsInput:UserContainerGroupsInput):[Groups]
+  # UserSessions(id: String!): [UserSessions]
+  # UserAttributes(id: String!): UserAttributes
+  # GetSupersetToken(getSupersetTokenInput: GetSupersetTokenInput): SupersetLoginResponse
+
+  User(uid: ID): User
+  GetUserContainerGroups(userContainerGroupsInput:UserContainerGroupsInput):[Groups]
+  UserSessions(uid: ID): [UserSessions]
+  UserAttributes(uid: ID): UserAttributes
+  GetSupersetToken(getSupersetTokenInput: GetSupersetTokenInput): SupersetLoginResponse
+}

@@ -1,0 +1,159 @@
+scalar JSON
+
+type JWT {
+  roles: [String]
+}
+
+type Warehouse {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  code: String
+  name: String
+  type: String
+  status: Boolean
+  area: Float
+  volume: Float
+  openingTime: String
+  closingTime: String
+  description: String
+  requestType: String
+  Space: [VirtualSpace]
+  Users: [VirtualUser]
+  Assets: [VirtualAsset]
+  WarehouseOperation: [WarehouseOperation]
+  StockThreshold: [StockThreshold]
+}
+
+type VirtualSpace {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  referenceId: String
+  Warehouse: [Warehouse]
+  WarehouseOperation: [WarehouseOperation]
+  Assets: [VirtualAsset]
+}
+
+type VirtualUser {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  referenceId: String
+  Warehouse: [Warehouse]
+  WarehouseOperation: [WarehouseOperation]
+  Assets: [VirtualAsset]
+}
+
+type VirtualAsset {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  referenceId: String
+  amount: Int
+  LOT: String
+  expireDate: LocalDateTime
+  type: String
+  serialNumber: String
+  Warehouse: [Warehouse]
+  StockThreshold: [StockThreshold]
+  Users: [VirtualUser]
+  Spaces: [VirtualSpace]
+}
+
+type WarehouseOperation {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  assetReferenceId: String
+  assetType: String
+  assetLOT: String
+  assetSerialNumber: String
+  assetExpiredDate: LocalDateTime
+  amount: Int
+  description: String
+  name: String
+  tagNumber: String
+  isActive: Boolean
+  type: String
+  barCode: String
+  unit: String
+  operationDate: LocalDateTime
+  operationType: String
+  warehouseUid: String
+  fromWarehouseUid: String
+  toWarehouseUid: String
+  deliveryReason: String
+  documentNo: String
+  deliveryNoteNo: String
+  purchaseRequestNo: String
+  inventoryCountSlipNo: String
+  delivererReferenceId: String
+  deliveredByReferenceId: String
+  spaceReferenceId: String
+  supplierCompanyUID: String
+  scrapReason: String
+  Warehouse: [Warehouse]
+  Users: [VirtualUser]
+  Spaces: [VirtualSpace]
+  Documents: [Document]
+}
+
+type StockThreshold {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  min: Int
+  max: Int
+  critic: Int
+  alarm: Boolean
+  Warehouse: [Warehouse]
+  Assets: [VirtualAsset]
+  AlarmSettings: [AlarmSetting]
+}
+
+type Document {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  url: String
+  name: String
+}
+
+type AlarmSetting {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trId: String
+  realm: String
+  emailFlag: Boolean
+  smsFlag: Boolean
+  notificationFlag: Boolean
+  thresholdType: String
+  emailUserUids: [String]
+  smsUserUids: [String]
+  notificationUserUids: [String]
+  StockThreshold: [StockThreshold]
+}

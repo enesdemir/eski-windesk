@@ -1,0 +1,6 @@
+scalar JSON
+
+type Mutation {
+  createCall(createCallInput: CreateCallInput!): [Call]!
+  updateCall(updateCallInput: UpdateCallInput!): [Call]!
+}

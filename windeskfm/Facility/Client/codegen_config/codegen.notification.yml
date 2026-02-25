@@ -1,0 +1,17 @@
+overwrite: true
+schema: './codegen_config/schemas/notification.graphql'
+documents: 'src/graphql/**/notification/!(*.d|*.general).{ts,tsx}'
+generates:
+  src/graphql/types/notification.types.d.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+  src/graphql:
+    preset: near-operation-file
+    presetConfig:
+      extension: .hooks.tsx
+      baseTypesPath: types/notification.types.d.ts
+    plugins:
+      - typescript-react-apollo
+    config:
+      importOperationTypesFrom: Types

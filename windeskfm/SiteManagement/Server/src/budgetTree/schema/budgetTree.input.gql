@@ -1,0 +1,4 @@
+input CreateBudgetTreeInput {
+  name: String
+  autoCode: String
+}

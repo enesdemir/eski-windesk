@@ -1,0 +1,10 @@
+scalar JSON
+
+type Mutation {
+    createSla(createSlaInput: CreateSlaInput!): Sla
+    createSubSla(createSubSlaInput: [CreateSubSlaInput]!): [SubSla]
+    
+
+    updateSla(updateSlaInput: UpdateSlaInput!): Sla
+    updateSubSla(updateSubSlaInput: [UpdateSubSlaInput]!): [SubSla]
+}

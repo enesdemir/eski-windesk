@@ -1,0 +1,9 @@
+#!/bin/sh
+BRANCH_NAME=$(git symbolic-ref --short HEAD)
+COMMIT_MSG_FILE=$1
+BRANCH_PREFIX="[${BRANCH_NAME}]"
+
+# Eğer commit mesajı zaten branch ismini içermiyorsa branch ismini ekle
+if ! grep -q "$BRANCH_PREFIX" "$COMMIT_MSG_FILE"; then
+  echo "$BRANCH_PREFIX $(cat "$COMMIT_MSG_FILE")" > "$COMMIT_MSG_FILE"
+fi

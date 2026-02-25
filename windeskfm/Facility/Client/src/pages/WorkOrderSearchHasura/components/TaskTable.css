@@ -1,0 +1,6 @@
+.equal-height .p-datatable-tbody > tr > td {
+    height: auto; /* Otomatik yükseklik */
+    white-space: nowrap; /* Satırı tek satırda tutar */
+    overflow: hidden; /* Taşan içeriği gizler */
+    text-overflow: ellipsis; /* Taşan içeriği üç nokta ile gösterir */
+}

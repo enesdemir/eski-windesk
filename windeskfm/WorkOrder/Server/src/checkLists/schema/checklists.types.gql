@@ -1,0 +1,28 @@
+scalar IntOrString
+
+type CheckList {
+  id: Int
+  labels: [String]
+  properties: CheckListProperties
+}
+
+type CheckListProperties {
+  description: String
+  className: String
+  externalNode: Boolean
+  isActive: Boolean
+  trId: String
+  createdAt: LocalDateTime
+  isDeleted: Boolean  isCanceled: Boolean
+  canDelete: Boolean
+  id: String
+  tag: [String]
+  key: String
+  updatedAt: LocalDateTime
+  canDisplay: Boolean
+  name: String
+  estimatedTime: String
+  timeType: String
+  versionNo: String
+  validityStatus: LocalDateTime
+}

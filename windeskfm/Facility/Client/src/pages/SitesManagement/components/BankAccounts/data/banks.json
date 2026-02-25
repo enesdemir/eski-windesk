@@ -1,0 +1,224 @@
+[
+{
+"uid": "akbank-001",
+"code": "4",
+"name": "AKBANK T.A.Ş.",
+"shortName": "AKBANK T.A.Ş."
+},
+{
+"uid": "aktif-yatirim-002",
+"code": "14",
+"name": "AKTİF YATIRIM BANKASI A.Ş.",
+"shortName": "AKTİF YATIRIM BANKASI A.Ş."
+},
+{
+"uid": "albaraka-turk-003",
+"code": "20",
+"name": "ALBARAKA TÜRK KATILIM BANKASI A.Ş.",
+"shortName": "ALBARAKA TÜRK KATILIM BANKASI A.Ş."
+},
+{
+"uid": "alternatifbank-004",
+"code": "12",
+"name": "ALTERNATİFBANK A.Ş.",
+"shortName": "ALTERNATİFBANK A.Ş."
+},
+{
+"uid": "anadolubank-005",
+"code": "13",
+"name": "ANADOLUBANK A.Ş.",
+"shortName": "ANADOLUBANK A.Ş."
+},
+{
+"uid": "burgan-bank-006",
+"code": "12",
+"name": "BURGAN BANK A.Ş.",
+"shortName": "BURGAN BANK A.Ş."
+},
+{
+"uid": "citibank-007",
+"code": "9",
+"name": "CITIBANK A.Ş.",
+"shortName": "CITIBANK A.Ş."
+},
+{
+"uid": "colendi-bank-008",
+"code": "15",
+"name": "COLENDİ BANK A.Ş.",
+"shortName": "COLENDİ BANK A.Ş."
+},
+{
+"uid": "denizbank-009",
+"code": "13",
+"name": "DENİZBANK A.Ş.",
+"shortName": "DENİZBANK A.Ş."
+},
+{
+"uid": "deutsche-bank-010",
+"code": "11",
+"name": "DEUTSCHE BANK A.Ş.",
+"shortName": "DEUTSCHE BANK A.Ş."
+},
+{
+"uid": "dunya-katilim-011",
+"code": "21",
+"name": "DÜNYA KATILIM BANKASI A.Ş.",
+"shortName": "DÜNYA KATILIM BANKASI A.Ş."
+},
+{
+"uid": "enpara-bank-012",
+"code": "11",
+"name": "ENPARA BANK A.Ş.",
+"shortName": "ENPARA BANK A.Ş."
+},
+{
+"uid": "fibabanka-013",
+"code": "103",
+"name": "FİBABANKA A.Ş.",
+"shortName": "FİBABANKA A.Ş."
+},
+{
+"uid": "fups-bank-014",
+"code": "159",
+"name": "FUPS BANK A.Ş.",
+"shortName": "FUPS BANK A.Ş."
+},
+{
+"uid": "hayat-finans-015",
+"code": "212",
+"name": "HAYAT FİNANS KATILIM BANKASI A.Ş.",
+"shortName": "HAYAT FİNANS KATILIM BANKASI A.Ş."
+},
+{
+"uid": "hsbc-bank-016",
+"code": "123",
+"name": "HSBC BANK A.Ş.",
+"shortName": "HSBC BANK A.Ş."
+},
+{
+"uid": "ing-bank-017",
+"code": "9",
+"name": "ING BANK A.Ş.",
+"shortName": "ING BANK A.Ş."
+},
+{
+"uid": "kuveyt-turk-018",
+"code": "20",
+"name": "KUVEYT TÜRK KATILIM BANKASI A.Ş.",
+"shortName": "KUVEYT TÜRK KATILIM BANKASI A.Ş."
+},
+{
+"uid": "odea-bank-019",
+"code": "14",
+"name": "ODEA BANK A.Ş.",
+"shortName": "ODEA BANK A.Ş."
+},
+{
+"uid": "pttbank-020",
+"code": "PTT",
+"name": "PTTBANK",
+"shortName": "PTTBANK"
+},
+{
+"uid": "qnb-bank-021",
+"code": "11",
+"name": "QNB BANK A.Ş. (QNB Finansbank)",
+"shortName": "QNB BANK A.Ş. (QNB Finansbank)"
+},
+{
+"uid": "rabobank-022",
+"code": "13",
+"name": "RABOBANK A.Ş.",
+"shortName": "RABOBANK A.Ş."
+},
+{
+"uid": "sekerbank-023",
+"code": "5",
+"name": "ŞEKERBANK T.A.Ş.",
+"shortName": "ŞEKERBANK T.A.Ş."
+},
+{
+"uid": "ziraat-bankasi-024",
+"code": "1",
+"name": "T.C. ZİRAAT BANKASI A.Ş.",
+"shortName": "T.C. ZİRAAT BANKASI A.Ş."
+},
+{
+"uid": "turkish-bank-025",
+"code": "9",
+"name": "TURKISH BANK A.Ş.",
+"shortName": "TURKISH BANK A.Ş."
+},
+{
+"uid": "turkland-bank-026",
+"code": "10",
+"name": "TURKLAND BANK A.Ş.",
+"shortName": "TURKLAND BANK A.Ş."
+},
+{
+"uid": "turk-ekonomi-027",
+"code": "3",
+"name": "TÜRK EKONOMİ BANKASI A.Ş.",
+"shortName": "TÜRK EKONOMİ BANKASI A.Ş."
+},
+{
+"uid": "turk-ticaret-028",
+"code": "6",
+"name": "TÜRK TİCARET BANKASI A.Ş.",
+"shortName": "TÜRK TİCARET BANKASI A.Ş."
+},
+{
+"uid": "emlak-katilim-029",
+"code": "21",
+"name": "TÜRKİYE EMLAK KATILIM BANKASI A.Ş.",
+"shortName": "TÜRKİYE EMLAK KATILIM BANKASI A.Ş."
+},
+{
+"uid": "finans-katilim-030",
+"code": "20",
+"name": "TÜRKİYE FİNANS KATILIM BANKASI A.Ş.",
+"shortName": "TÜRKİYE FİNANS KATILIM BANKASI A.Ş."
+},
+{
+"uid": "garanti-bankasi-031",
+"code": "6",
+"name": "TÜRKİYE GARANTİ BANKASI A.Ş.",
+"shortName": "TÜRKİYE GARANTİ BANKASI A.Ş."
+},
+{
+"uid": "halk-bankasi-032",
+"code": "1",
+"name": "TÜRKİYE HALK BANKASI A.Ş.",
+"shortName": "TÜRKİYE HALK BANKASI A.Ş."
+},
+{
+"uid": "is-bankasi-033",
+"code": "6",
+"name": "TÜRKİYE İŞ BANKASI A.Ş.",
+"shortName": "TÜRKİYE İŞ BANKASI A.Ş."
+},
+{
+"uid": "vakiflar-bankasi-034",
+"code": "15",
+"name": "TÜRKİYE VAKIFLAR BANKASI T.A.O.",
+"shortName": "TÜRKİYE VAKIFLAR BANKASI T.A.O."
+},
+{
+"uid": "vakif-katilim-035",
+"code": "21",
+"name": "VAKIF KATILIM BANKASI A.Ş.",
+"shortName": "VAKIF KATILIM BANKASI A.Ş."
+},
+{
+"uid": "yapi-kredi-036",
+"code": "6",
+"name": "YAPI VE KREDİ BANKASI A.Ş.",
+"shortName": "YAPI VE KREDİ BANKASI A.Ş."
+},
+{
+"uid": "ziraat-katilim-037",
+"code": "20",
+"name": "ZİRAAT KATILIM BANKASI A.Ş.",
+"shortName": "ZİRAAT KATILIM BANKASI A.Ş."
+}
+]

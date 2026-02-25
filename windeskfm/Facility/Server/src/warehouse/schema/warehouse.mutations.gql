@@ -1,0 +1,5 @@
+type Mutation {
+  createWareHouse(createWareHouseInput: CreateWareHouseInput!): WareHouse!
+  updateWareHouse(updateWareHouseInput: UpdateWareHouseInput!): WareHouse
+  deleteWareHouse(id: ID!): Message!
+}

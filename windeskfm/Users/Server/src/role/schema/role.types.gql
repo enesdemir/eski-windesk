@@ -1,0 +1,28 @@
+type Role {
+  identity: MainObject!
+  labels: [String]
+  properties: RoleProperties
+}
+
+
+type RoleProperties {
+
+  code: String
+  name: String
+  displayName: String
+  realm: String
+  key: String
+  isRoot: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  canCopied: Boolean
+  
+   uid: String
+}
+
+type MainObject {
+
+    low: Int!
+    high: Int!
+}

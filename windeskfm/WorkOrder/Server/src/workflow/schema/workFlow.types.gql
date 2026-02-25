@@ -1,0 +1,44 @@
+scalar IntOrString 
+
+
+type WorkFlow {
+  id: Int
+  labels: [String!]
+  nodeMainProperties: NodeMainProperties
+  workFlowProperties: WorkFlowProperties  
+}
+
+type NodeMainProperties {
+   key: String
+   createdAt: LocalDateTime
+   updatedAt: LocalDateTime
+   description: String
+   isActive: Boolean
+   canDisplay: Boolean
+   isDeleted: Boolean  isCanceled: Boolean
+   canDelete: Boolean
+   tag: [String]
+   name: String
+   className: String
+   default: Boolean
+}
+type WorkFlowProperties {
+  workSpaceId: String
+  taskTypeCode: String
+}
+
+type WorkflowState {
+  workflowId: Int!
+  states: [StateV2!]!
+}
+
+type WorkSpaceState {
+  workSpaceId: Int!
+  states: [StateV2!]!
+}
+
+
+type StateV2 {
+  id: Int!
+  name: String!
+}

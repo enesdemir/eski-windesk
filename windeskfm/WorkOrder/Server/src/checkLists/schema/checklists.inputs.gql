@@ -1,0 +1,105 @@
+input CreateCheckListInput {
+  description: String
+  name: String
+  tag: [String]
+  estimatedTime: String
+  timeType: String
+  versionNo: String
+  checkItemOrder: [String]
+  validityStatus: LocalDateTime
+  isActive: Boolean
+  checkListType: String
+}
+
+input CheckItemRelationInput {
+  id: String
+  labels: [String]
+  checkItems: [CheckListCheckItemsNodeInfo]
+}
+
+input CreateRegulationRelationInput {
+  id: String
+  labels: [String]
+  regulations: [CreateRegulationInput]
+}
+
+input CreateRegulationInput {
+  name: String
+  description: String
+}
+
+input DeleteRegulationRelationInput {
+  id: String
+  labels: [String]
+  regulations: [NodeInfos]
+}
+
+input DeleteCheckItemRelationInput {
+  id: String
+  labels: [String]
+  checkItems: [NodeInfos]
+}
+
+input NodeInfos {
+  id: String!
+  labels: [String]!
+}
+
+input CheckListCheckItemsNodeInfo {
+  id: String!
+  labels: [String]!
+  props: CheckListCheckItemsProp
+}
+
+input CheckListCheckItemsProp {
+  isRequired: Boolean!
+}
+
+input UpdateCheckListInput {
+  id: String
+  payload: CreateCheckListInput
+}
+
+input DeleteCheckListInput {
+  id: String
+}
+
+input CopyChecklistInput{
+  id: Int
+}
+enum ScopeLabelsEnum {
+  System
+  Component
+  FacilityStructure
+}
+
+enum StatusEnum {
+  Started
+  Finished
+}
+
+input StartCheckListValueInput {
+  scopeId: Int
+  checkListId: Int
+  scopeLabel: ScopeLabelsEnum
+  taskId: Int
+}
+
+input UpdateCheckListValueStatusInput {
+  checkListValueId: Int
+  status: StatusEnum
+}
+
+input AcceptRegulationMessageInput {
+  checkListValueId: Int
+  regulationId: Int
+}
+
+input SubmitChecklistValueEffortInput {
+  startDate: LocalDateTime
+  endDate: LocalDateTime
+  effortType: String
+  description: String
+  effortDuration: String
+  checkListValueId: Int
+}

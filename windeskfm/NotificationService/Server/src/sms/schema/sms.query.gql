@@ -1,0 +1,36 @@
+input SmsLogsFilterInput {
+  phone: String
+  person: String
+  status: String
+  dateFrom: String
+  dateTo: String
+  periodUid: String
+  personUid: String
+}
+
+input PaginationInput {
+  limit: Int
+  offset: Int
+}
+
+type SmsAuditLog {
+  to: String
+  content: String
+  person: String
+  periodUid: String
+  personUid: String
+  status: String
+  message: String
+  createdAt: String
+}
+
+type SmsLogsConnection {
+  items: [SmsAuditLog!]!
+  total: Int!
+  limit: Int!
+  offset: Int!
+}
+
+type Query {
+  getSmsLogs(filter: SmsLogsFilterInput, pagination: PaginationInput): SmsLogsConnection
+}

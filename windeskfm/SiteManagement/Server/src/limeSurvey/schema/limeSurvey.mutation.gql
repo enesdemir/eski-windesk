@@ -1,0 +1,15 @@
+type Mutation {
+  getLimeSurveys: getLimeSurveyResponse
+}
+type Mutation {
+  getLimeSurveyUrl(input: GetLimeSurveyUrlInput): getLimeSurveyURLResponse
+}
+type Mutation {
+  getLimeSurveyAnswersAsExcel(input: getLimeSurveyAnswersAsExcelInput): getLimeSurveyAnswersAsExcelResponse
+}
+type Mutation {
+  getLimeSurveysDetail(input: getLimeSurveysDetailInput): getLimeSurveysDetailResponse
+}
+type Mutation {
+  createLimeSurvey(input: createLimeSurveyInput): createLimeSurveyResponse
+}

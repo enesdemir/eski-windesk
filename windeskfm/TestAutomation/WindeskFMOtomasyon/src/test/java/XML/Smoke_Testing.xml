@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="MySuit" parallel="tests" thread-count="1">
+
+
+
+    <test name="myTest1">
+        <parameter name="browserTipi" value="chrome"></parameter>
+
+        <classes>
+            <class name="Runners.TestRunnerSmoke"></class>
+        </classes>
+
+    </test>
+
+
+</suite>

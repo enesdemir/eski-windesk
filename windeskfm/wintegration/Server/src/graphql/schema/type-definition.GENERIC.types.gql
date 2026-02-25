@@ -1,0 +1,606 @@
+type ObjectAddressProperties {
+  isDeleted: Boolean
+}
+
+type CosettleParamProperties {
+  isDeleted: Boolean
+}
+
+type RentalObjectProperties {
+  isDeleted: Boolean
+}
+
+type ExtensionOutProperties {
+  isDeleted: Boolean
+}
+
+type MeasurementProperties {
+  isDeleted: Boolean
+}
+
+type OptionRateProperties {
+  isDeleted: Boolean
+}
+
+type OccupancyProperties {
+  isDeleted: Boolean
+}
+
+type StatusProperties {
+  isDeleted: Boolean
+}
+
+type TermOrgAssigmentProperties {
+  isDeleted: Boolean
+}
+
+type TermPaymentProperties {
+  isDeleted: Boolean
+}
+
+type TermRhythmProperties {
+  isDeleted: Boolean
+}
+
+type TermVacancyProperties {
+  isDeleted: Boolean
+}
+
+type FloorMahalProperties {
+  isDeleted: Boolean
+}
+
+type TransactionProperties {
+  isDeleted: Boolean
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+}
+
+type COSETTLEPARAMTYPE {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  SETTLEMENT_PROFILE: String
+  STRATEGY_SEQUENCE: String
+  ALLOCATION_STRUCTURE: String
+  SETTLEMENT_COST_ELEMENT: String
+  SOURCE_STRUCTURE: String
+  ASVAL_DATE: String
+  PA_TRANSFER_STRUCTURE: String
+  ENTERED_BY: String
+  CREATED_ON: String
+  LAST_CHANGED_BY: String
+  CHANGED_ON: String
+  INCORRECT_UPDATE: String
+  YEAR_LAST_USED: String
+  PERIOD_LAST_USED: String
+  TIME_CREATED: Float
+  SETTLEMENT_RULE_TEXT: String
+}
+
+type RENTALOBJECTTYPE {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  COMP_CODE: String
+  BUSINESS_ENTITY: String
+  RENTAL_OBJECT: String
+  RENTAL_OBJECT_TYPE: String
+  USAGE_TYPE: String
+  POOL_SPACE: String
+  IDENT_OBJECT_TYPE: String
+  IDENT_KEY: String
+  CREATION_USER: String
+  CREATION_DATE: String
+  CREATION_TIME: String
+  LASTCHANGE_USER: String
+  LASTCHANGE_DATE: String
+  LASTCHANGE_TIME: String
+  RENTAL_OBJECT_TEXT: String
+  PROPERTY: String
+  BUILDING: String
+  RENTAL_UNIT_OLD_SYSTEM: String
+  INITIAL_USAGE_DATE: String
+  SUBSEQUENT_RENTAL_DATE: String
+  RESERVED_FROM: String
+  RESERVED_TO: String
+  BUILDING_PART: String
+  REPR_LIST_OF_RENTS: String
+  FIXTURES_FITTINGS_CATEGORY: String
+  LOCATION_CLASS: String
+  INCR_OR_REDUCT_TO_REP_RENT: Float
+  BASE_VAL_FOR_GROUPING_IN_RLR: String
+  PERC_VAL_FOR_GROUPING_IN_RLR: Float
+  PERCENTAGE_RATE_INCREASE: Float
+  RSN_FOR_VARIANCE_IN_PERC_INC: String
+  PARKING_SPACE_NO: String
+  IS_SEPARATE_OWNERSHIP: String
+  FLOOR: String
+  FLOOR_TEXT: String
+  LOCATION_ON_FLOOR: String
+  TOP_FLOOR: String
+  MODERNIZATION_DATE: String
+  IS_COMMON_USAGE_POSSIBLE: String
+  FIRST_POSTING_DATE: String
+  AUTHORIZATION_GROUP: String
+  HAS_CURR_OCC_PRINC: String
+  BUILDING_AGE_CATEGORY: String
+  SIZE_CLASS: String
+  REPR_LIST_OF_RENTS_LABEL: String
+  OBJECT_VALID_FROM: String
+  OBJECT_VALID_TO: String
+  REAL_VALID_FROM: String
+  REAL_VALID_TO: String
+  RESPONSIBLE: String
+  STAT_PROF: String
+  CASH_FLOW_LOCKED_TO_DATE: String
+  NOT_CONSIDER_RE_SEARCH: String
+  NEIGHBORHOOD_01: String
+  NEIGHBORHOOD_02: String
+  NEIGHBORHOOD_03: String
+  IS_COMMON_PROPERTY: String
+  MANDATE_OBJECT_ID: String
+  MANDATE_MNG_OBJECT_ID: String
+  MANDATE_CR_OBJECT_ID: String
+  USES_REPR_LIST_OF_RENTS: String
+  CASH_FLOW_START_DATE: String
+  POSTING_START_DATE: String
+  OFFERED_OBJECT_ID: String
+  OFFERED_OBJECT_EXT_ID: String
+}
+
+type MeasurementobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  MEASUREMENT: String
+  VALID_FROM: String
+  VALID_TO: String
+  VALUE_AVAIL: Float
+  UNIT: String
+  UNIT_ISO: String
+  VALUE_COMPL: Float
+  VALUE_SET_MANUALLY: String
+  VALUE_IS_HIERARCHICAL: String
+  TOTAL_MEASUREMENT: String
+}
+
+type OccupancyobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  OCCUPANCY_FROM: String
+  OCCUPANCY_TO: String
+  VACANCY_REASON: String
+  IS_VACANT: String
+  INFLUENCE_FOR_RENTAL: String
+  INFLUENCE_FOR_RENEWAL: String
+  TERM_NO: String
+  OCCUPANCY_OBJECT_TYPE: String
+  OCCUPANCY_OBJECT_ID: String
+  RESERVING_OBJECT_TYPE: String
+  RESERVING_OBJECT_ID: String
+  NOTIFICATION_DATE: String
+  LATEST_CONTRACT_END_DATE: String
+  CN_OFFER_ID: String
+}
+
+type OptionrateobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  OPTION_METHOD: String
+  OPTION_RATE: Float
+  VALID_FROM: String
+  VALID_TO: String
+  OPTION_RATE_DELETE: String
+}
+
+type StatusobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  STAT_PROF: String
+  STATUS_TEXT: String
+  STATUS_DSCR: String
+  LANGU: String
+  LANGU_ISO: String
+  INACTIVE: String
+  IS_SYSTEM_STATUS: String
+}
+
+type TermpaymentobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  TERM_NO: String
+  TERM_TEXT: String
+  VALID_FROM: String
+  VALID_TO: String
+  PYMT_METH: String
+  PMNT_BLOCK: String
+  PMNTTRMS: String
+  HOUSEBANKID: String
+  BANKDETAILID: String
+  NOTETOPAYEE: String
+  DUNN_AREA: String
+  DUNN_BLOCK: String
+  ACC_DET_KEY: String
+  TAX_TYPE: String
+  TAX_GROUP: String
+  IS_GROSS: String
+  PARTNER: String
+  COST_OBJECT_TYPE: String
+  COST_OBJECT_ID: String
+  HOUSEBANK_ACCOUNT: String
+  PYMT_METH_CRMO: String
+  DUNN_KEY: String
+  TAXJURCODE: String
+  CURRENCY_TRANSLATION_RULE: String
+  ISPARTNERBLOCKED: String
+  SEPA_MANDATE_ID: String
+  SEPA_CREDITOR_ID: String
+  TAX_COUNTRY: String
+}
+
+type TermorgassignmentobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  TERM_NO: String
+  TERM_TEXT: String
+  VALID_FROM: String
+  VALID_TO: String
+  BUS_AREA: String
+  PROFIT_CTR: String
+  TAXJURCODE: String
+  FUND: String
+  FUNDS_CTR: String
+  CMMT_ITEM: String
+  FUNC_AREA: String
+  GRANT_NBR: String
+  MEASURE: String
+  BUDGETPERIOD: String
+}
+
+type TermrhythmobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  TERM_NO: String
+  TERM_TEXT: String
+  VALID_FROM: String
+  VALID_TO: String
+  FREQUENCY: String
+  FREQUENCY_UNIT: String
+  STARTING_WEEK: String
+  STARTING_MONTH: String
+  CONDITION_AMOUNT_REF: String
+  CONDITION_AMOUNT_DIFF: String
+  PRO_RATA_METHOD: String
+  PRO_RATA_METHOD_CALCULATION: String
+  PAYMENT_FORM: String
+  FREQUENCY_START: String
+  DUE_DATE_CORR_RULE: String
+  DUE_DATE_CORR_DAY: Float
+  DUE_DATE_CORR_MONTH: Float
+  DUE_DATE_CORR_YEAR: Float
+  DUE_DATE_CORR_CAL: Float
+  DUE_DATE_CORR_UNIT: String
+  FACTORY_CALENDAR: String
+  DUE_DATE_MOVE_BEGIN: String
+  DUE_DATE_MOVE_END: String
+  FIXED_PERIOD: String
+}
+
+type TermvacancyobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  TERM_NO: String
+  TERM_TEXT: String
+  VALID_FROM: String
+  VALID_TO: String
+  COST_OBJECT_TYPE: String
+  COST_OBJECT_ID: String
+}
+
+type ExtensionoutobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  STRUCTURE: String
+  VALUEPART1: String
+  VALUEPART2: String
+  VALUEPART3: String
+  VALUEPART4: String
+}
+
+type ObjectaddressobjectType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  OBJECT_TYPE: String
+  OBJECT_ID: String
+  STREET_LNG: String
+  HOUSE_NO: String
+  CITY: String
+  POSTL_COD1: String
+  COUNTRY: String
+  REGION: String
+  ADDRESS_TEXT: String
+  STR_SUPPL1: String
+  STR_SUPPL2: String
+  STR_SUPPL3: String
+  LOCATION: String
+  HOUSE_NO2: String
+  DISTRICT: String
+  BUILDING: String
+  TAX_JUR_CODE: String
+}
+
+type MAHALTYPE {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  code: String
+  name: String
+  COSETTLE_PARAM: COSETTLEPARAMTYPE
+  RENTAL_OBJECT: RENTALOBJECTTYPE
+  MEASUREMENT: [MeasurementobjectType]
+  OPTION_RATE: [OptionrateobjectType]
+  OCCUPANCY: [OccupancyobjectType]
+  STATUS: [StatusobjectType]
+  TERM_ORG_ASSIGNMENT: [TermorgassignmentobjectType]
+  TERM_PAYMENT: [TermpaymentobjectType]
+  TERM_RHYTHM: [TermrhythmobjectType]
+  TERM_VACANCY: [TermvacancyobjectType]
+  EXTENSION_OUT: [ExtensionoutobjectType]
+  OBJECT_ADDRESS: [ObjectaddressobjectType]
+  blokblokgrup: BLOKGRUPTYPE
+  transactions: [TransactionType]
+  parentOfMahal: SapMain
+}
+
+type BLOKGRUPTYPE {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  COMP_CODE: String
+  BUSINESS_ENTITY: String
+  BUSINESS_ENTITY_TEXT: String
+  BUILDING: String
+  IDENT_OBJECT_TYPE: String
+  IDENT_KEY: String
+  CREATION_USER: String
+  CREATION_DATE: String
+  CREATION_TIME: String
+  LASTCHANGE_USER: String
+  LASTCHANGE_DATE: String
+  LASTCHANGE_TIME: String
+  BUILDING_TEXT: String
+  BUILDING_TYPE: String
+  BUILDING_TYPE_TEXT: String
+  BUILDING_CONDITION: String
+  CONSTRUCTION_YEAR: String
+  MODERNIZATION_YEAR: String
+  RECONSTRUCTION_YEAR: String
+  BEGIN_CONSTRUCTION_YEAR: String
+  READY_FOR_OCCUPANCY_DATE: String
+  COMPLETION_DATE: String
+  FINAL_INSPECTION_DATE: String
+  PLANNING_INQUIRY_DATE: String
+  PRIOR_NOTICE_DATE: String
+  BUILDING_PERMIT_APPLIC_DATE: String
+  BUILDING_PERMIT_DATE: String
+  TRANSF_USE_AND_ENCUMBR_DATE: String
+  SALE_DATE: String
+  PLANNED_SALE_DATE: String
+  USAGE_END_DATE: String
+  BUILDING_PERMIT_NOTE: String
+  BUILDING_VALUE: Float
+  CURRENT_BUILDING_VALUE: Float
+  AMOUNT_PER_VOLUME: Float
+  HAS_HIST_SITE_PROTECTION: String
+  ASSESSMENT_VALUE: Float
+  ASSESSMENT_VALUE_YEAR: String
+  INSURANCE_VALUE: Float
+  INSURANCE_VALUE_TYPE: String
+  HERITABLE_BLDG_RIGHT_IND: String
+  REPR_LIST_OF_RENTS: String
+  LOCATION_CLASS: String
+  MAIN_USAGE_TYPE: String
+  PUBLIC_FUNDING_FROM: String
+  PUBLIC_FUNDING_TO: String
+  FLOORS: Float
+  BASEMENTS: Float
+  TOP_FLOOR: String
+  ELEVATOR_TO_FLOOR: String
+  MUNICIPALITY_KEY: String
+  HAS_CURR_OCC_PRINC: String
+  UNIT_VOLUME: String
+  CURRENCY: String
+  CURRENCY_ISO: String
+  AUTHORIZATION_GROUP: String
+  OBJECT_VALID_FROM: String
+  OBJECT_VALID_TO: String
+  REAL_VALID_FROM: String
+  REAL_VALID_TO: String
+  RESPONSIBLE: String
+  STAT_PROF: String
+  MANDATE_OBJECT_ID: String
+  MANDATE_MNG_OBJECT_ID: String
+  MANDATE_CR_OBJECT_ID: String
+  USES_REPR_LIST_OF_RENTS: String
+  OBJECTADDRESS: [ObjectaddressobjectType]
+  floormahals: [MAHALTYPE]
+}
+
+type TransactionType {
+  uid: ID
+  key: String
+  createdAt: String
+  updatedAt: String
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  externalNode: Boolean
+  TRANSACTION_ID: String
+  TRANSACTION_TYPE: String
+}
+
+type SapMain {
+  uid: ID
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  language: String
+  name: Boolean
+  realm: Boolean
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+}
+
+type DesigoMain {
+  uid: ID
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  name: String
+  realm: String
+  Desigo: [Desigo]
+}
+
+type Desigo {
+  uid: ID
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  name: String
+  endpoint: String
+  payload: String
+  trId: String
+  DesigoMain: DesigoMain
+  key: String
+  referenceId: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  canDisplay: Boolean
+  externalNode: Boolean
+  className: String
+  jointSpaceCode: String
+  jointSpaceChildrenCodes: [String]
+  partitionCode: String
+  partitionChildrenCodes: [String]
+}

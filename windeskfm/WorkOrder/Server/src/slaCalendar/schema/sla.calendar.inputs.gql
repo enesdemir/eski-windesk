@@ -1,0 +1,34 @@
+input CreateSlaCalendarInput {
+  #createdBy: String!
+  id: Int
+  name: String
+  description: String
+  tag: [String]
+  #parentOfSla:IdLabelInput!
+}
+
+input WorkingHoursInput {
+  slaCalendarId: Int
+  workingDays: [WorkingHoursDay]
+}
+
+input WorkingHoursDay {
+  day: String
+  added: [WorkingHoursArray]
+  updated: [Updated]
+  deleted: [Int]
+  isAllDay: Boolean
+}
+
+input Updated {
+  id: Int
+  workingHours: WorkingHoursArray
+}
+
+input WorkingHoursArray {
+  startTime: LocalDateTime
+  endTime: LocalDateTime
+  id: Int
+}
+
+scalar LocalDateTime

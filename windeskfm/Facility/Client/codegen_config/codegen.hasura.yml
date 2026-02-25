@@ -1,0 +1,17 @@
+overwrite: true
+schema: './codegen_config/schemas/hasura.graphql'
+documents: 'src/graphql/**/hasura/*.queries.general.{ts,tsx}'
+generates:
+  src/graphql/types/hasura.types.d.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+  src/graphql:
+    preset: near-operation-file
+    presetConfig:
+      extension: .hooks.tsx
+      baseTypesPath: types/hasura.types.d.ts
+    plugins:
+      - typescript-react-apollo
+    config:
+      importOperationTypesFrom: Types

@@ -1,0 +1,5 @@
+type Mutation {
+  createActivation(input: CreateActivationInput!): CreateActivationResponse
+  verifyActivation(input: VerifyActivationInput!): VerifyActivationResponse
+  invalidateActivation(uid: String!): InvalidateActivationResponse
+}

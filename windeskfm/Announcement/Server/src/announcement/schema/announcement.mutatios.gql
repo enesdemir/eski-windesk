@@ -1,0 +1,11 @@
+type Mutation {
+  createAnnouncement(createAnnouncementInput: CreateAnnouncementInput!): [Announcement!]!
+  updateAnnouncement(updateAnnouncementInput: UpdateAnnouncementInput!): [Announcement!]!
+  createAnnouncementIntegration(
+    createAnnouncementIntegrationInput: CreateAnnouncementIntegrationInput!
+  ): [AnnouncementIntegration!]!
+  updateAnnouncementIntegration(
+    updateAnnouncementIntegrationInput: UpdateAnnouncementIntegrationInput!
+  ): [AnnouncementIntegration!]!
+  addIntegrationToAnnouncement(addIntegrationToAnnouncementInput: AddIntegrationToAnnouncementInput!): [Announcement!]!
+}

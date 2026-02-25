@@ -1,0 +1,1 @@
+export { DmnTable } from "./DmnTable";

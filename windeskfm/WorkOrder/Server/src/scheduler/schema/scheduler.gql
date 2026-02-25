@@ -1,0 +1,166 @@
+enum RecurrenceType {
+  ONE_TIME
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum Weekdays {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum Positions {
+  FIRST
+  SECOND
+  THIRD
+  FOURTH
+  LAST
+}
+
+enum PreviewOccurrenceUnit {
+  MINUTE
+  HOUR
+  DAY
+  MONTH
+}
+enum VacationOptions {
+  IGNORE
+  NEXT_BUSINESS_DAY
+  DO_NOT_OCCUR
+}
+
+enum DelayNoticeUnit {
+  HOUR
+  DAY
+}
+
+enum ReminderUnits {
+  HOUR
+  DAY
+}
+scalar DateTime
+scalar LocalDateTime
+
+input CreateSchedulerInput {
+  uid: ID
+  maintenancePlan: IdLabels
+  supportPlan: IdLabels
+  workspace: IdLabels
+  name: String
+  startDate: DateTime
+  endDate: DateTime
+  recurrenceType: RecurrenceType
+  monthlyOccurrence: MonthlyOccurrenceInput
+  weeklyOccurrence: WeeklyOccurrence
+  dailyOccurrence: DailyOccurrence
+  previewOccurrence: PreviewOccurrence
+  notificationTypes: NotificationTypes
+  reminder: ReminderInput
+  delayNotice: DelayNoticeInput
+  oneTimeOccurrence: OneTimeOccurrence
+  holidayOption: VacationOptions
+  weekendOption: VacationOptions
+}
+
+input DelayNoticeInput {
+  value: Int
+  unit: DelayNoticeUnit
+}
+
+input ExactOccurrenceDayOfMonth {
+  value: String
+}
+
+input WeekdayOccurrenceOfMonth {
+  weekDay: Weekdays
+  position: Positions
+}
+
+input PreviewOccurrence {
+  value: Int
+  unit: PreviewOccurrenceUnit
+}
+
+input NotificationTypes {
+  mail: Boolean
+  im: Boolean
+}
+
+input ReminderInput {
+  value: Int
+  unit: ReminderUnits
+}
+
+input MonthlyOccurrenceInput {
+  occurrenceMonth: [Int]
+  exact: ExactOccurrenceDayOfMonth
+  weekday: WeekdayOccurrenceOfMonth
+  timeString: String
+}
+
+input WeeklyOccurrence {
+  occurrenceDays: [Weekdays]
+  timeString: String
+}
+
+input DailyOccurrence {
+  time: String
+}
+
+input OneTimeOccurrence {
+  dateTime: String
+}
+input RescheduleMaintenanceTaskInputs {
+  dateTime: String
+  timezone: String
+  schedulerId: Int
+}
+
+input RescheduleSupportTaskInputs {
+  dateTime: String
+  timezone: String
+  schedulerId: Int
+}
+
+type Mutation {
+  createScheduler(createSchedulerInput: CreateSchedulerInput): Scheduler
+  cancelATaskScheduler(schedulerId: Int): Message
+  cancelASupportTaskScheduler(schedulerId: Int): Message
+  rescheduleMaintenanceTask(rescheduleMaintenanceTaskInputs: RescheduleMaintenanceTaskInputs): Message
+  rescheduleSupportTask(rescheduleSupportTaskInputs: RescheduleSupportTaskInputs): Message
+}
+
+type Query {
+  evaluateSchedulerOccurrenceDates(createSchedulerInput: CreateSchedulerInput): [DateTime]
+}
+
+type SchedulerProperties {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  foreignUrl: String
+  isActive: Boolean
+  isDeleted: Boolean  isCanceled: Boolean
+  key: String
+  name: String
+  owner: String
+  trId: String
+}
+
+type Scheduler {
+  id: Int
+  labels: [String]
+  properties: SchedulerProperties
+}
+
+type Message {
+  status: Int
+  message: String
+}

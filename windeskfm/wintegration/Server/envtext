@@ -1,0 +1,33 @@
+/*-------------------------------------------------------------Eklenenler---------------------------------------------
+ADD_SPARE_AMOUNT_TO_WAREHOUSE
+
+15-10-2023 de eklendi
+
+YYS_REQUEST_UPDATE_URL=
+YYS_BASIC_KEY= 
+*/
+
+// 17 eki 2023
+//YYS_FILE_READ_URL = 
+//WINTEGRATION_YYS_URL
+
+
+/*   eklenecek 20 10 2023
+
+YYS_ADD_REQUEST_TYPE_URL =
+
+YYS_ADD_SUB_REQUEST_TYPE_URL = 
+
+YYS_READ_REQUEST_TYPE = 
+
+
+YYS_REQUEST_TYPE_BASIC = 
+
+
+/*-------------------------------------------------------------Eklenecekler bu satırın altına eklensin----------------------------------------------
+*/
+
+INTEGRATION_DB_NAME=integration
+
+// GET_COMPONENT_URL = http://localhost:3014/component/identifier
+// GET_STRUCTURE_URL=http://localhost:3010/structure/findOne

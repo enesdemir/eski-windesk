@@ -1,0 +1,5 @@
+type Mutation {
+  createDebt(input: CreateDebtInput): CreateDebtResponse
+  generateAccrual(input: AccrualInput): AccrualResponse
+  generateAccrualPDF(input: AccrualPDFInput): AccrualResponse
+}

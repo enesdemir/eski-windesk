@@ -1,0 +1,1 @@
+export { AnnouncementTable } from "./AnnouncementTable";

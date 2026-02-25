@@ -1,0 +1,43 @@
+export default {
+  ACTIVE: 'Active',
+  FINISHED: 'Finished',
+  CANCELLED: 'Cancelled',
+};
+
+export const enum TimeUnits {
+  MINUTE = 'Minutes',
+  HOUR = 'Hours',
+  DAY = 'Days',
+  WEEK = 'Weeks',
+  MONTH = 'Months',
+  YEAR = 'Years',
+}
+
+export const enum PreviewOccurrenceUnit {
+  MINUTE = 'MINUTE',
+  HOUR = 'HOUR',
+  DAY = 'DAY',
+  MONTH = 'MONTH',
+}
+
+export const enum SCHEDULER_HANDLERS {
+  CREATE_MAINTENANCE_PREVIEW = 'CREATE_MAINTENANCE_PREVIEW',
+  CREATE_MAINTENANCE_TASK = 'CREATE_MAINTENANCE_TASK',
+  CREATE_SUPPORT_PREVIEW = 'CREATE_SUPPORT_PREVIEW',
+  CREATE_SUPPORT_TASK = 'CREATE_SUPPORT_TASK',
+  CONNECT_SCHEDULER_WITH_MAINTENANCE_PLAN = 'CONNECT_SCHEDULER_WITH_MAINTENANCE_PLAN',
+  CREATE_MAINTENANCE_SUBSCHEDULE = 'CREATE_MAINTENANCE_SUBSCHEDULE',
+  CREATE_SUPPORT_SUBSCHEDULE = 'CREATE_SUPPORT_SUBSCHEDULE',
+}
+
+export const enum ComparisonOperators {
+  GT = '>',
+  GTE = '>=',
+  LT = '<',
+  LTE = '<=',
+}
+export const enum VACATION_OPTIONS {
+  IGNORE = 'IGNORE',
+  NEXT_BUSINESS_DAY = 'NEXT_BUSINESS_DAY',
+  DO_NOT_OCCUR = 'DO_NOT_OCCUR',
+}

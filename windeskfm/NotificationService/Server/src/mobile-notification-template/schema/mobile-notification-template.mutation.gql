@@ -1,0 +1,5 @@
+type Mutation {
+    createMobileNotificationTemplate(input:CreateMobileNotificationTemplateInput!):[MobileNotificationTemplate]
+    updateMobileNotificationTemplate(input:UpdateMobileNotificationTemplateInput!):[MobileNotificationTemplate]
+    deleteMobileNotificationTemplate(input:DeleteMobileNotificationTemplateInput!):[MobileNotificationTemplate]
+}    

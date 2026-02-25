@@ -1,0 +1,4 @@
+
+  type Query {
+  getSubSlaApprovers(subSlaId: String): [SlaMain]
+}

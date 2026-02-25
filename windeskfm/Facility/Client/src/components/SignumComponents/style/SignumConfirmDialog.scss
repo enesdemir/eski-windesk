@@ -1,0 +1,36 @@
+@import "../../../values/colors.scss";
+
+
+.mydialogpanel button.p-dialog-header-icon.p-dialog-header-close.p-link	{
+    display: flex;
+    width: auto;
+    height: auto;
+    padding: 0.75rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.875rem;
+    flex-shrink: 0;
+    background-color: $bluegrey_300;
+    border-radius: 50%;
+}
+.mydialogpanel .p-dialog-header-icons:hover{
+    background-color: transparent !important;
+    color: inherit !important;
+    border-radius: 50%;
+}
+
+.mydialogpanel .p-dialog-header-icon:hover {
+    background-color: $dangerLight !important;
+    color: white !important;
+}
+
+.mydialogpanel .p-dialog-header .p-dialog-header-icon:focus {
+
+    outline-offset: 0;
+    box-shadow:none !important;
+}
+
+.mydialogpanel  svg.p-icon.p-dialog-header-close-icon {
+    color: white;
+}
+

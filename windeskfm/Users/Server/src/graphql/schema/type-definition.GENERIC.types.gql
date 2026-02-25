@@ -1,0 +1,498 @@
+type HasVirtualRelationProperties {
+  isDeleted: Boolean
+}
+
+type ResourceInventoriesStoredInRelationship {
+  isDeleted: Boolean
+  updatedAt: DateTime
+  amount: Float
+}
+
+type SpareInventoriesStoredInRelationship {
+  isDeleted: Boolean
+  updatedAt: DateTime
+  amount: Float
+}
+
+type Resource {
+  uid: String
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  category: String
+  className: String
+  count: Float
+  createdAt: DateTime
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  inventoriesHasVirtualRelation: [Inventory]
+  inventoriesStoredIn: [Inventory]
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  measurementUnit: String
+  name: String
+  partNumber: String
+  referenceId: Float
+  referenceLabel: [String]
+  setNumber: String
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String
+  type: Float
+  updatedAt: DateTime
+}
+
+type Spare {
+  uid: String
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  category: String
+  className: String
+  count: Float
+  createdAt: DateTime
+  creatorId: String
+  deletorId: String
+  description: String
+  externalNode: Boolean
+  inventoriesHasVirtualRelation: [Inventory]
+  inventoriesStoredIn: [Inventory]
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  measurementUnit: String
+  name: String
+  partNumber: String
+  referenceId: Float
+  referenceLabel: [String]
+  setNumber: String
+  structureName: String
+  supplier: String
+  tag: String
+  tagNumber: String
+  trId: String
+  type: Float
+  updatedAt: DateTime
+}
+
+type Inventory {
+  uid: String
+  labels: [String]
+  hasVirtualRelationSpares: [Spare]
+  hasVirtualRelationResources: [Resource]
+  isDeleted: Boolean
+  name: String
+  storedInSpares: [Spare]
+  storedInResources: [Resource]
+  storedInMaterials: [Material]
+}
+
+union Material = Spare | Resource
+
+type ParentOfProperties {
+  isDeleted: Boolean
+  uid: String
+}
+
+type ClassifiedByProperties {
+  isDeleted: Boolean
+  uid: String
+}
+
+type Classification {
+  uid: String
+  canDelete: Boolean
+  isDeleted: Boolean
+  name: String
+  realm: String
+  defaultRoles: [String]
+}
+
+type EmployeeCategoryMain {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  defaultRoles: [String]
+  parentOfEmployeeCategoryMain: Classification
+  employeeCategoriesTr: [EmployeeCategoryTr]
+  employeeCategoriesEn: [EmployeeCategoryEn]
+}
+
+type EmployeeCategoryTr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  defaultRoles: [String]
+  parentOfEmployeeCategoryTr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryEn {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  defaultRoles: [String]
+  parentOfEmployeeCategoryEn: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategoryAr {
+  uid: String
+  canCopied: Boolean
+  canDelete: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  language: String
+  name: String
+  realm: String
+  defaultRoles: [String]
+  parentOfEmployeeCategoryAr: EmployeeCategoryMain
+  employeeCategories: [EmployeeCategory]
+}
+
+type EmployeeCategory {
+  uid: String
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  language: String
+  code: String
+  name: String
+  description: String
+  tag: [String]
+  selectable: Boolean
+  defaultRoles: [String]
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  trParentOfEmployeeCategory: EmployeeCategoryTr
+  enParentOfEmployeeCategory: EmployeeCategoryEn
+  arParentOfEmployeeCategory: EmployeeCategoryAr
+  subEmployeeCategories: [EmployeeCategory]
+  mainEmployeeCategories: [EmployeeCategory]
+  employeeCategoryFirstLevel(code: String, language: String): [EmployeeCategory]
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+}
+
+scalar JSON
+
+type CompositeRoleRelationProperties {
+  isDeleted: Boolean
+}
+
+type HasMemberProperties {
+  isDeleted: Boolean
+}
+
+type HasVirtualRelationProperties {
+  isDeleted: Boolean
+}
+
+type ParentOfProperties {
+  isDeleted: Boolean
+}
+
+type ParentOfPropertiesWithId {
+  isDeleted: Boolean
+  userId: String
+}
+
+type ActivationKeyProperties {
+  isDeleted: Boolean
+  updatedAt: DateTime
+}
+
+type ActivationKey {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  hash: String
+  customer: String
+  customerStage: String
+  expiresAt: DateTime
+  isUsed: Boolean
+  phoneNumber: String
+  user: [User]
+}
+
+type User {
+  id: Int
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  email: String
+  firstName: String
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  pid: String
+  lastName: String
+  referenceId: String
+  username: String
+  company: String
+  phone: String
+  department: String
+  jobTitle: String
+  tag: [String]
+  usersParentOf: [UsersMain]
+  inventory: [Inventory]
+  image: [Image]
+  employeCatergories: [EmployeeCategory]
+  employee: [Employee]
+  isSystemUser: Boolean
+  workSpaces: [VirtualWorkSpace]
+  activationKeys: [ActivationKey]
+  isGroupAdmin: Boolean
+  requestTypeCodesByWorkSpace(workSpaceId: String, referenceId: String): [String]
+  requestTypeCodesOfAllUsersByWorkSpace(workSpaceId: String): JSON
+  workStatu: String
+  compositeRoles: [CompositeRole]
+}
+
+type WorkSpaceMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  workSpaces: [VirtualWorkSpace]
+}
+
+type RequestTypeMain {
+  uid: ID
+  canDelete: Boolean
+  createdAt: LocalDateTime
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  updatedAt: LocalDateTime
+  requestTypes: [VirtualRequestType]
+}
+
+type VirtualWorkSpace {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  requestTypes: [VirtualRequestType]
+  workSpaceMain: WorkSpaceMain
+  filteredUsers(workSpaceId: String, referenceIds: [String], requestType: String): [User]
+}
+
+type VirtualRequestType {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: LocalDateTime
+  updatedAt: LocalDateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  language: String
+  referenceCode: String
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  workSpaces: [VirtualWorkSpace]
+  requestTypeMain: RequestTypeMain
+}
+
+type UserSummary {
+  id: Int
+  uid: ID
+  email: String
+  firstName: String
+  isDeleted: Boolean
+  lastName: String
+  referenceId: String
+  username: String
+  pid: String
+  isActive: Boolean
+  phone: String
+  employeCatergories: [EmployeeCategory]
+}
+
+type UsersMain {
+  uid: ID
+  labels: [String]
+  canCopied: Boolean
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  isRoot: Boolean
+  key: String
+  name: String
+  owner: String
+  parentOfUsers: [User]
+  realm: String
+  tag: [String]
+  updatedAt: DateTime
+}
+
+type ImageOfProperties {
+  isDeleted: Boolean
+}
+
+type UserOfProperties {
+  isDeleted: Boolean
+}
+
+type Image {
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  url: String
+  imageOfUser: User
+}
+
+type Employee {
+  uid: ID
+  labels: [String]
+  key: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  isActive: Boolean
+  canDisplay: Boolean
+  isDeleted: Boolean
+  canDelete: Boolean
+  referenceId: String
+  referenceLabel: [String]
+  url: String
+  urlType: String
+  pid: String
+  pidOrder: Float
+  parentOfEmployee: EmployeeMain
+  userOfEmployee: User
+}
+
+type EmployeeMain {
+  uid: ID
+  canDelete: Boolean
+  canDisplay: Boolean
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  name: String
+  realm: String
+  tag: [String]
+  employies: [Employee]
+}
+
+type ActivationKeyProperties {
+  isDeleted: Boolean
+  updatedAt: DateTime
+}
+
+type ActivationKey {
+  uid: ID
+  isDeleted: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  hash: String
+  customer: String
+  customerStage: String
+  expiresAt: DateTime
+  isUsed: Boolean
+  phoneNumber: String
+  user: [User]
+}
+
+type User {
+  id: Int
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  canDisplay: Boolean
+  createdAt: DateTime
+  email: String
+  firstName: String
+  isActive: Boolean
+  isDeleted: Boolean
+  key: String
+  lastName: String
+  referenceId: String
+  isSystemUser: Boolean
+  activationKeys: [ActivationKey]
+}
+
+scalar JSON
+
+type CompositeRoleRelationProperties {
+  isDeleted: Boolean
+}
+
+type CompositeRole {
+  id: Int
+  uid: ID
+  labels: [String]
+  canDelete: Boolean
+  clientRole: Boolean
+  displayName: String
+  description: String
+  isActive: Boolean
+  isDeleted: Boolean
+  name: String
+  realm: String
+  referenceId: String
+  subs: [String]
+  tanent: String
+  userAssignedRoles: [User]
+}

@@ -1,0 +1,35 @@
+scalar JSON
+
+type Mutation {
+  # StageFlow Management
+  createStageFlow(flow: StageFlowInput!): StageFlow
+  updateStageFlow(stageFlowId: ID!, flow: StageFlowInput!): StageFlow
+  deleteStageFlow(stageFlowId: ID!): Boolean
+
+  # Stage Template Management
+  addStageToFlow(stageFlowId: ID!, afterStageId: ID!, stage: ApprovalStageTemplateInput!): ApprovalStage
+  removeStageFromFlow(stageFlowId: ID!, stageId: ID!): Boolean
+  updateStageTemplate(stageId: ID!, stage: ApprovalStageTemplateInput!): ApprovalStage
+
+  # Application with StageFlow
+  createApplicationWithStageFlow(applicationId: ID!, stageFlowId: ID!): Application
+
+  # Legacy (for backward compatibility)
+  createApplicationWithStages(
+    applicationId: ID!
+    middleStages: [ApprovalStageInput!]
+    firstStageName: String = "ApplicationSubmitted"
+    lastStageName: String = "HRApproval"
+  ): Application
+
+  addIntermediateStage(applicationId: ID!, afterStageId: ID!, stage: ApprovalStageInput!): ApprovalStage
+
+  approveStage(stageId: ID!, reviewerId: ID!, decision: Decision!, comments: String, score: Int): ApprovalStage
+
+  assignReviewersToStage(stageId: ID!, reviewers: [VirtualUserInput!]!): ApprovalStage
+  removeReviewerFromStage(stageId: ID!, reviewerId: ID!): ApprovalStage
+  updateStageReviewers(stageId: ID!, reviewers: [VirtualUserInput!]!): ApprovalStage
+
+  # Custom delete mutation for safer deletion
+  deleteApplication(applicationId: ID!): Boolean
+}

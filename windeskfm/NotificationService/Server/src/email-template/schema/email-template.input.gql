@@ -1,0 +1,21 @@
+input CreateEmailTemplateInput {
+    name:String
+}
+
+input UpdateEmailTemplateInput {
+    templateJson:String
+    key:String
+}
+
+
+input DeleteEmailTemplateInput {
+    key:String
+}
+
+input GetEmailTemplateInput {
+    id:Int
+}
+
+input GetEmailTemplateByKeyInput {
+    key:String
+}

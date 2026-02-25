@@ -1,0 +1,7 @@
+type Mutation {
+    createWorkFlow(createWorkFlowInput: CreateWorkFlowInput!): WorkFlow
+}
+
+type Mutation {
+    updateOneWorkspaceWorkFlow(updateWorkFlowInput: UpdateWorkFlowInput!): WorkFlow
+}

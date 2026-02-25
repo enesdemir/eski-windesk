@@ -1,0 +1,18 @@
+input CreateFormInput {
+  name: String!
+  description: String
+  formJson: String!
+  formTypeId: Int!
+}
+
+input UpdateFormInput {
+  id: Int!
+  description: String
+  formJson: String!
+}
+
+input ValidateFormInput {
+  formTypeId: Int
+  formJson: String!
+  formId: Int
+}

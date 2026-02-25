@@ -1,0 +1,21 @@
+type StageFlow {
+  uid: ID!
+  name: String!
+  description: String
+  version: String
+  isActive: Boolean
+  isDefault: Boolean
+}
+
+type ReviewEntry {
+  stageUid: ID
+  reviewer: VirtualUser
+  decision: String
+  reviewedAt: LocalDateTime
+  comments: String
+  score: Int
+}
+
+extend type ApprovalStage {
+  reviews: [ReviewEntry]
+}
