@@ -17,12 +17,7 @@ export interface GraphInput {
   messages?: Record<string, any>[];
 }
 
-// const openai = new OpenAI({
-//   dangerouslyAllowBrowser: true,
-
-//   apiKey:
-//     "REMOVED_OPENAI_KEY",
-// });
+// OpenAI client removed - use environment variables for API keys
 
 export const ChatContext = React.createContext({} as ChatTypes.ChatContextProps);
 
